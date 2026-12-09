@@ -3321,3 +3321,42 @@ body.modal-open {
 
     .dz-dash-main .tx-list-row-categories .tx-category-chip:first-child { flex-shrink: 0; max-width: 100%; }
 }
+
+/* Categoria em coluna fixa, logo antes da data */
+@media (min-width: 992px) {
+    .dz-dash-main .tx-list-row-grid {
+        grid-template-columns: minmax(0, 1fr) 9.5rem 4.75rem 7rem 8.25rem !important;
+    }
+
+    .dz-dash-main .tx-list-row-categories { justify-content: flex-start !important; }
+    .dz-dash-main .tx-list-row-categories .tx-category-chip:first-child { flex-shrink: 1; }
+}
+
+@media (min-width: 992px) {
+    .dz-dash-main .tx-list-row-grid {
+        grid-template-columns: minmax(0, 1fr) 8.25rem 4.5rem 6.75rem 7.75rem !important;
+        column-gap: 0.6rem !important;
+    }
+}
+
+/* A lista se adapta à própria largura: estreita (ao lado da coluna lateral) põe a data sob o valor */
+@media (min-width: 992px) {
+    .dz-dash-main #lancamentos { container-type: inline-size; container-name: dzfeed; }
+}
+
+@container dzfeed (max-width: 760px) {
+    .dz-dash-main .tx-list-row-grid {
+        grid-template-columns: minmax(0, 1fr) 7.75rem 6.75rem 7.75rem !important;
+        grid-template-areas:
+            "desc meta amount actions"
+            "desc meta date actions" !important;
+        row-gap: 0.1rem !important;
+    }
+
+    .dz-dash-main .tx-list-row-date {
+        font-size: 0.72rem !important;
+        line-height: 1.2;
+    }
+
+    .dz-dash-main .tx-list-row-amount { line-height: 1.2; }
+}
