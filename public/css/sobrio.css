@@ -3360,3 +3360,98 @@ body.modal-open {
 
     .dz-dash-main .tx-list-row-amount { line-height: 1.2; }
 }
+
+/* =========================================================
+   29. Cofrinho (detalhe) no celular
+   ========================================================= */
+@media (max-width: 991.98px) {
+    /* O painel já tem respiro: o contêiner interno não soma padding */
+    .dz-page-content-wrapper > .container-xxl {
+        padding-top: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .dz-topbar { margin-bottom: 1.25rem !important; }
+}
+
+@media (max-width: 767.98px) {
+    /* Patrimônio (com cotação) ocupa a linha inteira */
+    .cofrinhos-page .dz-kpi-grid > .dz-kpi-card:is(:first-child, :last-child) { grid-column: 1 / -1; }
+
+    /* Cabeçalho dos gráficos: totais abaixo do título */
+    .cofrinhos-chart-head { flex-direction: column; padding: 1rem 1rem 0.25rem; gap: 0.5rem; }
+    .cofrinhos-chart-head > .text-end {
+        text-align: left !important;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 0.5rem;
+        padding-left: calc(36px + 0.75rem);
+    }
+    .cofrinhos-chart-head > .text-end > .d-block { display: inline !important; }
+    .cofrinhos-chart-body { padding: 0.5rem 1rem 1rem; }
+    .cofrinhos-chart-card .px-4 { padding-left: 1rem !important; padding-right: 1rem !important; }
+
+    /* Histórico: cabeçalho e filtro */
+    .cofrinhos-movements-card > .card-header { padding: 1rem 1rem 0 !important; }
+    .cofrinhos-movements-card > .card-body { padding: 1rem !important; }
+    .cofrinhos-movements-card .cofrinhos-filter-shell { width: 100%; }
+    .cofrinhos-movements-card .cofrinhos-filter-shell input { max-width: none !important; }
+
+    /* Histórico: cada movimentação vira um cartão */
+    .cofrinhos-page .cofrinhos-table-wrap { border: 0 !important; border-radius: 0; overflow: visible; }
+    .cofrinhos-page .cofrinhos-movements-table { min-width: 0 !important; }
+    .cofrinhos-page .cofrinhos-movements-table,
+    .cofrinhos-page .cofrinhos-movements-table tbody { display: block; width: 100%; }
+    .cofrinhos-page .cofrinhos-movements-table thead { display: none; }
+
+    .cofrinhos-page .cofrinhos-movements-table tbody tr:not(.cofrinhos-empty-row) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0.55rem 0.75rem;
+        padding: 0.85rem 0.9rem;
+        margin-bottom: 0.6rem;
+        border: 1px solid var(--dz-border);
+        border-radius: var(--dz-radius-md, 0.6rem);
+        background: var(--dz-bg-card);
+    }
+    .cofrinhos-page .cofrinhos-movements-table tbody tr:not(.cofrinhos-empty-row) > td {
+        display: block;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        min-width: 0;
+        font-size: 0.82rem;
+    }
+    .cofrinhos-page .cofrinhos-movements-table td { order: 5; text-align: left !important; }
+    .cofrinhos-page .cofrinhos-movements-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.68rem;
+        color: var(--dz-text-muted, var(--bs-secondary-color));
+        margin-bottom: 0.1rem;
+    }
+
+    /* Linha 1: descrição | valor · Linha 2: data | tipo */
+    .cofrinhos-page .cofrinhos-movements-table td[data-label="Descrição"] { order: 1; }
+    .cofrinhos-page .cofrinhos-movements-table td.cofrinhos-mv-amount { order: 2; text-align: right !important; font-size: 0.95rem; }
+    .cofrinhos-page .cofrinhos-movements-table td[data-label="Data"] { order: 3; color: var(--dz-text-muted, var(--bs-secondary-color)); }
+    .cofrinhos-page .cofrinhos-movements-table td[data-label="Tipo"] { order: 4; text-align: right !important; }
+    .cofrinhos-page .cofrinhos-movements-table td:is([data-label="Descrição"], .cofrinhos-mv-amount, [data-label="Data"], [data-label="Tipo"])::before { display: none; }
+    .cofrinhos-page .cofrinhos-movements-table td[data-label="Descrição"] { font-size: 0.9rem; }
+
+    /* Detalhes separados por uma linha fina */
+    .cofrinhos-page .cofrinhos-movements-table tbody tr:not(.cofrinhos-empty-row)::after {
+        content: "";
+        order: 4;
+        grid-column: 1 / -1;
+        height: 1px;
+        background: var(--dz-border);
+    }
+    .cofrinhos-page .cofrinhos-movements-table td.cofrinhos-mv-actions { order: 6; text-align: right !important; align-self: end; }
+    .cofrinhos-page .cofrinhos-movements-table td.cofrinhos-mv-actions:not(:has(form)) { display: none !important; }
+
+    .cofrinhos-page .cofrinhos-movements-table tbody tr.cofrinhos-empty-row,
+    .cofrinhos-page .cofrinhos-movements-table tbody tr.cofrinhos-empty-row > td { display: block; width: 100%; border: 0; }
+}

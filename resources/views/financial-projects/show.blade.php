@@ -818,8 +818,8 @@
                                     $isSaldoInicial = ($movement['kind'] ?? '') === 'saldo_inicial';
                                 @endphp
                                 <tr>
-                                    <td class="text-nowrap">{{ optional($movement['date'])->format('d/m/Y') }}</td>
-                                    <td>
+                                    <td class="text-nowrap" data-label="Data">{{ optional($movement['date'])->format('d/m/Y') }}</td>
+                                    <td data-label="Tipo">
                                         @if(($movement['kind'] ?? '') === 'saldo_inicial')
                                             <span class="badge rounded-pill text-bg-primary-subtle text-primary-emphasis border border-primary-subtle">Saldo Inicial</span>
                                         @elseif(($movement['kind'] ?? '') === 'aporte')
@@ -830,14 +830,14 @@
                                             <span class="badge rounded-pill text-bg-info-subtle text-info-emphasis border border-info-subtle">Juros / Rend.</span>
                                         @endif
                                     </td>
-                                    <td>
+                                    <td data-label="Descrição">
                                         <span class="fw-medium">{{ $movement['description'] }}</span>
                                         @if(!empty($movement['note']))
                                             <span class="small text-secondary d-block">{{ $movement['note'] }}</span>
                                         @endif
                                     </td>
                                     @if($isAsset)
-                                        <td class="text-end text-nowrap">
+                                        <td class="text-end text-nowrap" data-label="Qtd ({{ $cofrinho->assetUnitLabel() }})">
                                             @if($assetQty !== null)
                                                 <span class="fw-semibold {{ $isOut ? 'text-danger' : 'text-success' }}">
                                                     {{ $isOut ? '-' : '+' }}{{ rtrim(rtrim(number_format((float) $assetQty, 8, ',', '.'), '0'), ',') }}
@@ -846,14 +846,14 @@
                                                 <span class="text-secondary">—</span>
                                             @endif
                                         </td>
-                                        <td class="text-end text-nowrap">
+                                        <td class="text-end text-nowrap" data-label="Cotação">
                                             @if($unitPrice !== null)
                                                 <span>R$ {{ number_format((float) $unitPrice, 2, ',', '.') }}</span>
                                             @else
                                                 <span class="text-secondary">—</span>
                                             @endif
                                         </td>
-                                        <td class="text-end text-nowrap">
+                                        <td class="text-end text-nowrap" data-label="PM resultante">
                                             @if($resultingPm !== null)
                                                 <span class="fw-semibold text-primary">R$ {{ number_format((float) $resultingPm, 2, ',', '.') }}</span>
                                             @else
@@ -861,14 +861,14 @@
                                             @endif
                                         </td>
                                     @endif
-                                    <td>{{ $movement['account_name'] ?? '-' }}</td>
-                                    <td>{{ $movement['user_name'] ?? '-' }}</td>
-                                    <td class="text-end text-nowrap">
+                                    <td data-label="Conta">{{ $movement['account_name'] ?? '-' }}</td>
+                                    <td data-label="Registrado por">{{ $movement['user_name'] ?? '-' }}</td>
+                                    <td class="text-end text-nowrap cofrinhos-mv-amount" data-label="Valor">
                                         <span class="fw-semibold {{ $isOut ? 'text-danger' : 'text-success' }}">
                                             {{ $isOut ? '-' : '+' }}R$ {{ number_format(abs($amount), 2, ',', '.') }}
                                         </span>
                                     </td>
-                                    <td class="text-end text-nowrap pe-3">
+                                    <td class="text-end text-nowrap pe-3 cofrinhos-mv-actions">
                                         @if(($isInterest || $isSaldoInicial) && !empty($movement['id']))
                                             <form
                                                 action="{{ route('cofrinhos.interest.destroy', $movement['id']) }}"
