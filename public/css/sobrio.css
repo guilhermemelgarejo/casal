@@ -3247,9 +3247,34 @@ body.modal-open {
 /* Contas: "Lançar rendimento" abaixo do saldo; largura total no celular */
 .accounts-yield-btn { height: 32px; font-size: 0.8rem !important; }
 
-@media (max-width: 575.98px) {
-    .accounts-yield-btn { width: 100%; justify-content: center; }
+/* Conta corrente compacta: nome, saldo e rendimento; o resto fica na edição */
+.accounts-page .accounts-modern-card--compact > .card-body { padding: 0.9rem 1rem !important; }
+.accounts-page .accounts-modern-card--compact > .card-body > div:first-child > .d-flex:first-child { margin-bottom: 0.6rem !important; gap: 0.6rem !important; }
+.accounts-page .accounts-modern-card--compact .accounts-modern-card__avatar {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px;
+    border-radius: 8px !important;
 }
+.accounts-page .accounts-modern-card--compact .accounts-modern-card__avatar svg { width: 16px; height: 16px; }
+.accounts-page .accounts-modern-card--compact .accounts-modern-card__title { font-size: 0.95rem !important; margin-bottom: 0 !important; }
+.accounts-page .accounts-modern-card--compact .accounts-modern-card__badge { font-size: 0.62rem !important; padding: 0.05rem 0.4rem !important; margin-top: 0.15rem; }
+.accounts-page .accounts-modern-card--compact .accounts-action-btn { width: 28px !important; height: 28px !important; }
+.accounts-page .accounts-modern-card--compact > .card-body > .collapse { margin-top: 0.75rem !important; }
+
+.accounts-compact-balance__label {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--dz-text-muted, var(--bs-secondary-color));
+}
+.accounts-compact-balance__value {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+.accounts-compact-balance .accounts-yield-btn { height: 30px; padding: 0 0.65rem !important; font-size: 0.75rem !important; }
 
 /* Cabeçalho do card de conta: nome encolhe, ícones de ação sempre visíveis */
 .accounts-modern-card__actions { flex-shrink: 0; }

@@ -8,7 +8,7 @@
     $typeLabel = $isCard ? 'Cartão' : 'Conta';
 @endphp
 
-<div class="card border-0 accounts-modern-card shadow-sm h-100" style="--card-accent: {{ $account->color }}">
+<div class="card border-0 accounts-modern-card {{ $isCard ? '' : 'accounts-modern-card--compact' }} shadow-sm h-100" style="--card-accent: {{ $account->color }}">
     <div class="accounts-modern-card__accent" aria-hidden="true"></div>
 
     <div class="card-body p-3 p-sm-4 d-flex flex-column justify-content-between">
@@ -26,9 +26,11 @@
                     <div class="min-w-0">
                         <h3 class="accounts-modern-card__title mb-1 text-truncate">{{ $account->name }}</h3>
                         <div class="d-flex align-items-center gap-2 flex-wrap">
-                            <span class="accounts-modern-card__badge {{ $isCard ? 'accounts-modern-card__badge--card' : 'accounts-modern-card__badge--regular' }}">
-                                {{ $typeLabel }}
-                            </span>
+                            @if($isCard)
+                                <span class="accounts-modern-card__badge accounts-modern-card__badge--card">
+                                    {{ $typeLabel }}
+                                </span>
+                            @endif
                             @if($yields)
                                 <span class="accounts-modern-card__badge accounts-modern-card__badge--yield">
                                     <x-dz-icon name="trend-up" /> Rende juros
@@ -101,47 +103,40 @@
                     @endif
                 </div>
             @else
-                {{-- Conta Corrente: Saldo Principal --}}
-                <div class="mb-3">
-                    <span class="text-secondary fw-semibold text-uppercase" style="letter-spacing: 0.05em; font-size: 0.65rem;">Saldo atual</span>
-                    <div class="fs-3 fw-bold {{ $accBal >= 0 ? 'text-body' : 'text-danger' }} duozen-privacy-blur mt-0.5">
-                        R$ {{ number_format($accBal, 2, ',', '.') }}
+                {{-- Conta Corrente: saldo e rendimento --}}
+                <div class="accounts-compact-balance d-flex align-items-end justify-content-between gap-2">
+                    <div class="min-w-0">
+                        <span class="accounts-compact-balance__label">Saldo atual</span>
+                        <div class="accounts-compact-balance__value {{ $accBal >= 0 ? 'text-body' : 'text-danger' }} duozen-privacy-blur text-truncate">
+                            R$ {{ number_format($accBal, 2, ',', '.') }}
+                        </div>
                     </div>
+                    @if($yields)
+                        <button
+                            type="button"
+                            class="dz-btn dz-btn-outline accounts-yield-btn flex-shrink-0"
+                            title="Lançar rendimento/juros nesta conta"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalAccountYield{{ $account->id }}"
+                        >
+                            <x-dz-icon name="plus" /> Rendimento
+                        </button>
+                    @endif
                 </div>
-                @if($yields)
-                    <button
-                        type="button"
-                        class="dz-btn dz-btn-outline accounts-yield-btn mb-3"
-                        title="Lançar rendimento/juros nesta conta"
-                        data-bs-toggle="modal"
-                        data-bs-target="#modalAccountYield{{ $account->id }}"
-                    >
-                        <x-dz-icon name="plus" /> Lançar rendimento
-                    </button>
-                @endif
             @endif
         </div>
 
-        {{-- Rodapé --}}
-        <div class="pt-1 d-flex align-items-center justify-content-between flex-wrap gap-2">
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-                @if(!$isCard)
-                    @if(count($account->getEffectivePaymentMethods()) > 0)
-                        @foreach ($account->getEffectivePaymentMethods() as $pm)
-                            <span class="accounts-mini-chip">{{ $pm }}</span>
-                        @endforeach
-                    @endif
-                @else
-                    <span class="accounts-mini-chip accounts-mini-chip--invoice">
-                        Fatura atual: <strong class="duozen-privacy-blur">R$ {{ number_format($currentInvoice, 2, ',', '.') }}</strong>
-                    </span>
-                    @if($account->credit_card_invoice_due_day)
-                        <span class="accounts-mini-chip">Vencimento dia {{ $account->credit_card_invoice_due_day }}</span>
-                    @endif
+        {{-- Rodapé (cartões) --}}
+        @if($isCard)
+            <div class="pt-1 d-flex align-items-center gap-2 flex-wrap">
+                <span class="accounts-mini-chip accounts-mini-chip--invoice">
+                    Fatura atual: <strong class="duozen-privacy-blur">R$ {{ number_format($currentInvoice, 2, ',', '.') }}</strong>
+                </span>
+                @if($account->credit_card_invoice_due_day)
+                    <span class="accounts-mini-chip">Vencimento dia {{ $account->credit_card_invoice_due_day }}</span>
                 @endif
             </div>
-            <span class="text-secondary" style="font-size: 0.72rem;">Criada em {{ $account->created_at->format('d/m/Y') }}</span>
-        </div>
+        @endif
 
         {{-- Painel de Edição --}}
         <div class="collapse {{ $editOpen ? 'show' : '' }} mt-3" id="edit-account-{{ $account->id }}">
