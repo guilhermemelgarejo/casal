@@ -3254,3 +3254,70 @@ body.modal-open {
 /* Cabeçalho do card de conta: nome encolhe, ícones de ação sempre visíveis */
 .accounts-modern-card__actions { flex-shrink: 0; }
 .accounts-modern-card .min-w-0 { min-width: 0; }
+
+/* ==========================================================================
+   28. Painel: "Últimos lançamentos" em linha única com colunas fixas
+   descrição + categoria | data | valor | ações (largura para até 5 ícones)
+   ========================================================================== */
+@media (min-width: 992px) {
+    .dz-dash-main .tx-list-row-grid {
+        grid-template-columns: fit-content(45%) minmax(0, 1fr) 5.5rem 7.75rem 8.75rem !important;
+        grid-template-areas: "desc meta date amount actions" !important;
+        column-gap: 0.75rem !important;
+        row-gap: 0 !important;
+        align-items: center !important;
+    }
+
+    .dz-dash-main .tx-list-row-description {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .dz-dash-main .tx-list-row-categories {
+        flex-wrap: nowrap !important;
+        overflow: hidden;
+    }
+
+    .dz-dash-main .tx-list-row-categories .tx-category-chip {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .dz-dash-main .tx-list-row-date {
+        justify-self: end;
+        text-align: right;
+    }
+
+    .dz-dash-main .tx-list-row-amount {
+        justify-self: end;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .dz-dash-main .tx-cell-actions {
+        width: 100%;
+        justify-content: flex-end !important;
+        gap: 0.35rem !important;
+    }
+
+    .dz-dash-main .tx-list-row-item { padding: 0.6rem 0.35rem !important; }
+}
+
+@media (min-width: 992px) {
+    .dz-dash-main .tx-list-row-grid {
+        grid-template-columns: minmax(0, max-content) minmax(6.5rem, 1fr) 4.75rem 7rem 8.25rem !important;
+    }
+
+    .dz-dash-main .tx-list-row-categories { min-width: 0; }
+
+    .dz-dash-main .tx-list-row-categories .tx-category-chip {
+        flex-shrink: 1;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .dz-dash-main .tx-list-row-categories .tx-category-chip:first-child { flex-shrink: 0; max-width: 100%; }
+}
