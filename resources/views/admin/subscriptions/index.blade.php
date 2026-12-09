@@ -40,7 +40,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Total</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary">
-                        📊
+                        <x-dz-icon name="chart" />
                     </div>
                 </div>
                 <div>
@@ -58,7 +58,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Ativas</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--success">
-                        💎
+                        <x-dz-icon name="star" />
                     </div>
                 </div>
                 <div>
@@ -75,12 +75,12 @@
             <div class="dz-card dz-kpi-card">
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Em Teste</span>
-                    <div class="dz-kpi-card__icon-box" style="background: rgba(14, 165, 233, 0.15); color: #0284C7;">
+                    <div class="dz-kpi-card__icon-box" style="background: rgba(59, 95, 120, 0.15); color: #3B5F78;">
                         ⏳
                     </div>
                 </div>
                 <div>
-                    <div class="dz-kpi-card__value" style="color: #0284C7;">
+                    <div class="dz-kpi-card__value" style="color: #3B5F78;">
                         {{ $stats['trialing'] }}
                     </div>
                     <div class="dz-kpi-card__footer">
@@ -94,7 +94,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Atenção</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--warning">
-                        ⚠️
+                        <x-dz-icon name="alert" />
                     </div>
                 </div>
                 <div>
@@ -178,7 +178,7 @@
                                         </span>
                                     @elseif (in_array($statusKey, ['past_due', 'unpaid']))
                                         <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2.5 py-1 fw-semibold" style="font-size: 0.72rem;">
-                                            ⚠️ {{ $sub->stripe_status }}
+                                            <x-dz-icon name="alert" /> {{ $sub->stripe_status }}
                                         </span>
                                     @elseif (in_array($statusKey, ['incomplete', 'incomplete_expired']))
                                         <span class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle px-2.5 py-1 fw-semibold" style="font-size: 0.72rem;">
@@ -205,7 +205,7 @@
                                 <td colspan="7" class="p-0">
                                     <div class="text-center py-5 px-3">
                                         <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.5rem;" aria-hidden="true">
-                                            📄
+                                            <x-dz-icon name="document" />
                                         </div>
                                         <p class="fw-bold mb-1" style="color: var(--dz-text-title);">Nenhuma assinatura encontrada</p>
                                         <p class="small text-secondary mb-0 mx-auto" style="max-width: 360px;">Ainda não há registros na tabela de subscrições ou a página filtrada está vazia.</p>

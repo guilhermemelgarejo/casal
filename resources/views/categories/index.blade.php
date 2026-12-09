@@ -61,7 +61,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Metas de Orçamento</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary">
-                        🎯
+                        <x-dz-icon name="target" />
                     </div>
                 </div>
                 <div>
@@ -79,7 +79,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Gasto Real no Mês</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--warning">
-                        📊
+                        <x-dz-icon name="chart" />
                     </div>
                 </div>
                 <div>
@@ -88,7 +88,7 @@
                     </div>
                     @if($totalBudgeted > 0)
                         <div class="dz-progress-bar">
-                            <div class="dz-progress-bar__fill" style="width: {{ $budgetUsagePct }}%; background: #F59E0B;"></div>
+                            <div class="dz-progress-bar__fill" style="width: {{ $budgetUsagePct }}%; background: #8A6116;"></div>
                         </div>
                         <div class="dz-kpi-card__footer" style="margin-top: 0.5rem;">
                             <span>{{ number_format($budgetUsagePct, 1, ',', '.') }}% do planejado</span>
@@ -106,7 +106,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Despesas</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--danger">
-                        🔴
+                        <span class="dz-dot dz-dot--danger" aria-hidden="true"></span>
                     </div>
                 </div>
                 <div>
@@ -124,7 +124,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Receitas</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--success">
-                        🟢
+                        <span class="dz-dot dz-dot--success" aria-hidden="true"></span>
                     </div>
                 </div>
                 <div>

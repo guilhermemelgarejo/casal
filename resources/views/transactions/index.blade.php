@@ -89,8 +89,8 @@
                     <label class="form-label small fw-bold mb-1" style="font-size: 0.72rem; color: var(--dz-text-secondary);">Tipo</label>
                     <select name="type" class="form-select form-select-sm" style="background: var(--dz-bg-canvas); border-color: var(--dz-border); color: var(--dz-text-body); border-radius: var(--dz-radius-md);">
                         <option value="all" @selected(!$filterType || $filterType === 'all')>Todos os tipos</option>
-                        <option value="expense" @selected($filterType === 'expense')>🔴 Apenas Despesas</option>
-                        <option value="income" @selected($filterType === 'income')>🟢 Apenas Receitas</option>
+                        <option value="expense" @selected($filterType === 'expense')>Apenas Despesas</option>
+                        <option value="income" @selected($filterType === 'income')>Apenas Receitas</option>
                     </select>
                 </div>
 
@@ -101,7 +101,7 @@
                         <option value="">Todas as contas</option>
                         @foreach($accounts as $acc)
                             <option value="{{ $acc->id }}" @selected((int)$filterAccountId === (int)$acc->id)>
-                                {{ $acc->isCreditCard() ? '💳 ' : '🏦 ' }}{{ $acc->name }}
+                                {{ $acc->name }}{{ $acc->isCreditCard() ? ' (cartão)' : '' }}
                             </option>
                         @endforeach
                     </select>
@@ -129,7 +129,7 @@
                 <!-- Botões de Ação -->
                 <div class="col-12 col-lg-2 d-flex gap-1">
                     <button type="submit" class="btn btn-sm btn-primary w-100 fw-bold" style="border-radius: var(--dz-radius-md); font-size: 0.78rem;">
-                        🔍 Filtrar
+                        <x-dz-icon name="search" /> Filtrar
                     </button>
                     @if($hasActiveFilters)
                         <a href="{{ route('transactions.index', ['period' => sprintf('%04d-%02d', $year, $month)]) }}" class="btn btn-sm btn-outline-secondary" style="border-radius: var(--dz-radius-md); font-size: 0.78rem;" title="Limpar filtros">
@@ -149,15 +149,13 @@
                         {{ count($transactions) }} movimentação(ões) encontrada(s) • {{ ucfirst($periodLabel) }}
                     </span>
                 </div>
-                <a href="{{ route('dashboard') }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3" style="font-size: 0.75rem;">
-                    ← Voltar ao Painel
-                </a>
+                <a href="{{ route('dashboard') }}" class="dz-text-link">Ir para o Painel</a>
             </div>
 
             <div class="list-group list-group-flush" role="list">
                 @include('transactions.partials.transaction-list-rows', [
                     'emptyTitle' => 'Nenhum lançamento encontrado',
-                    'emptyHint' => 'Tente ajustar os filtros acima ou registre um novo lançamento usando os botões do topo.',
+                    'emptyHint' => 'Tente ajustar os filtros acima ou registre um novo lançamento pelo botão Novo, no topo.',
                 ])
             </div>
         </div>

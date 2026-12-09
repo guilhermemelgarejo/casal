@@ -98,7 +98,7 @@
 
                     <div>
                         <x-input-label for="asset_venda_date_{{ $p->id }}" value="Data da venda" />
-                        <x-text-input id="asset_venda_date_{{ $p->id }}" name="date" type="date" class="mt-1 rounded-3" value="{{ now()->toDateString() }}" required />
+                        <x-text-input id="asset_venda_date_{{ $p->id }}" name="date" type="text" data-duozen-flatpickr="date" autocomplete="off" class="mt-1 rounded-3" value="{{ now()->toDateString() }}" required />
                     </div>
 
                     {{-- Vincular Transacao em Conta --}}

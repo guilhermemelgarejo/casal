@@ -2548,3 +2548,42 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('form.duozen-form-submitting').forEach(resetFormLoading);
     });
 });
+
+/*
+ * Ao abrir qualquer modal, coloca o foco no primeiro campo preenchível
+ * (normalmente o valor). Respeita modais que já focam um campo próprio
+ * e ignora campos de data (o calendário abriria sozinho), caixas de seleção
+ * e campos ocultos. Use data-no-autofocus no modal para desligar.
+ */
+document.addEventListener('shown.bs.modal', (event) => {
+    const modal = event.target;
+    if (!(modal instanceof HTMLElement) || modal.hasAttribute('data-no-autofocus')) {
+        return;
+    }
+
+    const active = document.activeElement;
+    if (active && modal.contains(active) && active.matches('input, select, textarea')) {
+        return;
+    }
+
+    const scope = modal.querySelector('.modal-body') || modal;
+    const candidates = scope.querySelectorAll(
+        'input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([disabled]):not([readonly]), select:not([disabled]), textarea:not([disabled]):not([readonly])'
+    );
+
+    const field = Array.from(candidates).find((el) => {
+        if (el.matches('[data-duozen-flatpickr], .flatpickr-input')) {
+            return false;
+        }
+        return el.offsetParent !== null && el.getClientRects().length > 0;
+    });
+
+    if (!field) {
+        return;
+    }
+
+    field.focus({ preventScroll: true });
+    if (field.matches('input[type="text"], input[type="search"], input:not([type])') && field.value) {
+        field.select();
+    }
+});

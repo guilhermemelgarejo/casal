@@ -21,7 +21,7 @@
     <x-slot name="actions">
         @if ($profileCouple)
             <a href="{{ route('couple.index') }}" class="dz-btn dz-btn-outline">
-                Ver Casal ↗
+                Ver Casal <x-dz-icon name="chevron" class="dz-link-chevron" />
             </a>
         @endif
     </x-slot>
@@ -42,7 +42,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Meu Nome</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary">
-                        👤
+                        <x-dz-icon name="user" />
                     </div>
                 </div>
                 <div>
@@ -60,7 +60,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">E-mail Cadastrado</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--success">
-                        ✉️
+                        <x-dz-icon name="mail" />
                     </div>
                 </div>
                 <div>
@@ -77,8 +77,8 @@
             <div class="dz-card dz-kpi-card">
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Espaço Casal</span>
-                    <div class="dz-kpi-card__icon-box" style="background: rgba(14, 165, 233, 0.15); color: #0284C7;">
-                        👫
+                    <div class="dz-kpi-card__icon-box" style="background: rgba(59, 95, 120, 0.15); color: #3B5F78;">
+                        <x-dz-icon name="users" />
                     </div>
                 </div>
                 <div>
@@ -86,7 +86,7 @@
                         {{ $profileCouple?->name ?? 'Sem casal' }}
                     </div>
                     <div class="dz-kpi-card__footer">
-                        <a href="{{ route('couple.index') }}" style="color: var(--dz-primary); font-weight: 700; text-decoration: none;">Ver configurações ↗</a>
+                        <a href="{{ route('couple.index') }}" style="color: var(--dz-primary); font-weight: 700; text-decoration: none;">Ver configurações <x-dz-icon name="chevron" class="dz-link-chevron" /></a>
                     </div>
                 </div>
             </div>
@@ -96,7 +96,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Segurança</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--warning">
-                        🔒
+                        <x-dz-icon name="lock" />
                     </div>
                 </div>
                 <div>

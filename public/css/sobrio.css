@@ -1,0 +1,3156 @@
+/* ==========================================================================
+   DuoZen — Tema Sóbrio
+   Camada final de estilo (carregada depois de app.css e concept.css).
+   Direção: livro-caixa. Superfícies neutras, um único acento azul-tinta,
+   cores semânticas dessaturadas, sem gradientes, brilhos ou animações
+   decorativas. Altera somente a apresentação; nenhuma regra de negócio.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+    --dz-primary: #1F3A5F;
+    --dz-primary-hover: #172C48;
+    --dz-primary-subtle: #EAEEF3;
+    --dz-primary-border: #B9C6D6;
+    --dz-primary-rgb: 31, 58, 95;
+
+    --dz-success: #2F6B4F;
+    --dz-success-hover: #275C43;
+    --dz-success-subtle: #EAF1EC;
+    --dz-success-border: #BCD3C5;
+    --dz-success-rgb: 47, 107, 79;
+
+    --dz-danger: #9F2D2D;
+    --dz-danger-hover: #872626;
+    --dz-danger-subtle: #F7EBEA;
+    --dz-danger-border: #E0BDBA;
+    --dz-danger-rgb: 159, 45, 45;
+
+    --dz-warning: #8A6116;
+    --dz-warning-subtle: #F6F0E2;
+    --dz-warning-border: #DCC79A;
+
+    --dz-info: #3B5F78;
+    --dz-info-subtle: #EBF0F3;
+    --dz-info-border: #BCCAD4;
+
+    --dz-bg-canvas: #F5F5F6;
+    --dz-bg-sidebar: #F5F5F6;
+    --dz-bg-card: #FFFFFF;
+    --dz-bg-card-subtle: #FAFAFA;
+    --dz-bg-card-hover: #F7F7F8;
+    --dz-bg-glass: rgba(245, 245, 246, 0.78);
+
+    --dz-border: #E6E6E9;
+    --dz-border-subtle: #F0F0F2;
+    --dz-border-hover: #D4D4D8;
+
+    --dz-text-title: #0A0A0B;
+    --dz-text-body: #27272A;
+    --dz-text-secondary: #62626B;
+    --dz-text-muted: #8E8E96;
+
+    --dz-shadow-xs: none;
+    --dz-shadow-sm: 0 1px 2px rgba(10, 10, 11, 0.04);
+    --dz-shadow-md: 0 1px 3px rgba(10, 10, 11, 0.06), 0 1px 2px rgba(10, 10, 11, 0.04);
+    --dz-shadow-lg: 0 24px 48px -12px rgba(10, 10, 11, 0.18), 0 0 0 1px rgba(10, 10, 11, 0.04);
+    --dz-shadow-glow: none;
+
+    --dz-radius-sm: 6px;
+    --dz-radius-md: 8px;
+    --dz-radius-lg: 12px;
+    --dz-radius-xl: 16px;
+
+    --dz-transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    --dz-font: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    /* Bootstrap */
+    --bs-font-sans-serif: var(--dz-font);
+    --bs-body-font-family: var(--dz-font);
+    --bs-body-color: #27272A;
+    --bs-body-color-rgb: 39, 39, 42;
+    --bs-emphasis-color: #0A0A0B;
+    --bs-secondary-color: #62626B;
+    --bs-secondary-color-rgb: 98, 98, 107;
+    --bs-tertiary-bg: #FAFAFA;
+    --bs-tertiary-bg-rgb: 250, 250, 250;
+    --bs-secondary-bg: #F4F4F5;
+    --bs-secondary-bg-rgb: 244, 244, 245;
+    --bs-border-color: #E6E6E9;
+    --bs-border-color-translucent: rgba(23, 24, 26, 0.1);
+
+    --bs-primary: #1F3A5F;
+    --bs-primary-rgb: 31, 58, 95;
+    --bs-primary-text-emphasis: #172C48;
+    --bs-primary-bg-subtle: #EAEEF3;
+    --bs-primary-border-subtle: #B9C6D6;
+    --bs-secondary: #5F6267;
+    --bs-secondary-rgb: 95, 98, 103;
+    --bs-success: #2F6B4F;
+    --bs-success-rgb: 47, 107, 79;
+    --bs-success-text-emphasis: #234F3B;
+    --bs-success-bg-subtle: #EAF1EC;
+    --bs-success-border-subtle: #BCD3C5;
+    --bs-danger: #9F2D2D;
+    --bs-danger-rgb: 159, 45, 45;
+    --bs-danger-text-emphasis: #6E1F1F;
+    --bs-danger-bg-subtle: #F7EBEA;
+    --bs-danger-border-subtle: #E0BDBA;
+    --bs-warning: #8A6116;
+    --bs-warning-rgb: 138, 97, 22;
+    --bs-warning-text-emphasis: #5F420E;
+    --bs-warning-bg-subtle: #F6F0E2;
+    --bs-warning-border-subtle: #DCC79A;
+    --bs-info: #3B5F78;
+    --bs-info-rgb: 59, 95, 120;
+    --bs-info-text-emphasis: #2A4557;
+    --bs-info-bg-subtle: #EBF0F3;
+    --bs-info-border-subtle: #BCCAD4;
+
+    --bs-link-color: #1F3A5F;
+    --bs-link-color-rgb: 31, 58, 95;
+    --bs-link-hover-color: #172C48;
+    --bs-link-hover-color-rgb: 23, 44, 72;
+
+    --bs-border-radius: 8px;
+    --bs-border-radius-sm: 6px;
+    --bs-border-radius-lg: 12px;
+    --bs-border-radius-xl: 12px;
+    --bs-border-radius-xxl: 16px;
+    --bs-box-shadow: 0 1px 3px rgba(23, 24, 26, 0.06);
+    --bs-box-shadow-sm: 0 1px 2px rgba(23, 24, 26, 0.04);
+    --bs-box-shadow-lg: 0 12px 32px rgba(23, 24, 26, 0.12);
+    --bs-focus-ring-color: rgba(31, 58, 95, 0.25);
+}
+
+[data-theme="dark"] {
+    --dz-primary: #5B7BA6;
+    --dz-primary-hover: #6C8BB4;
+    --dz-primary-subtle: rgba(120, 150, 190, 0.14);
+    --dz-primary-border: rgba(120, 150, 190, 0.35);
+    --dz-primary-rgb: 91, 123, 166;
+
+    --dz-success: #6FA88A;
+    --dz-success-hover: #7DB596;
+    --dz-success-subtle: rgba(111, 168, 138, 0.12);
+    --dz-success-border: rgba(111, 168, 138, 0.32);
+    --dz-success-rgb: 111, 168, 138;
+
+    --dz-danger: #CF7A74;
+    --dz-danger-hover: #D98A84;
+    --dz-danger-subtle: rgba(207, 122, 116, 0.12);
+    --dz-danger-border: rgba(207, 122, 116, 0.32);
+    --dz-danger-rgb: 207, 122, 116;
+
+    --dz-warning: #C9A35A;
+    --dz-warning-subtle: rgba(201, 163, 90, 0.12);
+    --dz-warning-border: rgba(201, 163, 90, 0.32);
+
+    --dz-info: #8FA9BD;
+    --dz-info-subtle: rgba(143, 169, 189, 0.12);
+    --dz-info-border: rgba(143, 169, 189, 0.32);
+
+    --dz-bg-canvas: #0A0A0B;
+    --dz-bg-sidebar: #0A0A0B;
+    --dz-bg-card: #131315;
+    --dz-bg-card-subtle: #18181B;
+    --dz-bg-card-hover: #1C1C1F;
+    --dz-bg-glass: rgba(10, 10, 11, 0.75);
+
+    --dz-border: #242427;
+    --dz-border-subtle: #1D1D20;
+    --dz-border-hover: #34343A;
+
+    --dz-text-title: #FAFAFA;
+    --dz-text-body: #D4D4D8;
+    --dz-text-secondary: #A1A1AA;
+    --dz-text-muted: #71717A;
+
+    --dz-shadow-xs: none;
+    --dz-shadow-sm: none;
+    --dz-shadow-md: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --dz-shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --dz-shadow-glow: none;
+
+    --bs-body-bg: #131315;
+    --bs-body-bg-rgb: 19, 19, 21;
+    --bs-body-color: #D4D4D8;
+    --bs-body-color-rgb: 212, 212, 216;
+    --bs-emphasis-color: #FAFAFA;
+    --bs-secondary-color: #A1A1AA;
+    --bs-secondary-color-rgb: 161, 161, 170;
+    --bs-tertiary-bg: #18181B;
+    --bs-tertiary-bg-rgb: 24, 24, 27;
+    --bs-secondary-bg: #1C1C1F;
+    --bs-secondary-bg-rgb: 28, 28, 31;
+    --bs-border-color: #242427;
+    --bs-border-color-translucent: rgba(255, 255, 255, 0.08);
+
+    --bs-primary: #5B7BA6;
+    --bs-primary-rgb: 91, 123, 166;
+    --bs-primary-text-emphasis: #A9BDD8;
+    --bs-primary-bg-subtle: rgba(120, 150, 190, 0.14);
+    --bs-primary-border-subtle: rgba(120, 150, 190, 0.35);
+    --bs-success: #6FA88A;
+    --bs-success-rgb: 111, 168, 138;
+    --bs-success-text-emphasis: #A3CDB6;
+    --bs-success-bg-subtle: rgba(111, 168, 138, 0.12);
+    --bs-success-border-subtle: rgba(111, 168, 138, 0.32);
+    --bs-danger: #CF7A74;
+    --bs-danger-rgb: 207, 122, 116;
+    --bs-danger-text-emphasis: #E5AAA5;
+    --bs-danger-bg-subtle: rgba(207, 122, 116, 0.12);
+    --bs-danger-border-subtle: rgba(207, 122, 116, 0.32);
+    --bs-warning: #C9A35A;
+    --bs-warning-rgb: 201, 163, 90;
+    --bs-warning-text-emphasis: #E0C48E;
+    --bs-warning-bg-subtle: rgba(201, 163, 90, 0.12);
+    --bs-warning-border-subtle: rgba(201, 163, 90, 0.32);
+    --bs-info: #8FA9BD;
+    --bs-info-rgb: 143, 169, 189;
+    --bs-info-text-emphasis: #BCCFDC;
+    --bs-info-bg-subtle: rgba(143, 169, 189, 0.12);
+    --bs-info-border-subtle: rgba(143, 169, 189, 0.32);
+
+    --bs-link-color: #9DB4D3;
+    --bs-link-color-rgb: 157, 180, 211;
+    --bs-link-hover-color: #BCCDE3;
+    --bs-link-hover-color-rgb: 188, 205, 227;
+    --bs-focus-ring-color: rgba(120, 150, 190, 0.35);
+    color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base e tipografia
+   -------------------------------------------------------------------------- */
+body,
+body.dz-concept-body {
+    font-family: var(--dz-font);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    letter-spacing: 0;
+}
+
+body.dz-concept-body {
+    background: var(--dz-bg-canvas);
+    color: var(--dz-text-body);
+    font-size: 0.9375rem;
+    transition: none;
+}
+
+.dz-concept-body h1, .dz-concept-body h2, .dz-concept-body h3,
+.dz-concept-body h4, .dz-concept-body h5, .dz-concept-body h6,
+.dz-concept-body .h1, .dz-concept-body .h2, .dz-concept-body .h3,
+.dz-concept-body .h4, .dz-concept-body .h5, .dz-concept-body .h6 {
+    font-family: var(--dz-font);
+    font-weight: 600 !important;
+    letter-spacing: -0.005em !important;
+    color: var(--dz-text-title);
+}
+
+.dz-concept-body .fw-bolder,
+.dz-concept-body .fw-black,
+.dz-concept-body .fw-extrabold { font-weight: 600 !important; }
+.dz-concept-body .fw-bold { font-weight: 600 !important; }
+
+/* Rótulos em caixa alta com tracking viram rótulos discretos em caixa normal */
+.dz-concept-body .text-uppercase {
+    letter-spacing: 0.02em !important;
+}
+
+.dz-concept-body ::selection {
+    background: rgba(var(--dz-primary-rgb), 0.18);
+}
+
+.dz-concept-body a { text-underline-offset: 2px; }
+
+/* --------------------------------------------------------------------------
+   3. Remoção de gradientes, brilhos e decoração
+   -------------------------------------------------------------------------- */
+.dz-concept-body *:not(.form-select):not(.form-check-input):not(.btn-close):not(.form-control):not(.accordion-button):not(.navbar-toggler-icon):not(.carousel-control-prev-icon):not(.carousel-control-next-icon):not(.flatpickr-calendar *):not(img):not(svg):not(svg *),
+body.guest-sobrio *:not(.form-select):not(.form-check-input):not(.btn-close):not(.form-control):not(img):not(svg):not(svg *) {
+    background-image: none !important;
+    text-shadow: none !important;
+}
+
+.dz-concept-body *::before,
+.dz-concept-body *::after {
+    text-shadow: none !important;
+}
+
+/* Bolhas e auréolas decorativas dos cabeçalhos de página */
+.dz-concept-body [class*="hero"]::before,
+.dz-concept-body [class*="hero"]::after,
+.dz-concept-body .dz-couple-hub-card::before,
+.dz-concept-body .cc-pick-card::before,
+.dz-concept-body .cc-pick-card::after,
+.dz-concept-body .dz-cofrinho-promo__glow,
+.dz-concept-body .dz-demo-badge__pulse {
+    display: none !important;
+}
+
+/* Sem pulsos decorativos (mantém spinners e animações de diálogos) */
+.dz-concept-body [class*="pulse"],
+.dz-concept-body [class*="sync-dot"],
+.dz-concept-body [class*="glow"] {
+    animation: none !important;
+}
+
+/* Cartões não "flutuam" no hover */
+.dz-concept-body [class*="card"]:hover,
+.dz-concept-body [class*="card"]:focus-within,
+.dz-concept-body .dz-btn:hover,
+.dz-concept-body .btn:hover,
+.dz-concept-body .dz-brand__logo:hover {
+    transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Barra superior
+   -------------------------------------------------------------------------- */
+.dz-demo-bar {
+    height: 56px !important;
+    background: var(--dz-bg-card) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: 1px solid var(--dz-border) !important;
+    box-shadow: none !important;
+    padding: 0 1.25rem 0 1rem !important;
+}
+
+.dz-topbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--dz-text-title);
+}
+
+.dz-topbar-brand img {
+    height: 34px !important;
+    max-height: 34px !important;
+    width: auto;
+    display: block;
+}
+
+.dz-topbar-brand__sep {
+    width: 1px;
+    height: 20px;
+    background: var(--dz-border);
+}
+
+.dz-topbar-brand__couple {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--dz-text-secondary);
+    max-width: 22ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dz-control-group {
+    gap: 0 !important;
+    background: var(--dz-bg-card) !important;
+    border: 1px solid var(--dz-border) !important;
+    border-radius: var(--dz-radius-md) !important;
+    padding: 2px !important;
+    height: 32px !important;
+}
+
+.dz-btn-pill {
+    border-radius: 4px !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    padding: 0 0.6rem !important;
+    color: var(--dz-text-secondary) !important;
+    gap: 0.4rem !important;
+}
+
+.dz-btn-pill:hover {
+    background: var(--dz-bg-card-subtle) !important;
+    color: var(--dz-text-title) !important;
+}
+
+.dz-btn-pill.active {
+    background: var(--dz-bg-card-subtle) !important;
+    color: var(--dz-text-title) !important;
+    border-color: var(--dz-border) !important;
+    box-shadow: none !important;
+}
+
+.dz-btn-pill svg { flex-shrink: 0; }
+
+.dz-btn-icon {
+    border-radius: var(--dz-radius-md) !important;
+    border: 1px solid var(--dz-border) !important;
+    background: var(--dz-bg-card) !important;
+    color: var(--dz-text-body) !important;
+    box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Barra lateral e gaveta
+   -------------------------------------------------------------------------- */
+.dz-sidebar {
+    top: 56px !important;
+    height: calc(100vh - 56px) !important;
+    width: 240px !important;
+    background: var(--dz-bg-sidebar) !important;
+    border-right: 1px solid var(--dz-border) !important;
+    padding: 1rem 0.75rem 0.85rem !important;
+}
+
+.dz-main {
+    margin-left: 240px !important;
+    width: calc(100% - 240px) !important;
+    padding: calc(56px + 1.75rem) 2.25rem 3rem !important;
+}
+
+.dz-nav-section {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--dz-text-muted);
+    padding: 0 0.7rem;
+    margin: 1rem 0 0.35rem;
+}
+
+.dz-nav-section:first-child { margin-top: 0.25rem; }
+
+.dz-nav-menu { gap: 1px !important; }
+
+.dz-nav-link {
+    position: relative;
+    gap: 0.7rem !important;
+    padding: 0.45rem 0.7rem !important;
+    border-radius: var(--dz-radius-md) !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    color: var(--dz-text-secondary) !important;
+    background: transparent !important;
+}
+
+.dz-nav-link:hover {
+    color: var(--dz-text-title) !important;
+    background: var(--dz-bg-card-subtle) !important;
+}
+
+.dz-nav-link.active {
+    color: var(--dz-text-title) !important;
+    background: var(--dz-bg-card) !important;
+    font-weight: 600 !important;
+    box-shadow: inset 0 0 0 1px var(--dz-border);
+}
+
+.dz-nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: -0.75rem;
+    top: 0.45rem;
+    bottom: 0.45rem;
+    width: 2px;
+    background: var(--dz-primary);
+}
+
+.dz-nav-link.active .dz-nav-link__icon { color: var(--dz-primary); }
+
+.dz-nav-link__icon svg { width: 17px; height: 17px; stroke-width: 1.75; }
+
+.dz-nav-link__badge {
+    background: transparent !important;
+    color: var(--dz-danger) !important;
+    border: 1px solid var(--dz-danger-border);
+    border-radius: var(--dz-radius-sm) !important;
+    font-size: 0.7rem !important;
+    font-weight: 600 !important;
+    padding: 0 0.35rem !important;
+    line-height: 1.4;
+}
+
+.dz-couple-status {
+    background: transparent !important;
+    border: 1px solid var(--dz-border) !important;
+    border-radius: var(--dz-radius-md) !important;
+}
+
+.dz-avatar {
+    background: var(--dz-bg-card-subtle) !important;
+    color: var(--dz-text-title) !important;
+    border: 1px solid var(--dz-border-hover) !important;
+    font-weight: 600 !important;
+}
+
+.dz-couple-status__sync-dot { background: var(--dz-success) !important; }
+
+.dz-sidebar-footer {
+    border-top: 1px solid var(--dz-border) !important;
+    padding-top: 0.75rem !important;
+    gap: 0.5rem !important;
+}
+
+.dz-user-block {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.25rem 0.35rem;
+    min-width: 0;
+}
+
+.dz-user-block__initial {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--dz-text-title);
+    background: var(--dz-bg-card-subtle);
+    border: 1px solid var(--dz-border);
+}
+
+.dz-user-block__text { min-width: 0; line-height: 1.25; }
+.dz-user-block__name { font-size: 0.8125rem; font-weight: 600; color: var(--dz-text-title); }
+.dz-user-block__email { font-size: 0.72rem; color: var(--dz-text-muted); }
+
+.dz-user-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+}
+
+.dz-user-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.45rem;
+    border: 0;
+    background: transparent;
+    border-radius: var(--dz-radius-sm);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--dz-text-secondary);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dz-user-link:hover {
+    color: var(--dz-text-title);
+    background: var(--dz-bg-card-subtle);
+}
+
+.dz-user-link--danger:hover { color: var(--dz-danger); }
+
+.dz-mobile-drawer {
+    background: var(--dz-bg-sidebar) !important;
+    border-right: 1px solid var(--dz-border) !important;
+    box-shadow: var(--dz-shadow-lg) !important;
+}
+
+.dz-drawer-backdrop { background: rgba(17, 18, 19, 0.45) !important; backdrop-filter: none !important; }
+
+.dz-bottom-nav {
+    background: var(--dz-bg-card) !important;
+    border-top: 1px solid var(--dz-border) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+.dz-bottom-nav__item {
+    color: var(--dz-text-muted) !important;
+    font-weight: 500 !important;
+}
+
+.dz-bottom-nav__item.active {
+    color: var(--dz-text-title) !important;
+    background: transparent !important;
+}
+
+.dz-bottom-nav__item.active svg { color: var(--dz-primary); }
+
+/* --------------------------------------------------------------------------
+   6. Cabeçalho de página (topbar dentro do conteúdo)
+   -------------------------------------------------------------------------- */
+.dz-topbar {
+    align-items: flex-end !important;
+    gap: 1rem !important;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.75rem !important;
+    border-bottom: 1px solid var(--dz-border);
+}
+
+.dz-page-title,
+.dz-topbar h1,
+.dz-topbar h2 {
+    font-size: 1.375rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.25 !important;
+    color: var(--dz-text-title) !important;
+}
+
+.dz-topbar p,
+.dz-topbar .text-secondary,
+.dz-topbar .text-muted {
+    color: var(--dz-text-secondary) !important;
+}
+
+.dz-period-nav {
+    border-radius: var(--dz-radius-md) !important;
+    box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Botões
+   -------------------------------------------------------------------------- */
+.dz-btn,
+.dz-concept-body .btn {
+    border-radius: var(--dz-radius-md) !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+    letter-spacing: 0 !important;
+}
+
+.dz-btn {
+    font-size: 0.85rem !important;
+    padding: 0.45rem 0.9rem !important;
+    gap: 0.45rem !important;
+}
+
+.dz-btn-primary,
+.dz-btn-primary:focus {
+    background: var(--dz-primary) !important;
+    border-color: var(--dz-primary) !important;
+    color: #FFFFFF !important;
+}
+
+.dz-btn-primary:hover {
+    background: var(--dz-primary-hover) !important;
+    border-color: var(--dz-primary-hover) !important;
+    color: #FFFFFF !important;
+}
+
+.dz-btn-outline {
+    background: var(--dz-bg-card) !important;
+    border-color: var(--dz-border-hover) !important;
+    color: var(--dz-text-title) !important;
+}
+
+.dz-btn-outline:hover {
+    background: var(--dz-bg-card-subtle) !important;
+}
+
+/* Receita / Despesa: neutros, com indicação de cor só no ícone */
+.dz-btn-success,
+.dz-btn-danger {
+    background: var(--dz-bg-card) !important;
+    border-color: var(--dz-border-hover) !important;
+    color: var(--dz-text-title) !important;
+}
+
+.dz-btn-success svg { color: var(--dz-success); }
+.dz-btn-danger svg { color: var(--dz-danger); }
+
+.dz-btn-success:hover,
+.dz-btn-danger:hover {
+    background: var(--dz-bg-card-subtle) !important;
+    color: var(--dz-text-title) !important;
+}
+
+.dz-concept-body .btn.rounded-pill,
+.dz-concept-body .btn-lg,
+.dz-concept-body .btn-sm {
+    border-radius: var(--dz-radius-md) !important;
+}
+
+.dz-concept-body .btn-primary,
+.dz-main .btn-primary {
+    --bs-btn-bg: var(--dz-primary);
+    --bs-btn-border-color: var(--dz-primary);
+    --bs-btn-hover-bg: var(--dz-primary-hover);
+    --bs-btn-hover-border-color: var(--dz-primary-hover);
+    --bs-btn-active-bg: var(--dz-primary-hover);
+    --bs-btn-active-border-color: var(--dz-primary-hover);
+    --bs-btn-disabled-bg: var(--dz-primary);
+    --bs-btn-disabled-border-color: var(--dz-primary);
+    background: var(--dz-primary) !important;
+    border-color: var(--dz-primary) !important;
+    color: #FFFFFF !important;
+}
+
+.dz-concept-body .btn-primary:hover,
+.dz-main .btn-primary:hover {
+    background: var(--dz-primary-hover) !important;
+    border-color: var(--dz-primary-hover) !important;
+}
+
+.dz-concept-body .btn-success {
+    --bs-btn-bg: var(--dz-success);
+    --bs-btn-border-color: var(--dz-success);
+    --bs-btn-hover-bg: var(--dz-success-hover);
+    --bs-btn-hover-border-color: var(--dz-success-hover);
+    --bs-btn-active-bg: var(--dz-success-hover);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+}
+
+.dz-concept-body .btn-danger {
+    --bs-btn-bg: var(--dz-danger);
+    --bs-btn-border-color: var(--dz-danger);
+    --bs-btn-hover-bg: var(--dz-danger-hover);
+    --bs-btn-hover-border-color: var(--dz-danger-hover);
+    --bs-btn-active-bg: var(--dz-danger-hover);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+}
+
+.dz-concept-body .btn-warning {
+    --bs-btn-bg: var(--dz-warning);
+    --bs-btn-border-color: var(--dz-warning);
+    --bs-btn-hover-bg: var(--dz-warning);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+}
+
+.dz-concept-body .btn-info {
+    --bs-btn-bg: var(--dz-info);
+    --bs-btn-border-color: var(--dz-info);
+    --bs-btn-hover-bg: var(--dz-info);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+}
+
+.dz-concept-body .btn-outline-primary,
+.dz-main .btn-outline-primary {
+    color: var(--dz-primary) !important;
+    border-color: var(--dz-primary-border) !important;
+    background: transparent !important;
+}
+
+.dz-concept-body .btn-outline-primary:hover,
+.dz-main .btn-outline-primary:hover {
+    background: var(--dz-primary-subtle) !important;
+    color: var(--dz-primary) !important;
+}
+
+[data-theme="dark"] .dz-concept-body .btn-outline-primary,
+[data-theme="dark"] .dz-main .btn-outline-primary,
+[data-theme="dark"] .dz-main .btn-outline-primary:hover { color: #A9BDD8 !important; }
+
+.dz-concept-body .btn-outline-secondary,
+.dz-concept-body .btn-light {
+    --bs-btn-color: var(--dz-text-title);
+    --bs-btn-border-color: var(--dz-border-hover);
+    --bs-btn-bg: var(--dz-bg-card);
+    --bs-btn-hover-color: var(--dz-text-title);
+    --bs-btn-hover-bg: var(--dz-bg-card-subtle);
+    --bs-btn-hover-border-color: var(--dz-border-hover);
+    --bs-btn-active-color: var(--dz-text-title);
+    --bs-btn-active-bg: var(--dz-bg-card-subtle);
+    --bs-btn-active-border-color: var(--dz-border-hover);
+}
+
+.dz-concept-body .btn-outline-success {
+    --bs-btn-color: var(--dz-success);
+    --bs-btn-border-color: var(--dz-success-border);
+    --bs-btn-hover-bg: var(--dz-success-subtle);
+    --bs-btn-hover-color: var(--dz-success);
+    --bs-btn-hover-border-color: var(--dz-success-border);
+    --bs-btn-active-bg: var(--dz-success-subtle);
+    --bs-btn-active-color: var(--dz-success);
+}
+
+.dz-concept-body .btn-outline-danger {
+    --bs-btn-color: var(--dz-danger);
+    --bs-btn-border-color: var(--dz-danger-border);
+    --bs-btn-hover-bg: var(--dz-danger-subtle);
+    --bs-btn-hover-color: var(--dz-danger);
+    --bs-btn-hover-border-color: var(--dz-danger-border);
+    --bs-btn-active-bg: var(--dz-danger-subtle);
+    --bs-btn-active-color: var(--dz-danger);
+}
+
+.dz-concept-body .btn-outline-warning {
+    --bs-btn-color: var(--dz-warning);
+    --bs-btn-border-color: var(--dz-warning-border);
+    --bs-btn-hover-bg: var(--dz-warning-subtle);
+    --bs-btn-hover-color: var(--dz-warning);
+    --bs-btn-hover-border-color: var(--dz-warning-border);
+}
+
+.dz-concept-body .btn-outline-info {
+    --bs-btn-color: var(--dz-info);
+    --bs-btn-border-color: var(--dz-info-border);
+    --bs-btn-hover-bg: var(--dz-info-subtle);
+    --bs-btn-hover-color: var(--dz-info);
+    --bs-btn-hover-border-color: var(--dz-info-border);
+}
+
+.dz-concept-body .btn:focus-visible,
+.dz-btn:focus-visible {
+    outline: 2px solid var(--dz-primary) !important;
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Superfícies: cartões, painéis, cabeçalhos de seção
+   -------------------------------------------------------------------------- */
+.dz-card,
+.dz-concept-body .card {
+    border-radius: var(--dz-radius-lg) !important;
+    border: 1px solid var(--dz-border) !important;
+    box-shadow: none !important;
+    background-color: var(--dz-bg-card);
+}
+
+.dz-card:hover,
+.dz-concept-body .card:hover {
+    box-shadow: none !important;
+    border-color: var(--dz-border) !important;
+}
+
+.dz-concept-body .card-header,
+.dz-concept-body .card-footer {
+    background-color: var(--dz-bg-card-subtle);
+    border-color: var(--dz-border);
+}
+
+/* Faixas "hero" no topo das páginas: painel liso com borda */
+.dz-concept-body [class$="-hero"],
+.dz-concept-body [class*="-hero "],
+.dz-concept-body [class*="-hero-head"],
+.dz-concept-body [class*="-hero-body"] {
+    background-color: var(--dz-bg-card) !important;
+    border: 1px solid var(--dz-border) !important;
+    border-radius: var(--dz-radius-lg) !important;
+    box-shadow: none !important;
+}
+
+/* Cabeçalhos de seções e listas: fundo neutro discreto */
+.dz-concept-body [class*="-head--"]:not([class*="__"]),
+.dz-concept-body [class*="list-header"]:not([class*="__"]),
+.dz-concept-body [class*="section-head"]:not([class*="__"]),
+.dz-concept-body [class*="summary-head"]:not([class*="__"]),
+.dz-concept-body [class*="meta-head"]:not([class*="__"]),
+.dz-concept-body [class*="__top"],
+.dz-concept-body .tx-index-head,
+.dz-concept-body .admin-subs-head,
+.dz-concept-body .dashboard-tx-list-head,
+.dz-concept-body .rt-modal-head,
+.dz-concept-body .couple-invite-head,
+.dz-concept-body .cc-statement-header--paid,
+.dz-concept-body .cc-statement-header--partial,
+.dz-concept-body .cc-statement-header--open {
+    background-color: var(--dz-bg-card-subtle) !important;
+}
+
+/* Cartões-resumo e KPIs: brancos; a cor fica só no número */
+.dz-concept-body [class*="summary-card"]:not([class*="__"]),
+.dz-concept-body [class*="summary-stat"]:not([class*="__"]),
+.dz-concept-body [class*="kpi-card"]:not([class*="__"]),
+.dz-concept-body [class*="info-card--"]:not([class*="__"]),
+.dz-concept-body .dz-stat-card,
+.dz-concept-body .dz-tip-card,
+.dz-concept-body .dz-form-panel,
+.dz-concept-body .dz-couple-balance-card,
+.dz-concept-body .accounts-metric,
+.dz-concept-body .accounts-edit-panel,
+.dz-concept-body .reports-filter-shell,
+.dz-concept-body .cofrinhos-filter-shell,
+.dz-concept-body .cc-statements-help,
+.dz-concept-body .cc-picker-toolbar-inner,
+.dz-concept-body .dashboard-balance-panel,
+.dz-concept-body .couple-member-card,
+.dz-concept-body .cofrinhos-project-card__body,
+.dz-concept-body .cofrinhos-movements-hero,
+.dz-concept-body .profile-access__header {
+    background-color: var(--dz-bg-card) !important;
+    box-shadow: none !important;
+}
+
+.dz-concept-body [class*="summary-card"]:not([class*="__"]),
+.dz-concept-body [class*="summary-stat"]:not([class*="__"]),
+.dz-concept-body [class*="kpi-card"]:not([class*="__"]),
+.dz-concept-body .dz-stat-card {
+    border: 1px solid var(--dz-border) !important;
+    border-radius: var(--dz-radius-lg) !important;
+}
+
+/* Ícones decorativos dentro dos cartões-resumo: monocromáticos */
+.dz-concept-body [class*="summary-card__icon"],
+.dz-concept-body [class*="summary-stat__icon"],
+.dz-concept-body [class*="kpi-card__icon"],
+.dz-concept-body .dz-kpi-card__icon-box {
+    background: var(--dz-bg-card-subtle) !important;
+    color: var(--dz-text-secondary) !important;
+    border: 1px solid var(--dz-border) !important;
+    box-shadow: none !important;
+    border-radius: var(--dz-radius-md) !important;
+}
+
+/* Estados vazios */
+.dz-concept-body [class*="-empty"]:not([class*="__"]):not(.form-control):not(input) {
+    background-color: var(--dz-bg-card-subtle) !important;
+    box-shadow: none !important;
+}
+
+/* Faixas de destaque das listas (acentos coloridos) ficam finas */
+.dz-concept-body [class*="__accent"] {
+    opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   9. Formulários
+   -------------------------------------------------------------------------- */
+.dz-concept-body .form-control,
+.dz-concept-body .form-select,
+.dz-concept-body .input-group-text,
+.dz-input {
+    border-radius: var(--dz-radius-md) !important;
+    border-color: var(--dz-border-hover);
+    box-shadow: none;
+}
+
+.dz-concept-body .form-control:focus,
+.dz-concept-body .form-select:focus,
+.dz-input:focus {
+    border-color: var(--dz-primary) !important;
+    box-shadow: 0 0 0 3px rgba(var(--dz-primary-rgb), 0.15) !important;
+}
+
+.dz-concept-body .form-label,
+.dz-input-label {
+    font-weight: 500 !important;
+    color: var(--dz-text-body);
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.dz-concept-body .form-check-input:checked {
+    background-color: var(--dz-primary);
+    border-color: var(--dz-primary);
+}
+
+.dz-concept-body .form-switch .form-check-input:checked {
+    background-color: var(--dz-primary);
+}
+
+.dz-concept-body .input-group > .form-control,
+.dz-concept-body .input-group > .form-select,
+.dz-concept-body .input-group > .input-group-text,
+.dz-concept-body .input-group > .btn {
+    border-radius: 0 !important;
+}
+.dz-concept-body .input-group > :first-child { border-top-left-radius: var(--dz-radius-md) !important; border-bottom-left-radius: var(--dz-radius-md) !important; }
+.dz-concept-body .input-group > :last-child { border-top-right-radius: var(--dz-radius-md) !important; border-bottom-right-radius: var(--dz-radius-md) !important; }
+
+/* --------------------------------------------------------------------------
+   10. Selos, alertas, barras de progresso
+   -------------------------------------------------------------------------- */
+.dz-concept-body .badge,
+.dz-concept-body [class*="__badge"],
+.dz-concept-body [class*="-chip"]:not(.dz-reminder-chip),
+.dz-concept-body .dz-due-pill,
+.dz-concept-body .dz-partner-tag,
+.dz-concept-body .dz-couple-pill-chip {
+    border-radius: var(--dz-radius-sm) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+}
+
+.dz-concept-body .badge.rounded-pill { border-radius: var(--dz-radius-sm) !important; }
+
+.dz-concept-body .badge.bg-primary,
+.dz-concept-body .badge.text-bg-primary { background-color: var(--dz-primary-subtle) !important; color: var(--dz-primary) !important; }
+.dz-concept-body .badge.bg-success,
+.dz-concept-body .badge.text-bg-success { background-color: var(--dz-success-subtle) !important; color: var(--dz-success) !important; }
+.dz-concept-body .badge.bg-danger,
+.dz-concept-body .badge.text-bg-danger { background-color: var(--dz-danger-subtle) !important; color: var(--dz-danger) !important; }
+.dz-concept-body .badge.bg-warning,
+.dz-concept-body .badge.text-bg-warning { background-color: var(--dz-warning-subtle) !important; color: var(--dz-warning) !important; }
+.dz-concept-body .badge.bg-info,
+.dz-concept-body .badge.text-bg-info { background-color: var(--dz-info-subtle) !important; color: var(--dz-info) !important; }
+.dz-concept-body .badge.bg-secondary,
+.dz-concept-body .badge.text-bg-secondary { background-color: var(--dz-bg-card-subtle) !important; color: var(--dz-text-secondary) !important; border: 1px solid var(--dz-border); }
+[data-theme="dark"] .dz-concept-body .badge.bg-primary,
+[data-theme="dark"] .dz-concept-body .badge.text-bg-primary { color: #A9BDD8 !important; }
+
+.dz-concept-body .alert {
+    border-radius: var(--dz-radius-md) !important;
+    box-shadow: none !important;
+    border-width: 1px;
+    border-left-width: 3px;
+}
+
+.dz-concept-body .alert-primary { --bs-alert-bg: var(--dz-primary-subtle); --bs-alert-border-color: var(--dz-primary-border); --bs-alert-color: var(--dz-text-title); border-left-color: var(--dz-primary); }
+.dz-concept-body .alert-success { --bs-alert-bg: var(--dz-success-subtle); --bs-alert-border-color: var(--dz-success-border); --bs-alert-color: var(--dz-text-title); border-left-color: var(--dz-success); }
+.dz-concept-body .alert-danger { --bs-alert-bg: var(--dz-danger-subtle); --bs-alert-border-color: var(--dz-danger-border); --bs-alert-color: var(--dz-text-title); border-left-color: var(--dz-danger); }
+.dz-concept-body .alert-warning { --bs-alert-bg: var(--dz-warning-subtle); --bs-alert-border-color: var(--dz-warning-border); --bs-alert-color: var(--dz-text-title); border-left-color: var(--dz-warning); }
+.dz-concept-body .alert-info { --bs-alert-bg: var(--dz-info-subtle); --bs-alert-border-color: var(--dz-info-border); --bs-alert-color: var(--dz-text-title); border-left-color: var(--dz-info); }
+.dz-concept-body .alert-secondary,
+.dz-concept-body .alert-light { --bs-alert-bg: var(--dz-bg-card-subtle); --bs-alert-border-color: var(--dz-border); --bs-alert-color: var(--dz-text-body); border-left-color: var(--dz-border-hover); }
+
+.dz-concept-body .progress,
+.dz-progress-bar {
+    border-radius: 2px !important;
+    background-color: var(--dz-border-subtle) !important;
+    box-shadow: none !important;
+}
+
+.dz-concept-body .progress-bar,
+.dz-progress-bar__fill { border-radius: 2px !important; }
+.dz-concept-body .progress-bar:not([class*="bg-"]) { background-color: var(--dz-primary); }
+
+.dz-progress-bar__fill--primary { background-color: var(--dz-primary) !important; }
+.dz-progress-bar__fill--success { background-color: var(--dz-success) !important; }
+.dz-progress-bar__fill--danger { background-color: var(--dz-danger) !important; }
+.dz-progress-bar__fill--warning { background-color: var(--dz-warning) !important; }
+
+.dz-concept-body .cofrinhos-progress__bar { background-color: var(--cofrinho-accent, var(--dz-primary)) !important; }
+.dz-concept-body .cofrinhos-progress__bar--done { background-color: var(--dz-success) !important; }
+
+.dz-split-bar__segment--user1 { background-color: var(--dz-primary) !important; }
+.dz-split-bar__segment--user2 { background-color: #8A8D92 !important; }
+.dz-split-legend__dot { border-radius: 2px !important; }
+
+.couple-member-avatar,
+.couple-member-avatar--partner,
+.admin-subs-user__avatar,
+.app-navbar-user-avatar {
+    background-color: var(--dz-bg-card-subtle) !important;
+    color: var(--dz-text-title) !important;
+    border: 1px solid var(--dz-border-hover) !important;
+    box-shadow: none !important;
+}
+
+.dz-demo-badge {
+    background-color: var(--dz-primary) !important;
+    box-shadow: none !important;
+    border-radius: var(--dz-radius-sm) !important;
+}
+
+.landing-cta-band { background-color: var(--dz-primary) !important; }
+
+/* Cartão de crédito "físico" no seletor de faturas: cor sólida e discreta */
+.dz-concept-body .cc-pick-card {
+    background-color: color-mix(in srgb, var(--cc-brand, #2A2B2E) 70%, #1A1B1D) !important;
+    box-shadow: none !important;
+    border-radius: var(--dz-radius-lg) !important;
+}
+
+.dz-concept-body .cc-pick-card-chip {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.dz-concept-body .dz-cc-card {
+    background-color: var(--dz-bg-card) !important;
+    box-shadow: none !important;
+}
+
+/* Promo de cofrinhos: vira um aviso neutro */
+.dz-concept-body .dz-cofrinho-promo,
+.dz-concept-body .dz-cofrinho-promo__inner {
+    background-color: var(--dz-bg-card) !important;
+    border-color: var(--dz-border) !important;
+    box-shadow: none !important;
+    color: var(--dz-text-body) !important;
+}
+
+.app-navbar .dropdown-item.dz-cofrinho-nav-spotlight,
+.app-navbar .dropdown-item.dz-cofrinho-nav-spotlight:focus {
+    background-color: var(--dz-primary) !important;
+}
+
+/* Lembretes */
+.dz-reminder-chip {
+    background-color: var(--dz-bg-card) !important;
+    border-radius: var(--dz-radius-md) !important;
+    box-shadow: none !important;
+}
+
+.dz-reminder-chip--overdue {
+    border-color: var(--dz-danger-border) !important;
+    box-shadow: inset 3px 0 0 var(--dz-danger) !important;
+}
+
+.rt-reminder-card,
+.rt-reminder-card--overdue {
+    background-color: var(--dz-bg-card) !important;
+    box-shadow: none !important;
+}
+
+.rt-reminder-card--overdue { box-shadow: inset 3px 0 0 var(--dz-danger) !important; }
+
+/* --------------------------------------------------------------------------
+   11. Tabelas e listas
+   -------------------------------------------------------------------------- */
+.dz-concept-body .table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: var(--dz-bg-card-subtle);
+    --bs-table-hover-bg: var(--dz-bg-card-subtle);
+    --bs-table-border-color: var(--dz-border-subtle);
+    font-variant-numeric: tabular-nums;
+}
+
+.dz-concept-body .table > thead th,
+.dz-concept-body .table > thead td {
+    font-size: 0.75rem;
+    font-weight: 500 !important;
+    color: var(--dz-text-secondary) !important;
+    background-color: var(--dz-bg-card-subtle) !important;
+    border-bottom: 1px solid var(--dz-border) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+
+.dz-concept-body .list-group {
+    --bs-list-group-border-color: var(--dz-border-subtle);
+    --bs-list-group-action-hover-bg: var(--dz-bg-card-subtle);
+    --bs-list-group-active-bg: var(--dz-primary);
+    --bs-list-group-active-border-color: var(--dz-primary);
+}
+
+/* Linha de receita: sem fundo verde, só o valor colorido */
+.dz-concept-body .tx-list-row--income,
+.dz-concept-body [class*="row--income"] {
+    background-color: transparent !important;
+}
+
+/* Destaque de lançamento focado: contorno discreto */
+.dz-concept-body [class*="--focused"],
+.dz-concept-body [class*="focus-highlight"] {
+    box-shadow: inset 0 0 0 1px var(--dz-primary) !important;
+    background-color: var(--dz-primary-subtle) !important;
+    animation: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. Abas e navegação interna
+   -------------------------------------------------------------------------- */
+.dz-concept-body .nav-pills .nav-link {
+    border-radius: var(--dz-radius-md) !important;
+    font-weight: 500;
+    color: var(--dz-text-secondary);
+}
+
+.dz-concept-body .nav-pills .nav-link.active,
+.dz-concept-body .nav-pills .show > .nav-link {
+    background-color: var(--dz-bg-card) !important;
+    color: var(--dz-text-title) !important;
+    box-shadow: inset 0 0 0 1px var(--dz-border-hover) !important;
+}
+
+.dz-concept-body .nav-tabs .nav-link.active {
+    color: var(--dz-text-title);
+    font-weight: 600;
+}
+
+.dz-tx-tab,
+.dz-reminder-filter-btn {
+    border-radius: var(--dz-radius-md) !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+}
+
+.dz-tx-tab.active,
+.dz-reminder-filter-btn.active {
+    background: var(--dz-bg-card) !important;
+    color: var(--dz-text-title) !important;
+    box-shadow: inset 0 0 0 1px var(--dz-border-hover) !important;
+}
+
+.dz-concept-body .btn-check:checked + .btn,
+.dz-concept-body .btn-group > .btn.active {
+    background-color: var(--dz-primary-subtle) !important;
+    border-color: var(--dz-primary-border) !important;
+    color: var(--dz-text-title) !important;
+}
+
+.dz-concept-body .page-link {
+    border-radius: var(--dz-radius-sm) !important;
+    color: var(--dz-text-body);
+}
+
+.dz-concept-body .page-item.active .page-link {
+    background-color: var(--dz-primary);
+    border-color: var(--dz-primary);
+}
+
+.dz-concept-body .dropdown-menu {
+    border-radius: var(--dz-radius-md) !important;
+    border: 1px solid var(--dz-border) !important;
+    box-shadow: var(--dz-shadow-lg) !important;
+    padding: 0.3rem;
+}
+
+.dz-concept-body .dropdown-item {
+    border-radius: var(--dz-radius-sm);
+    font-size: 0.875rem;
+}
+
+.dz-concept-body .dropdown-item.active,
+.dz-concept-body .dropdown-item:active {
+    background-color: var(--dz-primary-subtle);
+    color: var(--dz-text-title);
+}
+
+/* --------------------------------------------------------------------------
+   13. Modais e diálogos
+   -------------------------------------------------------------------------- */
+body .modal .modal-content {
+    border-radius: var(--dz-radius-lg) !important;
+    border: 1px solid var(--dz-border) !important;
+    box-shadow: var(--dz-shadow-lg) !important;
+    background-color: var(--dz-bg-card);
+}
+
+body .modal .modal-header,
+body .modal .modal-footer {
+    background-color: var(--dz-bg-card) !important;
+    border-color: var(--dz-border) !important;
+}
+
+body .modal .modal-header .modal-title {
+    font-size: 1.0625rem !important;
+    font-weight: 600 !important;
+}
+
+body .modal .modal-header.tx-modal-head--danger {
+    background-color: var(--dz-bg-card) !important;
+    box-shadow: inset 0 3px 0 var(--dz-danger);
+}
+
+.modal-backdrop.show { opacity: 0.45; }
+
+.swal2-popup {
+    border-radius: var(--dz-radius-lg) !important;
+    box-shadow: var(--dz-shadow-lg) !important;
+    font-family: var(--dz-font) !important;
+}
+
+.swal2-title { font-weight: 600 !important; }
+
+.swal2-icon {
+    transform: scale(0.8);
+    margin-bottom: 0 !important;
+}
+
+.swal2-icon.swal2-warning { border-color: var(--dz-warning-border) !important; color: var(--dz-warning) !important; }
+.swal2-icon.swal2-error { border-color: var(--dz-danger-border) !important; }
+.swal2-icon.swal2-error [class^=swal2-x-mark-line] { background-color: var(--dz-danger) !important; }
+.swal2-icon.swal2-success { border-color: var(--dz-success-border) !important; color: var(--dz-success) !important; }
+.swal2-icon.swal2-success [class^=swal2-success-line] { background-color: var(--dz-success) !important; }
+.swal2-icon.swal2-success .swal2-success-ring { border-color: var(--dz-success-border) !important; }
+.swal2-icon.swal2-info,
+.swal2-icon.swal2-question { border-color: var(--dz-info-border) !important; color: var(--dz-info) !important; }
+
+.tooltip .tooltip-inner {
+    border-radius: var(--dz-radius-sm) !important;
+    font-family: var(--dz-font);
+    font-weight: 400;
+    box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   14. Cores semânticas de texto (valores)
+   -------------------------------------------------------------------------- */
+.dz-concept-body .text-primary { color: var(--dz-primary) !important; }
+[data-theme="dark"] .dz-concept-body .text-primary { color: #A9BDD8 !important; }
+.dz-concept-body .text-success { color: var(--dz-success) !important; }
+.dz-concept-body .text-danger { color: var(--dz-danger) !important; }
+.dz-concept-body .text-warning { color: var(--dz-warning) !important; }
+.dz-concept-body .text-info { color: var(--dz-info) !important; }
+
+.dz-concept-body .bg-primary-subtle { background-color: var(--dz-primary-subtle) !important; }
+.dz-concept-body .bg-success-subtle { background-color: var(--dz-success-subtle) !important; }
+.dz-concept-body .bg-danger-subtle { background-color: var(--dz-danger-subtle) !important; }
+.dz-concept-body .bg-warning-subtle { background-color: var(--dz-warning-subtle) !important; }
+.dz-concept-body .bg-info-subtle { background-color: var(--dz-info-subtle) !important; }
+
+.dz-tx-row__amount,
+.dz-kpi-card__value,
+.dz-concept-body [class*="__value"],
+.dz-concept-body [class*="__amount"],
+.dz-concept-body [class*="-amount"] {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.005em !important;
+}
+
+.dz-kpi-card__value,
+.dz-concept-body [class*="summary-card__value"],
+.dz-concept-body [class*="kpi-card__value"] {
+    font-weight: 600 !important;
+}
+
+/* --------------------------------------------------------------------------
+   15. Tour de onboarding
+   -------------------------------------------------------------------------- */
+.duozen-onboarding-card,
+[class*="duozen-onboarding"] .card {
+    border-radius: var(--dz-radius-lg) !important;
+    box-shadow: var(--dz-shadow-lg) !important;
+}
+
+/* --------------------------------------------------------------------------
+   16. Layout de visitante (login, cadastro, recuperação)
+   -------------------------------------------------------------------------- */
+body.guest-sobrio {
+    background: var(--dz-bg-canvas) !important;
+    color: var(--dz-text-body);
+    font-family: var(--dz-font);
+}
+
+body.guest-sobrio .guest-auth-card {
+    border: 1px solid var(--dz-border) !important;
+    border-radius: var(--dz-radius-lg) !important;
+    box-shadow: none !important;
+    background: var(--dz-bg-card);
+}
+
+body.guest-sobrio .btn {
+    border-radius: var(--dz-radius-md) !important;
+    font-weight: 500 !important;
+}
+
+body.guest-sobrio .btn-primary {
+    background: var(--dz-primary) !important;
+    border-color: var(--dz-primary) !important;
+}
+
+body.guest-sobrio .form-control:focus {
+    border-color: var(--dz-primary);
+    box-shadow: 0 0 0 3px rgba(var(--dz-primary-rgb), 0.15);
+}
+
+body.guest-sobrio a:not(.btn) { color: var(--dz-primary); }
+
+/* --------------------------------------------------------------------------
+   17. Responsivo
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .dz-main {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: calc(56px + 1.25rem) 1rem 6rem !important;
+    }
+
+    .dz-topbar {
+        align-items: flex-start !important;
+        padding-bottom: 1rem;
+        margin-bottom: 1.25rem !important;
+    }
+
+    .dz-topbar-brand__sep,
+    .dz-topbar-brand__couple { display: none; }
+}
+
+@media (max-width: 575.98px) {
+    .dz-demo-bar { padding: 0 0.75rem !important; }
+    .dz-topbar-brand img { height: 28px !important; }
+    .dz-page-title,
+    .dz-topbar h1,
+    .dz-topbar h2 { font-size: 1.2rem !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dz-concept-body *,
+    .dz-concept-body *::before,
+    .dz-concept-body *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   18. Gaveta mobile: cabeçalho e nome do casal
+   -------------------------------------------------------------------------- */
+.dz-mobile-drawer__head {
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--dz-border);
+}
+
+.dz-drawer-couple {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--dz-text-secondary);
+    padding: 0 0.7rem 0.25rem;
+}
+
+.dz-mobile-drawer .dz-nav-link.active::before { left: -0.25rem; }
+
+/* --------------------------------------------------------------------------
+   19. Ícones de traço e pontos de status (substituem emojis)
+   -------------------------------------------------------------------------- */
+.dz-icon {
+    display: inline-block;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
+.dz-dot {
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--dz-text-muted);
+    vertical-align: 0.05em;
+    flex-shrink: 0;
+}
+
+.dz-dot--success { background: var(--dz-success); }
+.dz-dot--danger { background: var(--dz-danger); }
+.dz-dot--warning { background: var(--dz-warning); }
+
+/* Rótulos dos KPIs em caixa normal */
+.dz-kpi-card__label,
+.dz-concept-body [class*="summary-card__label"],
+.dz-concept-body [class*="kpi-card__label"] {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    color: var(--dz-text-secondary) !important;
+}
+
+/* Cabeçalhos de seção do painel: sem faixa de fundo */
+.dz-concept-body .dz-section-head {
+    background-color: transparent !important;
+}
+
+/* Cores escolhidas pelo usuário (contas, cartões) aparecem atenuadas */
+.dz-concept-body .dz-bank-icon,
+.dz-concept-body .cc-pick-card,
+.dz-concept-body [class*="__accent"] {
+    filter: saturate(0.55);
+}
+
+@media (max-width: 991.98px) {
+    .dz-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .dz-kpi-card { min-width: 0; }
+}
+
+/* ==========================================================================
+   20. Refinamento moderno
+   Layout "inset": navegação sobre o fundo; conteúdo num painel elevado.
+   Ações principais monocromáticas; azul-tinta fica para links e foco.
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+    --dz-solid: #18181B;
+    --dz-solid-hover: #2A2A2E;
+    --dz-on-solid: #FFFFFF;
+    --dz-ring: 0 0 0 1px var(--dz-border);
+}
+
+[data-theme="dark"] {
+    --dz-solid: #FAFAFA;
+    --dz-solid-hover: #E4E4E7;
+    --dz-on-solid: #0A0A0B;
+}
+
+body.dz-concept-body {
+    font-size: 0.875rem;
+    -webkit-font-smoothing: antialiased;
+}
+
+.dz-concept-body h1, .dz-concept-body h2, .dz-concept-body h3,
+.dz-concept-body .h1, .dz-concept-body .h2, .dz-concept-body .h3 {
+    letter-spacing: -0.02em !important;
+}
+
+/* --- Barra superior translúcida, contínua com a navegação --- */
+.dz-demo-bar {
+    background: var(--dz-bg-glass) !important;
+    backdrop-filter: saturate(180%) blur(12px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(12px) !important;
+    border-bottom-color: transparent !important;
+}
+
+.dz-topbar-brand__couple {
+    font-weight: 500;
+    color: var(--dz-text-title);
+}
+
+/* Controles segmentados em formato de pílula */
+.dz-control-group {
+    border-radius: 999px !important;
+    background: var(--dz-bg-card-subtle) !important;
+    border-color: var(--dz-border) !important;
+    padding: 3px !important;
+}
+
+.dz-btn-pill {
+    border-radius: 999px !important;
+    border: 0 !important;
+}
+
+.dz-btn-pill.active {
+    background: var(--dz-bg-card) !important;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.08), 0 0 0 1px var(--dz-border) !important;
+}
+
+.dz-btn-icon { border-radius: var(--dz-radius-md) !important; }
+
+/* --- Navegação --- */
+.dz-sidebar {
+    border-right: 0 !important;
+    padding: 0.75rem 0.75rem 0.85rem 0.85rem !important;
+}
+
+.dz-nav-section {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--dz-text-muted);
+    margin: 1.1rem 0 0.3rem;
+}
+
+.dz-nav-link {
+    padding: 0.4rem 0.6rem !important;
+    border-radius: var(--dz-radius-md) !important;
+    font-size: 0.8125rem !important;
+}
+
+.dz-nav-link__icon { color: var(--dz-text-muted); }
+.dz-nav-link:hover .dz-nav-link__icon { color: var(--dz-text-secondary); }
+
+.dz-nav-link.active {
+    background: var(--dz-bg-card) !important;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.06), 0 0 0 1px var(--dz-border) !important;
+}
+
+.dz-nav-link.active::before { display: none; }
+.dz-nav-link.active .dz-nav-link__icon { color: var(--dz-text-title); }
+
+.dz-nav-link__badge {
+    border: 0 !important;
+    background: var(--dz-danger-subtle) !important;
+    border-radius: 999px !important;
+    min-width: 1.25rem;
+    text-align: center;
+}
+
+.dz-sidebar-footer { border-top-color: var(--dz-border-subtle) !important; }
+
+.dz-user-block__initial {
+    background: var(--dz-solid);
+    color: var(--dz-on-solid);
+    border: 0;
+}
+
+/* --- Painel de conteúdo (desktop) --- */
+@media (min-width: 992px) {
+    .dz-main {
+        margin: 56px 0.5rem 0.5rem 240px !important;
+        width: auto !important;
+        min-height: calc(100vh - 56px - 0.5rem);
+        padding: 2rem 2.5rem 3rem !important;
+        background: var(--dz-bg-card);
+        border: 1px solid var(--dz-border);
+        border-radius: var(--dz-radius-lg);
+        box-shadow: 0 1px 2px rgba(10, 10, 11, 0.04);
+    }
+
+    [data-theme="dark"] .dz-main { background: #0F0F11; }
+}
+
+.dz-page-content-wrapper {
+    max-width: 1400px;
+}
+
+.dz-main .rt-reminder-strip:not(.rt-reminder-strip--embedded) {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* --- Cabeçalho da página --- */
+.dz-topbar {
+    border-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 2rem !important;
+    align-items: center !important;
+}
+
+.dz-page-title,
+.dz-topbar h1,
+.dz-topbar h2 {
+    font-size: 1.5rem !important;
+    letter-spacing: -0.025em !important;
+}
+
+.dz-topbar p,
+.dz-topbar .text-secondary,
+.dz-topbar .text-muted {
+    font-size: 0.8125rem !important;
+}
+
+/* --- Botões --- */
+.dz-btn,
+.dz-concept-body .btn {
+    border-radius: var(--dz-radius-md) !important;
+    transition: var(--dz-transition);
+}
+
+.dz-btn {
+    height: 34px;
+    padding: 0 0.85rem !important;
+    font-size: 0.8125rem !important;
+}
+
+.dz-btn-primary,
+.dz-btn-primary:focus,
+.dz-concept-body .btn-primary,
+.dz-main .btn-primary,
+body.guest-sobrio .btn-primary {
+    --bs-btn-bg: var(--dz-solid);
+    --bs-btn-border-color: var(--dz-solid);
+    --bs-btn-hover-bg: var(--dz-solid-hover);
+    --bs-btn-hover-border-color: var(--dz-solid-hover);
+    --bs-btn-active-bg: var(--dz-solid-hover);
+    --bs-btn-color: var(--dz-on-solid);
+    --bs-btn-hover-color: var(--dz-on-solid);
+    background: var(--dz-solid) !important;
+    border-color: var(--dz-solid) !important;
+    color: var(--dz-on-solid) !important;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.dz-btn-primary:hover,
+.dz-concept-body .btn-primary:hover,
+.dz-main .btn-primary:hover,
+body.guest-sobrio .btn-primary:hover {
+    background: var(--dz-solid-hover) !important;
+    border-color: var(--dz-solid-hover) !important;
+    color: var(--dz-on-solid) !important;
+}
+
+.dz-btn-outline,
+.dz-btn-success,
+.dz-btn-danger,
+.dz-concept-body .btn-outline-secondary,
+.dz-concept-body .btn-light {
+    background: var(--dz-bg-card) !important;
+    border-color: var(--dz-border) !important;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.05) !important;
+}
+
+.dz-btn-outline:hover,
+.dz-btn-success:hover,
+.dz-btn-danger:hover {
+    background: var(--dz-bg-card-hover) !important;
+    border-color: var(--dz-border-hover) !important;
+}
+
+.dz-concept-body .btn-outline-primary,
+.dz-main .btn-outline-primary {
+    color: var(--dz-text-title) !important;
+    border-color: var(--dz-border) !important;
+    background: var(--dz-bg-card) !important;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.05) !important;
+}
+
+.dz-concept-body .btn-outline-primary:hover,
+.dz-main .btn-outline-primary:hover {
+    background: var(--dz-bg-card-hover) !important;
+    color: var(--dz-text-title) !important;
+}
+
+[data-theme="dark"] .dz-concept-body .btn-outline-primary,
+[data-theme="dark"] .dz-main .btn-outline-primary,
+[data-theme="dark"] .dz-main .btn-outline-primary:hover { color: var(--dz-text-title) !important; }
+
+.dz-concept-body .btn:focus-visible,
+.dz-btn:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 2px var(--dz-bg-card), 0 0 0 4px rgba(var(--dz-primary-rgb), 0.55) !important;
+}
+
+/* --- Superfícies --- */
+.dz-card,
+.dz-concept-body .card {
+    border-radius: var(--dz-radius-lg) !important;
+    border-color: var(--dz-border) !important;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.04) !important;
+}
+
+.dz-concept-body [class*="summary-card"]:not([class*="__"]),
+.dz-concept-body [class*="summary-stat"]:not([class*="__"]),
+.dz-concept-body [class*="kpi-card"]:not([class*="__"]),
+.dz-concept-body .dz-stat-card {
+    border-radius: var(--dz-radius-lg) !important;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.04) !important;
+}
+
+/* KPIs: número em destaque, ícone discreto sem caixa */
+.dz-kpi-card__value,
+.dz-concept-body [class*="summary-card__value"],
+.dz-concept-body [class*="kpi-card__value"],
+.dz-concept-body [class*="summary-stat__value"] {
+    font-size: 1.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.15 !important;
+}
+
+.dz-concept-body [class*="summary-card__icon"],
+.dz-concept-body [class*="summary-stat__icon"],
+.dz-concept-body [class*="kpi-card__icon"],
+.dz-concept-body .dz-kpi-card__icon-box {
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--dz-text-muted) !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+}
+
+.dz-kpi-card__label,
+.dz-concept-body [class*="summary-card__label"],
+.dz-concept-body [class*="kpi-card__label"] {
+    font-size: 0.8125rem !important;
+    color: var(--dz-text-secondary) !important;
+}
+
+/* Selos: pílulas suaves */
+.dz-concept-body .badge,
+.dz-concept-body .badge.rounded-pill,
+.dz-concept-body [class*="__badge"],
+.dz-concept-body .dz-due-pill,
+.dz-concept-body .dz-partner-tag,
+.dz-concept-body .dz-couple-pill-chip {
+    border-radius: 999px !important;
+    font-weight: 500 !important;
+}
+
+/* --- Formulários --- */
+.dz-concept-body .form-control,
+.dz-concept-body .form-select,
+.dz-input {
+    border-radius: var(--dz-radius-md) !important;
+    border-color: var(--dz-border) !important;
+    background-color: var(--dz-bg-card);
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.04) !important;
+}
+
+.dz-concept-body .form-control:hover,
+.dz-concept-body .form-select:hover { border-color: var(--dz-border-hover) !important; }
+
+.dz-concept-body .form-control:focus,
+.dz-concept-body .form-select:focus,
+.dz-input:focus {
+    border-color: var(--dz-text-muted) !important;
+    box-shadow: 0 0 0 3px rgba(var(--dz-primary-rgb), 0.14) !important;
+}
+
+.dz-concept-body .form-check-input:checked,
+.dz-concept-body .form-switch .form-check-input:checked {
+    background-color: var(--dz-solid);
+    border-color: var(--dz-solid);
+}
+
+/* --- Tabelas --- */
+.dz-concept-body .table > thead th,
+.dz-concept-body .table > thead td {
+    background-color: transparent !important;
+    font-size: 0.75rem;
+    color: var(--dz-text-muted) !important;
+    border-bottom: 1px solid var(--dz-border) !important;
+}
+
+.dz-concept-body .table > tbody > tr { transition: background-color 0.12s ease; }
+.dz-concept-body .table > tbody > tr:hover > * { background-color: var(--dz-bg-card-hover); }
+
+/* --- Abas internas: controle segmentado --- */
+.dz-concept-body .nav-pills,
+.dz-tx-filter-tabs,
+.dz-reminder-filter-bar {
+    gap: 2px;
+}
+
+.dz-concept-body .nav-pills .nav-link.active,
+.dz-tx-tab.active,
+.dz-reminder-filter-btn.active,
+.dz-concept-body .btn-check:checked + .btn,
+.dz-concept-body .btn-group > .btn.active {
+    background: var(--dz-solid) !important;
+    color: var(--dz-on-solid) !important;
+    border-color: var(--dz-solid) !important;
+    box-shadow: none !important;
+}
+
+/* --- Seções de cabeçalho com fundo: neutras e sem faixa --- */
+.dz-concept-body [class*="-head--"]:not([class*="__"]),
+.dz-concept-body [class*="list-header"]:not([class*="__"]),
+.dz-concept-body [class*="summary-head"]:not([class*="__"]),
+.dz-concept-body [class*="meta-head"]:not([class*="__"]) {
+    background-color: var(--dz-bg-card-subtle) !important;
+}
+
+/* --- Modais e menus --- */
+body .modal .modal-content {
+    border-radius: var(--dz-radius-xl) !important;
+    border-color: var(--dz-border) !important;
+    box-shadow: var(--dz-shadow-lg) !important;
+    overflow: hidden;
+}
+
+.modal-backdrop.show { opacity: 1; background: rgba(10, 10, 11, 0.4); backdrop-filter: blur(2px); }
+.modal-backdrop { background: transparent; }
+
+.dz-concept-body .dropdown-menu {
+    border-radius: var(--dz-radius-lg) !important;
+}
+
+.swal2-popup { border-radius: var(--dz-radius-xl) !important; }
+.swal2-popup .swal2-actions .btn-primary,
+.swal2-popup .swal2-confirm.btn-primary {
+    background: var(--dz-solid) !important;
+    border-color: var(--dz-solid) !important;
+    color: var(--dz-on-solid) !important;
+}
+
+/* --- Mobile --- */
+.dz-bottom-nav {
+    background: var(--dz-bg-glass) !important;
+    backdrop-filter: saturate(180%) blur(12px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(12px) !important;
+}
+
+.dz-bottom-nav__item.active svg { color: var(--dz-text-title); }
+
+@media (max-width: 991.98px) {
+    .dz-kpi-card__value,
+    .dz-concept-body [class*="summary-card__value"],
+    .dz-concept-body [class*="kpi-card__value"] {
+        font-size: 1.25rem !important;
+    }
+
+    .dz-page-title,
+    .dz-topbar h1,
+    .dz-topbar h2 { font-size: 1.3rem !important; }
+}
+
+/* --- Visitante --- */
+body.guest-sobrio .guest-auth-card {
+    border-radius: var(--dz-radius-xl) !important;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.04), 0 12px 32px -12px rgba(10, 10, 11, 0.12) !important;
+}
+
+body.guest-sobrio .form-control {
+    border-radius: var(--dz-radius-md);
+    border-color: var(--dz-border);
+}
+
+@media (min-width: 992px) {
+    .dz-main {
+        width: calc(100% - 240px - 0.5rem) !important;
+        flex: 0 0 auto;
+    }
+}
+
+body.dz-concept-body .dz-section-head,
+body.dz-concept-body .dz-section-head[class] {
+    background-color: transparent !important;
+}
+
+/* Cartões de crédito no painel: sem faixa colorida no topo */
+.dz-concept-body .dz-cc-card {
+    border-top: 1px solid var(--dz-border) !important;
+}
+
+/* ==========================================================================
+   21. Estrutura reorganizada
+   ========================================================================== */
+
+/* --- Botão "Novo" na barra superior --- */
+.dz-new-btn {
+    height: 32px !important;
+    padding: 0 0.75rem !important;
+    gap: 0.4rem !important;
+}
+
+.dz-new-btn__chev { opacity: 0.6; margin-left: -0.1rem; }
+
+.dz-bar-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--dz-border);
+    margin: 0 0.25rem;
+}
+
+.dz-new-menu {
+    min-width: 16rem;
+    padding: 0.35rem !important;
+    margin-top: 0.4rem !important;
+}
+
+.dz-new-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: var(--dz-radius-md);
+    white-space: normal;
+}
+
+.dz-new-menu .dropdown-item:hover,
+.dz-new-menu .dropdown-item:focus {
+    background: var(--dz-bg-card-hover);
+    color: var(--dz-text-title);
+}
+
+.dz-new-menu__icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--dz-radius-md);
+    background: var(--dz-bg-card-subtle);
+    border: 1px solid var(--dz-border);
+    color: var(--dz-text-secondary);
+}
+
+.dz-new-menu__icon--expense { color: var(--dz-danger); }
+.dz-new-menu__icon--income { color: var(--dz-success); }
+
+.dz-new-menu__title {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--dz-text-title);
+    line-height: 1.3;
+}
+
+.dz-new-menu__hint {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--dz-text-muted);
+    line-height: 1.3;
+}
+
+.dz-new-menu .dropdown-divider {
+    margin: 0.3rem 0.25rem;
+    border-color: var(--dz-border-subtle);
+}
+
+/* --- Tema e privacidade: só ícones --- */
+.dz-control-group--icons .dz-btn-pill {
+    width: 26px;
+    padding: 0 !important;
+}
+
+/* --- Sobretítulo com a seção atual --- */
+.dz-topbar__left {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.2rem !important;
+}
+
+.dz-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--dz-text-muted);
+    line-height: 1;
+}
+
+.dz-topbar__right:empty { display: none; }
+
+/* --- Barra inferior mobile com botão central --- */
+.dz-bottom-nav__add-wrap {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dz-bottom-nav__add {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dz-solid);
+    color: var(--dz-on-solid);
+    box-shadow: 0 4px 12px rgba(10, 10, 11, 0.2);
+    transform: translateY(-6px);
+}
+
+.dz-bottom-nav__add-wrap .dz-new-menu {
+    margin-bottom: 0.75rem !important;
+    min-width: 12rem;
+}
+
+/* --- Faixa de indicadores (KPIs) em todas as páginas ---
+   Divisores desenhados por cada célula, então qualquer quantidade de itens fecha bem. */
+.dz-main .dz-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important;
+    gap: 0 !important;
+    background: var(--dz-bg-card);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    overflow: hidden;
+    margin-bottom: 1.75rem !important;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.04);
+}
+
+[data-theme="dark"] .dz-main .dz-kpi-grid { background: #0F0F11; }
+
+.dz-main .dz-kpi-grid > .dz-kpi-card {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: 1px 0 0 var(--dz-border), 0 1px 0 var(--dz-border) !important;
+    min-height: 0 !important;
+    padding: 1.1rem 1.25rem !important;
+    background: transparent !important;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__value {
+    font-size: 1.5rem !important;
+    margin: 0.35rem 0 0.5rem !important;
+}
+
+@media (max-width: 767.98px) {
+    .dz-main .dz-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .dz-main .dz-kpi-grid > .dz-kpi-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .dz-main .dz-kpi-grid > .dz-kpi-card { padding: 0.9rem 1rem !important; }
+    .dz-main .dz-kpi-grid .dz-kpi-card__value { font-size: 1.15rem !important; }
+}
+
+/* --- Painel: duas colunas --- */
+.dz-dash-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 1.75rem;
+    align-items: start;
+}
+
+.dz-dash-main,
+.dz-dash-rail {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.dz-dash-main > .mb-4 { margin-bottom: 0 !important; }
+
+.dz-dash-rail .dz-section-head {
+    margin: 0 0 -0.5rem !important;
+}
+
+.dz-dash-rail .dz-section-title {
+    font-size: 0.9375rem !important;
+}
+
+.dz-dash-rail .dz-cards-grid,
+.dz-dash-rail .dz-cofrinhos-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.75rem !important;
+    margin-bottom: 0 !important;
+}
+
+.dz-dash-rail .dz-card { padding: 1rem 1.1rem !important; }
+.dz-dash-rail .dz-card.mb-4 { margin-bottom: 0 !important; }
+
+@media (max-width: 1199.98px) {
+    .dz-dash-layout { grid-template-columns: minmax(0, 1fr); }
+    .dz-dash-rail .dz-cards-grid,
+    .dz-dash-rail .dz-cofrinhos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    }
+}
+
+/* --- Painel: lista de lançamentos em formato de feed na coluna principal --- */
+@media (min-width: 992px) {
+    .dz-dash-main .tx-list-column-header { display: none !important; }
+
+    .dz-dash-main .tx-list-row-grid {
+        grid-template-columns: minmax(0, 1fr) auto auto !important;
+        grid-template-areas:
+            "desc amount actions"
+            "meta date actions" !important;
+        row-gap: 0.15rem !important;
+        column-gap: 1rem !important;
+        align-items: center !important;
+    }
+
+    .dz-dash-main .tx-list-row-cell::before { display: none !important; }
+    .dz-dash-main .tx-list-row-description { grid-area: desc; font-weight: 500; color: var(--dz-text-title); }
+    .dz-dash-main .tx-list-row-amount { grid-area: amount; justify-self: end; text-align: right; }
+    .dz-dash-main .tx-list-row-date { grid-area: date; justify-self: end; font-size: 0.75rem !important; color: var(--dz-text-muted) !important; }
+    .dz-dash-main .tx-cell-actions { grid-area: actions; }
+    .dz-dash-main .tx-list-row-categories {
+        grid-area: meta;
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem !important;
+        min-width: 0;
+    }
+    .dz-dash-main .tx-list-row-payment,
+    .dz-dash-main .tx-list-row-user { display: none !important; }
+
+    .dz-dash-main .tx-list-row-item { padding: 0.7rem 0.25rem !important; }
+}
+
+/* --- Painel: indicadores mais compactos --- */
+.dz-main .dz-kpi-grid > .dz-kpi-card {
+    justify-content: flex-start !important;
+    gap: 0;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__footer {
+    margin-top: auto;
+    font-size: 0.75rem !important;
+}
+
+/* --- Coluna lateral: cabeçalhos de seção em duas linhas --- */
+.dz-dash-rail .dz-section-head {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+    align-items: baseline !important;
+}
+
+.dz-dash-rail .dz-section-head a,
+.dz-dash-rail .dz-section-head button {
+    font-size: 0.75rem !important;
+    white-space: nowrap;
+}
+
+.dz-concept-body .tx-list-row-item.tx-list-row-item--income,
+.dz-concept-body .list-group-item.tx-list-row-item--income {
+    background-color: transparent !important;
+}
+
+/* --- Painel: coluna lateral em listas compactas --- */
+.dz-dash-rail { gap: 1rem; }
+
+.dz-rail-card {
+    background: var(--dz-bg-card);
+    border: 1px solid var(--dz-border);
+    border-radius: var(--dz-radius-lg);
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.04);
+    overflow: hidden;
+}
+
+[data-theme="dark"] .dz-rail-card { background: #0F0F11; }
+
+.dz-rail-card--empty { padding: 1.25rem; text-align: center; }
+
+.dz-rail-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem 0.5rem;
+}
+
+.dz-rail-card__title {
+    margin: 0;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    color: var(--dz-text-title);
+}
+
+.dz-rail-card__total {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--dz-text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.dz-rail-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 0.35rem;
+}
+
+.dz-rail-row + .dz-rail-row { border-top: 1px solid var(--dz-border-subtle); }
+
+.dz-rail-row__link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: var(--dz-radius-md);
+    text-decoration: none;
+    color: inherit;
+}
+
+.dz-rail-row__link:hover { background: var(--dz-bg-card-hover); color: inherit; }
+
+.dz-rail-row.is-active .dz-rail-row__link {
+    background: var(--dz-primary-subtle);
+}
+
+.dz-rail-row__mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--mark);
+    filter: saturate(0.6);
+}
+
+.dz-rail-row__glyph {
+    width: 16px;
+    flex-shrink: 0;
+    display: inline-flex;
+    justify-content: center;
+    color: var(--dz-text-muted);
+    font-size: 0.85rem;
+}
+
+.dz-rail-row__main {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.dz-rail-row__name {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--dz-text-title);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dz-rail-row__meta {
+    font-size: 0.72rem;
+    color: var(--dz-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dz-rail-row__value {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--dz-text-title);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.dz-rail-row__extra {
+    padding: 0 0.65rem 0.55rem calc(0.65rem + 8px + 0.65rem);
+    margin-top: -0.2rem;
+}
+
+.dz-rail-bar {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--dz-border-subtle);
+    overflow: hidden;
+}
+
+.dz-rail-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--dz-text-secondary);
+    border-radius: 2px;
+}
+
+.dz-rail-row__extra-text {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.7rem;
+    color: var(--dz-text-muted);
+}
+
+.dz-rail-row__extra-text strong { font-weight: 500; color: var(--dz-text-secondary); }
+
+.dz-rail-card__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1rem 0.7rem;
+    border-top: 1px solid var(--dz-border-subtle);
+    margin-top: 0.35rem;
+}
+
+.dz-rail-card__action {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--dz-text-secondary);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dz-rail-card__action:hover { color: var(--dz-text-title); }
+
+@media (max-width: 1199.98px) {
+    .dz-dash-rail {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        align-items: start;
+    }
+}
+
+.dz-dash-rail .dz-rail-card .dz-rail-card__head { padding: 0.85rem 1rem 0.4rem !important; }
+.dz-dash-rail .dz-rail-card .dz-rail-card__foot { padding: 0.5rem 1rem 0.7rem !important; }
+
+/* ==========================================================================
+   22. Lembretes e vencimentos em lista compacta
+   Cada lembrete vira uma linha: descrição / tipo e dia | valor | ação.
+   A marcação e os filtros continuam os mesmos.
+   ========================================================================== */
+.rt-reminder-card {
+    padding: 0 !important;
+    border-radius: var(--dz-radius-lg) !important;
+    background: var(--dz-bg-card) !important;
+    border: 1px solid var(--dz-border) !important;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.04) !important;
+    overflow: hidden;
+}
+
+[data-theme="dark"] .rt-reminder-card { background: #0F0F11 !important; }
+
+.rt-reminder-card--overdue { box-shadow: inset 3px 0 0 var(--dz-danger), 0 1px 2px rgba(10, 10, 11, 0.04) !important; }
+
+/* Cabeçalho */
+.rt-reminder-card > .border-bottom:first-child {
+    padding: 0.8rem 1rem 0.6rem !important;
+}
+
+.rt-reminder-card__title {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+}
+
+.rt-reminder-card > .border-bottom:first-child .dz-icon { color: var(--dz-text-muted); }
+
+.rt-reminder-card .badge {
+    font-weight: 500 !important;
+}
+
+.rt-reminder-btn--header {
+    font-weight: 500 !important;
+    color: var(--dz-text-secondary) !important;
+}
+
+.rt-reminder-btn--header:hover { color: var(--dz-text-title) !important; }
+
+/* Filtros */
+.rt-reminder-card .dz-reminder-filter-bar {
+    padding: 0.55rem 1rem !important;
+    border-bottom: 1px solid var(--dz-border-subtle);
+}
+
+.dz-reminder-filter-btn {
+    font-size: 0.75rem !important;
+    padding: 0.2rem 0.55rem !important;
+    border: 1px solid transparent !important;
+    background: transparent !important;
+    color: var(--dz-text-secondary) !important;
+}
+
+.dz-reminder-filter-btn:hover { background: var(--dz-bg-card-hover) !important; color: var(--dz-text-title) !important; }
+
+.dz-reminder-filter-btn .badge {
+    background: var(--dz-bg-card-subtle) !important;
+    color: var(--dz-text-secondary) !important;
+    font-weight: 500 !important;
+}
+
+.dz-reminder-filter-btn.active .badge {
+    background: rgba(255, 255, 255, 0.18) !important;
+    color: inherit !important;
+}
+
+/* Lista */
+.dz-reminder-track {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    gap: 0 !important;
+    padding: 0.25rem 0.35rem 0.35rem !important;
+    max-height: 19rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.dz-reminder-chip {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+        "name amount action"
+        "meta amount action";
+    column-gap: 1rem;
+    row-gap: 0.1rem;
+    align-items: center;
+    padding: 0.55rem 0.65rem !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: var(--dz-radius-md) !important;
+    box-shadow: none !important;
+}
+
+.dz-reminder-chip + .dz-reminder-chip { border-top: 1px solid var(--dz-border-subtle) !important; border-radius: 0 !important; }
+.dz-reminder-chip:hover { background: var(--dz-bg-card-hover) !important; }
+
+/* Linha 2: tipo e dia, como texto discreto */
+.dz-reminder-chip > div:first-child {
+    grid-area: meta;
+    justify-content: flex-start !important;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.dz-reminder-chip > div:first-child > div > span:first-child { display: none !important; }
+
+.dz-reminder-chip > div:first-child .badge {
+    background: transparent !important;
+    color: var(--dz-text-muted) !important;
+    padding: 0 !important;
+    font-size: 0.72rem !important;
+    font-weight: 400 !important;
+    border: 0 !important;
+}
+
+.dz-reminder-chip > div:first-child > .badge::before {
+    content: "·";
+    margin-right: 0.5rem;
+    color: var(--dz-text-muted);
+}
+
+.dz-reminder-chip > div:first-child .badge:has(.dz-dot--danger) { color: var(--dz-danger) !important; font-weight: 500 !important; }
+.dz-reminder-chip > div:first-child .badge:has(.dz-dot--warning) { color: var(--dz-warning) !important; font-weight: 500 !important; }
+.dz-reminder-chip > div:first-child .badge .dz-dot { width: 0.4rem; height: 0.4rem; }
+
+/* Linha 1 e coluna do valor */
+.dz-reminder-chip__body { display: contents !important; }
+
+.dz-reminder-chip__body > :first-child {
+    grid-area: name;
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    min-width: 0;
+}
+
+.dz-reminder-chip__body > :last-child {
+    grid-area: amount;
+    margin: 0 !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Ação: botão pequeno e neutro */
+.dz-reminder-chip > a.btn {
+    grid-area: action;
+    width: auto !important;
+    padding: 0.2rem 0.6rem !important;
+    font-size: 0.72rem !important;
+    font-weight: 500 !important;
+    white-space: nowrap;
+    background: var(--dz-bg-card) !important;
+    color: var(--dz-text-title) !important;
+    border: 1px solid var(--dz-border) !important;
+    box-shadow: none !important;
+}
+
+.dz-reminder-chip > a.btn:hover { background: var(--dz-bg-card-hover) !important; border-color: var(--dz-border-hover) !important; }
+
+@media (max-width: 575.98px) {
+    .dz-reminder-chip {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "name amount"
+            "meta action";
+        row-gap: 0.3rem;
+    }
+}
+
+.rt-reminder-card > .border-bottom:first-child .badge {
+    background: var(--dz-bg-card-subtle) !important;
+    border: 1px solid var(--dz-border) !important;
+    color: var(--dz-text-secondary) !important;
+}
+
+/* ==========================================================================
+   23. Formulários de lançamento e transferência
+   Valor em destaque no topo; detalhes e pagamento à esquerda,
+   categorias e cofrinho à direita (desktop). Tela cheia no celular.
+   ========================================================================== */
+.tx-modal__head {
+    align-items: flex-start !important;
+    padding: 1.1rem 1.5rem 0.9rem !important;
+}
+
+.tx-modal__subtitle {
+    margin-top: 0.2rem;
+    font-size: 0.8125rem;
+    color: var(--dz-text-muted);
+    font-weight: 400;
+}
+
+#modalNewTransaction .modal-body,
+#modalAccountTransfer .modal-body {
+    padding: 1.25rem 1.5rem 1.5rem !important;
+}
+
+#modalNewTransaction .modal-footer,
+#modalAccountTransfer .modal-footer {
+    padding: 0.85rem 1.5rem !important;
+    background: var(--dz-bg-card-subtle) !important;
+}
+
+/* Valor em destaque */
+.tx-amount-hero {
+    padding: 0.25rem 0 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--dz-border-subtle);
+}
+
+.tx-amount-hero__label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--dz-text-muted);
+    margin-bottom: 0.25rem;
+}
+
+.tx-amount-hero__field {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.tx-amount-hero__currency {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--dz-text-muted);
+}
+
+.dz-concept-body .tx-amount-hero__input,
+.dz-concept-body .tx-amount-hero__input:hover,
+.dz-concept-body .tx-amount-hero__input:focus {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    font-size: 2.25rem !important;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--dz-text-title);
+    font-variant-numeric: tabular-nums;
+    width: 100%;
+}
+
+.dz-concept-body .tx-amount-hero__input::placeholder { color: var(--dz-border-hover); }
+
+/* Cor do valor conforme o tipo (o título já indica despesa ou receita) */
+#modalNewTransaction:has(#transaction-type[value="income"]) .tx-amount-hero__input { color: var(--dz-success); }
+
+/* Duas colunas */
+.tx-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0 2rem;
+}
+
+.tx-sheet__main,
+.tx-sheet__side {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.tx-sheet__side {
+    padding-left: 2rem;
+    border-left: 1px solid var(--dz-border-subtle);
+}
+
+@media (max-width: 991.98px) {
+    .tx-sheet { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .tx-sheet__side { padding-left: 0; border-left: 0; padding-top: 1.5rem; border-top: 1px solid var(--dz-border-subtle); }
+}
+
+/* Seções sem caixa */
+#form-new-transaction .tx-form-section,
+.dz-concept-body #form-new-transaction .tx-form-section,
+[data-theme="dark"] #form-new-transaction .tx-form-section {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+}
+
+#form-new-transaction .tx-form-section-title,
+[data-theme="dark"] #form-new-transaction .tx-form-section-title {
+    margin: 0 0 0.75rem !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--dz-text-title) !important;
+}
+
+.tx-form-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.tx-form-section-head .tx-form-section-title { margin: 0 !important; }
+
+.tx-form-section-link {
+    font-size: 0.75rem;
+    color: var(--dz-text-muted) !important;
+    text-decoration: none;
+}
+
+.tx-form-section-link:hover { color: var(--dz-text-title) !important; }
+
+.tx-form-hint {
+    margin: -0.4rem 0 0.75rem;
+    font-size: 0.75rem;
+    color: var(--dz-text-muted);
+}
+
+.tx-form-note {
+    margin: 0 0 0.85rem;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--dz-text-secondary);
+    background: var(--dz-bg-card-subtle);
+    border: 1px solid var(--dz-border-subtle);
+    border-radius: var(--dz-radius-md);
+}
+
+#form-new-transaction .form-label,
+#modalAccountTransfer .form-label {
+    font-size: 0.8125rem;
+    color: var(--dz-text-secondary);
+    margin-bottom: 0;
+}
+
+#form-new-transaction .form-text,
+#modalAccountTransfer .form-text {
+    font-size: 0.72rem;
+    color: var(--dz-text-muted);
+}
+
+.tx-refund-ui {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--dz-border);
+}
+
+/* Linhas de categoria */
+#tx-category-allocations-wrap { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 0.75rem; }
+#tx-category-allocations-wrap .tx-cat-alloc-row.d-none { display: none !important; }
+#tx-category-allocations-wrap .tx-cat-alloc-row { margin: 0 !important; }
+
+.dz-concept-body .tx-alloc-remove {
+    width: 36px;
+    height: 38px;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    color: var(--dz-text-muted) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+}
+
+.dz-concept-body .tx-alloc-remove:hover {
+    color: var(--dz-danger) !important;
+    background: var(--dz-danger-subtle) !important;
+}
+
+.dz-concept-body .tx-alloc-add {
+    padding: 0.3rem 0.65rem !important;
+    font-size: 0.78rem !important;
+    color: var(--dz-text-secondary) !important;
+    background: transparent !important;
+    border: 1px dashed var(--dz-border-hover) !important;
+    box-shadow: none !important;
+}
+
+.dz-concept-body .tx-alloc-add:hover { color: var(--dz-text-title) !important; border-color: var(--dz-text-muted) !important; }
+
+/* Transferência: origem → destino */
+.transfer-dialog { max-width: 560px; }
+
+.transfer-route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--dz-bg-card-subtle);
+    border: 1px solid var(--dz-border-subtle);
+    border-radius: var(--dz-radius-lg);
+}
+
+.transfer-route__arrow {
+    margin-top: 1.85rem;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dz-bg-card);
+    border: 1px solid var(--dz-border);
+    color: var(--dz-text-secondary);
+}
+
+@media (max-width: 575.98px) {
+    .transfer-route { grid-template-columns: minmax(0, 1fr); }
+    .transfer-route__arrow { margin: 0 auto; transform: rotate(90deg); }
+    .tx-amount-hero__input { font-size: 2rem !important; }
+}
+
+#modalAccountTransfer .dashboard-transfer-modal__body > div:not(.tx-amount-hero):not(.transfer-route):not(.row),
+#modalAccountTransfer .dashboard-transfer-modal__body .row > div {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#modalAccountTransfer .tx-amount-hero { margin-bottom: 0; }
+
+/* Remove caixas herdadas de regras antigas dos modais */
+.modal .tx-amount-hero,
+.modal .dashboard-transfer-modal__body > .tx-amount-hero {
+    border: 0 !important;
+    border-bottom: 1px solid var(--dz-border-subtle) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0.25rem 0 1.25rem !important;
+}
+
+#modalAccountTransfer .dashboard-transfer-modal__body > .row {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-top: 0;
+}
+
+.dz-concept-body .tx-form-section-head,
+.dz-concept-body .tx-form-section-head:not([class*="__"]) {
+    background: transparent !important;
+}
+
+.dz-concept-body .dashboard-transfer-modal__body { background: var(--dz-bg-card) !important; }
+.dz-concept-body .dashboard-transfer-modal .form-control,
+.dz-concept-body .dashboard-transfer-modal .form-select { border-radius: var(--dz-radius-md) !important; }
+
+@media (max-width: 575.98px) {
+    .modal-fullscreen-sm-down .modal-content,
+    body .modal .modal-fullscreen-sm-down .modal-content {
+        border-radius: 0 !important;
+        border: 0 !important;
+    }
+}
+
+/* --- Cabeçalho: trilha de navegação substitui o sobretítulo --- */
+.dz-topbar__left:has(.breadcrumb) .dz-eyebrow { display: none; }
+.dz-topbar .breadcrumb { --bs-breadcrumb-divider-color: var(--dz-text-muted); font-size: 0.75rem; margin-bottom: 0.3rem !important; }
+.dz-topbar .breadcrumb a { color: var(--dz-text-muted) !important; }
+.dz-topbar .breadcrumb a:hover { color: var(--dz-text-title) !important; }
+
+/* Botão só com ícone */
+.dz-btn.dz-btn-icon-only {
+    width: 34px;
+    padding: 0 !important;
+    justify-content: center;
+}
+
+/* Link de texto discreto (ex.: "Ir para o Painel") */
+.dz-text-link {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--dz-text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.dz-text-link:hover { color: var(--dz-text-title); text-decoration: underline; }
+
+.dz-btn.dz-btn-icon-only {
+    min-width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+}
+
+.dz-topbar__right .dz-btn.dz-btn-icon-only {
+    width: 34px !important;
+    min-width: 34px !important;
+    padding: 0 !important;
+}
+
+@media (max-width: 991.98px) {
+    .dz-topbar__right .dz-btn { font-weight: 500 !important; height: 34px; padding: 0 0.75rem !important; }
+    .dz-topbar__right .dz-btn.dz-btn-icon-only { padding: 0 !important; }
+}
+
+/* --- Calendário (Flatpickr) no padrão do app --- */
+.flatpickr-calendar {
+    font-family: var(--dz-font) !important;
+    border-radius: var(--dz-radius-lg) !important;
+    border: 1px solid var(--dz-border) !important;
+    box-shadow: var(--dz-shadow-lg) !important;
+    background: var(--dz-bg-card) !important;
+}
+
+.flatpickr-calendar::before,
+.flatpickr-calendar::after { display: none !important; }
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year,
+span.flatpickr-weekday { color: var(--dz-text-title) !important; fill: var(--dz-text-title) !important; background: transparent !important; }
+
+.flatpickr-current-month { font-size: 0.95rem !important; font-weight: 600; }
+span.flatpickr-weekday { font-size: 0.72rem !important; font-weight: 500 !important; color: var(--dz-text-muted) !important; }
+
+.flatpickr-day {
+    color: var(--dz-text-body) !important;
+    border-radius: var(--dz-radius-md) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.flatpickr-day:hover,
+.flatpickr-day:focus { background: var(--dz-bg-card-hover) !important; border-color: transparent !important; }
+.flatpickr-day.today { border-color: var(--dz-border-hover) !important; }
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover,
+.flatpickr-monthSelect-month.selected {
+    background: var(--dz-solid) !important;
+    border-color: var(--dz-solid) !important;
+    color: var(--dz-on-solid) !important;
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay,
+.flatpickr-day.flatpickr-disabled { color: var(--dz-text-muted) !important; opacity: 0.6; }
+
+.flatpickr-months .flatpickr-prev-month svg,
+.flatpickr-months .flatpickr-next-month svg { fill: var(--dz-text-secondary) !important; }
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg { fill: var(--dz-text-title) !important; }
+
+/* ==========================================================================
+   24. Rolagem travada por trás de modais, alertas e menu do celular
+   O app usa overflow-x no <html>, então quem rola a página é o <html>;
+   travar só o <body> (como o Bootstrap faz) não basta.
+   ========================================================================== */
+html {
+    scrollbar-gutter: stable;
+}
+
+html:has(> body.modal-open),
+html:has(> body.swal2-shown),
+html:has(#dz-mobile-drawer.active) {
+    overflow: hidden !important;
+}
+
+/* A barra de rolagem já tem espaço reservado: sem compensação extra do Bootstrap */
+body.modal-open {
+    padding-right: 0 !important;
+}
+
+.modal,
+.swal2-container,
+.dz-mobile-drawer {
+    overscroll-behavior: contain;
+}
+
+/* Filtros dos lembretes: o script esconde itens com style="display: none" */
+.dz-reminder-track .dz-reminder-chip[style*="display: none"] {
+    display: none !important;
+}
+
+/* O script esconde o "×" com .d-none quando só há uma categoria */
+.dz-concept-body .tx-alloc-remove.d-none {
+    display: none !important;
+}
+
+/* ==========================================================================
+   25. Links de navegação secundária ("Ver contas ›", "Ver composição ›")
+   Cinza discreto, peso normal, chevron pequeno; escurecem no hover.
+   ========================================================================== */
+.dz-link-chevron {
+    width: 0.8em !important;
+    height: 0.8em !important;
+    vertical-align: -0.05em;
+    margin-left: 0.1em;
+    opacity: 0.7;
+    transition: transform 0.15s ease;
+}
+
+.dz-concept-body a:not(.btn):not(.dz-btn):has(> .dz-link-chevron),
+.dz-concept-body button.btn-link:has(> .dz-link-chevron) {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.15rem;
+    color: var(--dz-text-secondary) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.dz-concept-body a:not(.btn):not(.dz-btn):has(> .dz-link-chevron):hover,
+.dz-concept-body button.btn-link:has(> .dz-link-chevron):hover {
+    color: var(--dz-text-title) !important;
+}
+
+.dz-concept-body a:hover > .dz-link-chevron,
+.dz-concept-body button:hover > .dz-link-chevron {
+    transform: translateX(2px);
+    opacity: 1;
+}
+
+/* Rodapé dos indicadores: texto à esquerda, link à direita, sem quebrar */
+.dz-kpi-card__footer {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 0.75rem !important;
+}
+
+.dz-concept-body .dz-kpi-card__footer a:not(.btn):not(.dz-btn),
+.dz-concept-body .dz-kpi-card__footer button.btn-link {
+    color: var(--dz-text-secondary) !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+
+.dz-concept-body .dz-kpi-card__footer a:not(.btn):not(.dz-btn):hover,
+.dz-concept-body .dz-kpi-card__footer button.btn-link:hover {
+    color: var(--dz-text-title) !important;
+}
+
+/* Rodapé dos indicadores: link alinhado à última linha do texto ao lado */
+.dz-kpi-card__footer {
+    align-items: flex-end !important;
+    align-items: last baseline !important;
+}
+
+.dz-kpi-card__footer > :first-child { min-width: 0; }
+.dz-kpi-card__footer > a,
+.dz-kpi-card__footer > button { flex-shrink: 0; }
+
+/* ==========================================================================
+   26. Indicadores com estrutura única
+   Rótulo (1 linha) | valor | barra (se houver) | rodapé (1 linha, na base).
+   Cards com link de navegação ficam clicáveis por inteiro, com "›" no canto.
+   ========================================================================== */
+.dz-main .dz-kpi-grid > .dz-kpi-card {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    position: relative;
+}
+
+.dz-main .dz-kpi-grid > .dz-kpi-card > div:last-child {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* 1. Rótulo numa linha */
+.dz-main .dz-kpi-grid .dz-kpi-card__head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 0.5rem;
+    min-height: 1.375rem;
+    margin: 0 !important;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__head > :first-child { min-width: 0; }
+
+.dz-main .dz-kpi-grid .dz-kpi-card__label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__head .badge { flex-shrink: 0; }
+
+/* 2. Valor */
+.dz-main .dz-kpi-grid .dz-kpi-card__value {
+    margin: 0.6rem 0 0 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__value ~ span,
+.dz-main .dz-kpi-grid .d-flex:has(> .dz-kpi-card__value) > span { white-space: nowrap; }
+.dz-main .dz-kpi-grid .d-flex:has(> .dz-kpi-card__value) .dz-kpi-card__value { margin-top: 0 !important; }
+.dz-main .dz-kpi-grid .d-flex:has(> .dz-kpi-card__value) { margin-top: 0.6rem; }
+
+/* 3. Barra */
+.dz-main .dz-kpi-grid .dz-progress-bar {
+    margin: 0.75rem 0 0 !important;
+    height: 4px !important;
+}
+
+/* 4. Rodapé numa linha, sempre na base */
+.dz-main .dz-kpi-grid .dz-kpi-card__footer {
+    margin-top: auto !important;
+    padding-top: 0.75rem;
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 0.5rem !important;
+    white-space: nowrap;
+    font-size: 0.75rem !important;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__footer > :first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__footer > * { font-size: 0.75rem !important; }
+
+/* Cards com link: o card todo é clicável e mostra "›" no lugar do ícone */
+.dz-main .dz-kpi-grid > .dz-kpi-card:has(.dz-link-chevron) { cursor: pointer; }
+.dz-main .dz-kpi-grid > .dz-kpi-card:has(.dz-link-chevron):hover { background: var(--dz-bg-card-hover) !important; }
+.dz-main .dz-kpi-grid > .dz-kpi-card:has(.dz-link-chevron) .dz-kpi-card__icon-box { visibility: hidden; }
+
+.dz-main .dz-kpi-grid .dz-kpi-card__footer > :is(a, button):has(> .dz-link-chevron) {
+    position: absolute !important;
+    inset: 0;
+    z-index: 1;
+    display: block !important;
+    font-size: 0 !important;
+    color: transparent !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__footer > :is(a, button):has(> .dz-link-chevron) > .dz-link-chevron {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.1rem;
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0;
+    color: var(--dz-text-muted);
+    opacity: 1;
+}
+
+.dz-main .dz-kpi-grid > .dz-kpi-card:hover .dz-link-chevron {
+    color: var(--dz-text-title);
+    transform: translateX(2px);
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__footer > :is(a, button):has(> .dz-link-chevron):focus-visible {
+    outline: 2px solid var(--dz-primary) !important;
+    outline-offset: -2px;
+}
+
+/* Rodapé dos indicadores: até 2 linhas empilhadas, sem cortar texto, sempre na base */
+.dz-main .dz-kpi-grid .dz-kpi-card__footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-end !important;
+    gap: 0.1rem !important;
+    white-space: normal;
+    line-height: 1.35;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__footer > :first-child {
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__footer > :nth-child(2):not(a):not(button) {
+    color: var(--dz-text-muted);
+}
+
+/* Mantém as cores de status do segundo item quando ele as define */
+.dz-main .dz-kpi-grid .dz-kpi-card__footer > :nth-child(2)[style*="color"] { color: unset; }
+
+.dz-main .dz-kpi-grid .dz-kpi-days {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    font-size: 0.75rem !important;
+    font-weight: 400 !important;
+    color: var(--dz-text-muted) !important;
+}
+
+/* Rodapé do menu: sair ao lado do nome; links numa linha */
+.dz-user-block { gap: 0.6rem; }
+.dz-user-block__text { flex: 1 1 auto; }
+
+.dz-user-logout {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--dz-radius-md);
+    background: transparent;
+    color: var(--dz-text-muted);
+    cursor: pointer;
+}
+
+.dz-user-logout:hover {
+    color: var(--dz-danger);
+    background: var(--dz-danger-subtle);
+}
+
+.dz-user-links {
+    flex-wrap: nowrap !important;
+    gap: 0.1rem !important;
+}
+
+.dz-user-link { padding: 0.3rem 0.4rem !important; }

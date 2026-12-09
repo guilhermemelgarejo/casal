@@ -27,13 +27,13 @@
                     @elseif($p->asset_type === 'crypto')
                         <span class="fs-5 fw-bold">⟠</span>
                     @elseif($p->asset_type === 'stock')
-                        <span class="fs-5">📈</span>
+                        <span class="fs-5"><x-dz-icon name="trend-up" /></span>
                     @elseif($p->asset_type === 'fii')
-                        <span class="fs-5">🏢</span>
+                        <span class="fs-5"><x-dz-icon name="building" /></span>
                     @elseif($p->asset_type === 'fixed_income')
-                        <span class="fs-5">🏛️</span>
+                        <span class="fs-5"><x-dz-icon name="bank" /></span>
                     @else
-                        <span class="fs-5">🐷</span>
+                        <span class="fs-5"><x-dz-icon name="coin" /></span>
                     @endif
                 </div>
                 <div class="min-w-0 flex-grow-1">
@@ -42,11 +42,11 @@
                         @if(! $p->is_active)
                             <span class="badge rounded-pill flex-shrink-0 bg-secondary-subtle text-secondary" style="font-size: 0.65rem;">Inativo</span>
                         @elseif($p->isBitcoin())
-                            <span class="badge rounded-pill flex-shrink-0" style="font-size: 0.65rem; background: rgba(245, 158, 11, 0.15); color: #D97706;">₿ Bitcoin</span>
+                            <span class="badge rounded-pill flex-shrink-0" style="font-size: 0.65rem; background: rgba(138, 97, 22, 0.15); color: #7A5512;">₿ Bitcoin</span>
                         @elseif($isAsset)
                             <span class="badge rounded-pill flex-shrink-0" style="font-size: 0.65rem; background: var(--dz-primary-subtle); color: var(--dz-primary);">{{ $p->asset_code ?: $p->assetTypeLabel() }}</span>
                         @elseif($isComplete)
-                            <span class="badge rounded-pill flex-shrink-0" style="font-size: 0.65rem; background: rgba(16, 185, 129, 0.15); color: #059669;">Concluído</span>
+                            <span class="badge rounded-pill flex-shrink-0" style="font-size: 0.65rem; background: rgba(47, 107, 79, 0.15); color: #275C43;">Concluído</span>
                         @elseif($target !== null)
                             <span class="badge rounded-pill flex-shrink-0" style="font-size: 0.65rem; background: var(--dz-primary-subtle); color: var(--dz-primary);">Com meta</span>
                         @else
@@ -125,7 +125,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="dropdown-item py-1.5 text-danger">
-                                    🗑️ Excluir cofrinho
+                                    <x-dz-icon name="trash" /> Excluir cofrinho
                                 </button>
                             </form>
                         </li>
@@ -335,7 +335,7 @@
                             <x-text-input
                                 id="interest_date_{{ $p->id }}"
                                 name="date"
-                                type="date"
+                                type="text" data-duozen-flatpickr="date" autocomplete="off"
                                 class="mt-1 rounded-3"
                                 required
                                 value="{{ old('date', now()->toDateString()) }}"

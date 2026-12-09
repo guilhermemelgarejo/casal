@@ -29,7 +29,7 @@
                         <div class="col-md-4">
                             <div class="card h-100 border-0 shadow-sm rounded-3 bg-white">
                                 <div class="card-body p-4">
-                                    <div class="feature-icon mb-3">🎁</div>
+                                    <div class="feature-icon mb-3"><x-dz-icon name="gift" /></div>
                                     <h3 class="h6 fw-bold">{{ $trialDays }} dias grátis</h3>
                                     <p class="text-secondary small mb-0">Depois de montar o casal na app, ative o plano com teste sem cobrança imediata.</p>
                                 </div>
@@ -38,7 +38,7 @@
                         <div class="col-md-4">
                             <div class="card h-100 border-0 shadow-sm rounded-3 bg-white">
                                 <div class="card-body p-4">
-                                    <div class="feature-icon mb-3">💳</div>
+                                    <div class="feature-icon mb-3"><x-dz-icon name="card" /></div>
                                     <h3 class="h6 fw-bold">Cartão no checkout</h3>
                                     <p class="text-secondary small mb-0">Registro do cartão num fluxo seguro (Stripe). Um membro do casal basta para ativar o acesso dos dois.</p>
                                 </div>
@@ -47,7 +47,7 @@
                         <div class="col-md-4">
                             <div class="card h-100 border-0 shadow-sm rounded-3 bg-white">
                                 <div class="card-body p-4">
-                                    <div class="feature-icon mb-3">📅</div>
+                                    <div class="feature-icon mb-3"><x-dz-icon name="calendar" /></div>
                                     <h3 class="h6 fw-bold">Plano mensal</h3>
                                     <p class="text-secondary small mb-0">Após o teste, a assinatura renova por mês até cancelarem no portal de faturamento.</p>
                                 </div>

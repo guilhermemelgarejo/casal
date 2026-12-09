@@ -432,7 +432,7 @@ class FinancialProjectAssetTest extends TestCase
         $response->assertSee('Total acumulado');
 
         // Não deve exibir "Lançar Juros" no header de ativos
-        $response->assertDontSee('💰 Lançar Juros');
+        $response->assertDontSee('Lançar Juros');
 
 
         // Estrutura das séries de gráficos

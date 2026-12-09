@@ -31,7 +31,7 @@
                             </span>
                             @if($yields)
                                 <span class="accounts-modern-card__badge accounts-modern-card__badge--yield">
-                                    📈 Rende juros
+                                    <x-dz-icon name="trend-up" /> Rende juros
                                 </span>
                             @endif
                         </div>
@@ -205,7 +205,7 @@
                 <div class="modal-header border-0 pb-0 pt-4 px-4">
                     <div>
                         <span class="badge rounded-pill bg-success-subtle text-success-emphasis border border-success-subtle px-2.5 py-1 small fw-semibold mb-2">
-                            📈 Rendimento na conta
+                            <x-dz-icon name="trend-up" /> Rendimento na conta
                         </span>
                         <h2 class="modal-title h5 mb-1" id="modalAccountYieldLabel{{ $account->id }}">Lançar rendimentos — {{ $account->name }}</h2>
                         <p class="small text-secondary mb-0">Registra o valor recebido de juros/CDI como receita, aumentando o saldo atual.</p>
@@ -221,7 +221,7 @@
                         </div>
                         <div>
                             <x-input-label for="yield_date_{{ $account->id }}" value="Data do rendimento" />
-                            <x-text-input id="yield_date_{{ $account->id }}" name="date" type="date" class="mt-1 rounded-3" value="{{ now()->toDateString() }}" required />
+                            <x-text-input id="yield_date_{{ $account->id }}" name="date" type="text" data-duozen-flatpickr="date" autocomplete="off" class="mt-1 rounded-3" value="{{ now()->toDateString() }}" required />
                         </div>
                         <div>
                             <x-input-label for="yield_desc_{{ $account->id }}" value="Descrição / Observação (opcional)" />

@@ -491,7 +491,7 @@ class DebtTest extends TestCase
         $response->assertOk();
         $response->assertViewHas('overdueCount', 1);
         $response->assertViewHas('totalOverdueAmount', 1500.00);
-        $response->assertDontSee('Nenhuma atrasada 🎉');
+        $response->assertDontSee('Nenhuma atrasada');
         $response->assertSee('1.500,00');
     }
 

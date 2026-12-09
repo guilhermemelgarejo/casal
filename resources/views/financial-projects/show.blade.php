@@ -123,49 +123,45 @@
 
 <x-app-layout>
     <x-slot name="header">
-        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb mb-1 small">
-                        <li class="breadcrumb-item"><a href="{{ route('cofrinhos.index') }}" class="text-decoration-none text-secondary">Cofrinhos</a></li>
-                        <li class="breadcrumb-item active text-body" aria-current="page">{{ $cofrinho->name }}</li>
-                    </ol>
-                </nav>
-                <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <h1 class="h4 mb-0 fw-bold" style="color: var(--dz-text-title);">{{ $cofrinho->name }}</h1>
-                    @if(! $cofrinho->is_active)
-                        <span class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle">Inativo</span>
-                    @elseif($cofrinho->isBitcoin())
-                        <span class="badge rounded-pill text-bg-warning">₿ Bitcoin</span>
-                    @elseif($isAsset)
-                        <span class="badge rounded-pill text-bg-info">{{ $cofrinho->asset_code ?: $cofrinho->assetTypeLabel() }}</span>
-                    @else
-                        <span class="badge rounded-pill text-bg-primary">R$ Moeda</span>
-                    @endif
-                </div>
-
-            </div>
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1 small">
+                    <li class="breadcrumb-item"><a href="{{ route('cofrinhos.index') }}" class="text-decoration-none text-secondary">Cofrinhos</a></li>
+                    <li class="breadcrumb-item active text-body" aria-current="page">{{ $cofrinho->name }}</li>
+                </ol>
+            </nav>
             <div class="d-flex align-items-center gap-2 flex-wrap">
-                <a href="{{ route('cofrinhos.index') }}" class="btn btn-outline-secondary rounded-pill px-3">
-                    ← Voltar
-                </a>
-                @if($isAsset)
-                    <button type="button" class="btn btn-primary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalAssetAporte">
-                        + Aporte no Ativo
-                    </button>
-                    <button type="button" class="btn btn-outline-danger rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalAssetVenda">
-                        − Venda / Resgate
-                    </button>
+                <h1 class="dz-page-title mb-0">{{ $cofrinho->name }}</h1>
+                @if(! $cofrinho->is_active)
+                    <span class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle">Inativo</span>
+                @elseif($cofrinho->isBitcoin())
+                    <span class="badge rounded-pill text-bg-warning">₿ Bitcoin</span>
+                @elseif($isAsset)
+                    <span class="badge rounded-pill text-bg-info">{{ $cofrinho->asset_code ?: $cofrinho->assetTypeLabel() }}</span>
+                @else
+                    <span class="badge rounded-pill text-bg-primary">R$ Moeda</span>
                 @endif
-                @if(! $isAsset)
-                    <button type="button" class="btn btn-outline-success rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalCofrinhoInterest">
-                        💰 Lançar Juros
-                    </button>
-                @endif
-                <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalCofrinhoEdit">
-                    ✏️ Editar
-                </button>
             </div>
+        </div>
+    </x-slot>
+
+    <x-slot name="actions">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <button type="button" class="dz-btn dz-btn-outline dz-btn-icon-only" data-bs-toggle="modal" data-bs-target="#modalCofrinhoEdit" title="Editar cofrinho" aria-label="Editar cofrinho">
+                <x-dz-icon name="edit" />
+            </button>
+            @if($isAsset)
+                <button type="button" class="dz-btn dz-btn-outline" data-bs-toggle="modal" data-bs-target="#modalAssetVenda" title="Registrar venda ou resgate do ativo">
+                    <x-dz-icon name="trend-down" /> Venda / Resgate
+                </button>
+                <button type="button" class="dz-btn dz-btn-primary" data-bs-toggle="modal" data-bs-target="#modalAssetAporte" title="Registrar aporte no ativo">
+                    <x-dz-icon name="plus" /> Aporte no Ativo
+                </button>
+            @else
+                <button type="button" class="dz-btn dz-btn-primary" data-bs-toggle="modal" data-bs-target="#modalCofrinhoInterest" title="Lançar juros ou rendimento">
+                    <x-dz-icon name="coin" /> Lançar Juros
+                </button>
+            @endif
         </div>
     </x-slot>
 
@@ -187,7 +183,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Patrimônio Atual</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary">
-                        🐷
+                        <x-dz-icon name="coin" />
                     </div>
                 </div>
                 <div>
@@ -234,8 +230,8 @@
             <div class="dz-card dz-kpi-card">
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Total Aportado</span>
-                    <div class="dz-kpi-card__icon-box" style="background: rgba(14, 165, 233, 0.15); color: #0284c7;">
-                        📥
+                    <div class="dz-kpi-card__icon-box" style="background: rgba(59, 95, 120, 0.15); color: #3B5F78;">
+                        <x-dz-icon name="download" />
                     </div>
                 </div>
                 <div>
@@ -257,12 +253,12 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">{{ $isAsset ? 'Lucro / Valorização' : 'Rendimentos / Juros' }}</span>
                     @if($isAsset)
-                        <div class="dz-kpi-card__icon-box {{ $profit >= 0 ? 'dz-kpi-card__icon-box--success' : 'dz-kpi-card__icon-box--danger' }}" id="show-profit-icon" style="{{ $profit < 0 ? 'background: rgba(239, 68, 68, 0.15); color: #dc2626;' : '' }}">
-                            {{ $profit >= 0 ? '🚀' : '📉' }}
+                        <div class="dz-kpi-card__icon-box {{ $profit >= 0 ? 'dz-kpi-card__icon-box--success' : 'dz-kpi-card__icon-box--danger' }}" id="show-profit-icon" style="{{ $profit < 0 ? 'background: rgba(159, 45, 45, 0.15); color: #872626;' : '' }}">
+                            <x-dz-icon name="trend-up" class="dz-profit-icon-up {{ $profit >= 0 ? '' : 'd-none' }}" /><x-dz-icon name="trend-down" class="dz-profit-icon-down {{ $profit >= 0 ? 'd-none' : '' }}" />
                         </div>
                     @else
                         <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--success">
-                            📈
+                            <x-dz-icon name="trend-up" />
                         </div>
                     @endif
                 </div>
@@ -296,8 +292,8 @@
             <div class="dz-card dz-kpi-card">
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Meta Financeira</span>
-                    <div class="dz-kpi-card__icon-box" style="background: rgba(245, 158, 11, 0.15); color: #d97706;">
-                        🎯
+                    <div class="dz-kpi-card__icon-box" style="background: rgba(138, 97, 22, 0.15); color: #7A5512;">
+                        <x-dz-icon name="target" />
                     </div>
                 </div>
                 <div>
@@ -313,7 +309,7 @@
                             @if($targetRemaining > 0)
                                 <span class="dz-privacy-blur">Faltam R$ {{ number_format($targetRemaining, 2, ',', '.') }}</span>
                             @else
-                                <span class="text-success fw-semibold">Meta alcançada! 🏆</span>
+                                <span class="text-success fw-semibold">Meta alcançada! <x-dz-icon name="flag" /></span>
                             @endif
                         </div>
                     @else
@@ -336,7 +332,7 @@
                     <div class="cofrinhos-chart-head">
                         <div class="cofrinhos-chart-title-wrap">
                             <div class="cofrinhos-chart-icon" style="background: color-mix(in srgb, {{ $cardAccent }} 14%, transparent); color: {{ $cardAccent }};">
-                                📊
+                                <x-dz-icon name="chart" />
                             </div>
                             <div>
                                 <h2 class="h6 mb-0 fw-bold" style="color: var(--dz-text-title);">{{ $isAsset ? 'Evolução Patrimonial' : 'Evolução Global do Cofrinho' }}</h2>
@@ -360,12 +356,12 @@
                                 <span style="font-size:0.75rem;">Patrimônio (Mercado)</span>
                             </div>
                             <div class="d-flex align-items-center gap-1">
-                                <span style="display:inline-block; width:12px; height:2px; background:#64748b; border-radius:2px; border-top: 2px dashed #94a3b8;"></span>
+                                <span style="display:inline-block; width:12px; height:2px; background:#63666B; border-radius:2px; border-top: 2px dashed #8E9196;"></span>
                                 <span style="font-size:0.75rem;">Total Aportado</span>
                             </div>
                             @if($target !== null && $target > 0 && $targetY !== null)
                                 <div class="d-flex align-items-center gap-1">
-                                    <span style="display:inline-block; width:12px; height:2px; background:#10b981; border-radius:2px; border-top: 1px dashed #10b981;"></span>
+                                    <span style="display:inline-block; width:12px; height:2px; background:#2F6B4F; border-radius:2px; border-top: 1px dashed #2F6B4F;"></span>
                                     <span style="font-size:0.75rem;">Meta</span>
                                 </div>
                             @endif
@@ -389,12 +385,12 @@
                             <!-- Linha da Meta (se houver e couber no gráfico) -->
                             @if($targetY !== null && $targetY >= $padY && $targetY <= $balBottomY)
                                 <line x1="{{ $padX }}" y1="{{ $targetY }}" x2="{{ $svgW - $padX }}" y2="{{ $targetY }}" class="cofrinhos-chart-target-line" />
-                                <text x="{{ $svgW - $padX - 4 }}" y="{{ $targetY - 5 }}" text-anchor="end" fill="#10b981" font-size="10.5" font-weight="700">Meta: R$ {{ number_format($target, 2, ',', '.') }}</text>
+                                <text x="{{ $svgW - $padX - 4 }}" y="{{ $targetY - 5 }}" text-anchor="end" fill="#2F6B4F" font-size="10.5" font-weight="700">Meta: R$ {{ number_format($target, 2, ',', '.') }}</text>
                             @endif
 
                             <!-- Linha do Capital Aportado (para ativos) -->
                             @if($isAsset && !empty($investedPolyline))
-                                <polyline class="cofrinhos-chart-line" points="{{ $investedPolyline }}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" opacity="0.85" />
+                                <polyline class="cofrinhos-chart-line" points="{{ $investedPolyline }}" stroke="#8E9196" stroke-width="2" stroke-dasharray="4 3" opacity="0.85" />
                             @endif
 
                             <!-- Área Gradiente -->
@@ -416,20 +412,20 @@
                                         $ptAporteMes = (float) ($pt['aportes'] ?? 0);
 
                                         $balTooltip = "<div class='text-start p-1'>"
-                                            . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #f8fafc; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
-                                            . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Patrimônio:</span><strong style='color: #38bdf8;'>R$ " . number_format((float) $pt['balance'], 2, ',', '.') . "</strong></div>"
-                                            . "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.72rem; color: #94a3b8;'><span>Total Aportado:</span><span>R$ " . number_format((float) ($pt['invested'] ?? 0), 2, ',', '.') . "</span></div>"
+                                            . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #F7F7F5; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
+                                            . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Patrimônio:</span><strong style='color: #6F8EA5;'>R$ " . number_format((float) $pt['balance'], 2, ',', '.') . "</strong></div>"
+                                            . "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.72rem; color: #8E9196;'><span>Total Aportado:</span><span>R$ " . number_format((float) ($pt['invested'] ?? 0), 2, ',', '.') . "</span></div>"
                                             . "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.72rem;'><span>Resultado:</span><span style='color: " . ($ptProfit >= 0 ? '#10b981' : '#f87171') . "; font-weight: 600;'>" . ($ptProfit >= 0 ? '+' : '') . "R$ " . number_format($ptProfit, 2, ',', '.') . " (" . ($ptProfitPct >= 0 ? '+' : '') . number_format($ptProfitPct, 1, ',', '.') . "%)</span></div>"
-                                            . (!empty($pt['quote_price']) ? "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.70rem; color: #94a3b8;'><span>Cotação ref.:</span><span>R$ " . number_format((float) $pt['quote_price'], 2, ',', '.') . "</span></div>" : '')
-                                            . ($ptAporteMes > 0 ? "<div class='d-flex justify-content-between gap-3' style='font-size: 0.72rem; color: #94a3b8; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 3px;'><span>Aportado no mês:</span><span style='color: #10b981;'>+R$ " . number_format($ptAporteMes, 2, ',', '.') . "</span></div>" : '')
+                                            . (!empty($pt['quote_price']) ? "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.70rem; color: #8E9196;'><span>Cotação ref.:</span><span>R$ " . number_format((float) $pt['quote_price'], 2, ',', '.') . "</span></div>" : '')
+                                            . ($ptAporteMes > 0 ? "<div class='d-flex justify-content-between gap-3' style='font-size: 0.72rem; color: #8E9196; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 3px;'><span>Aportado no mês:</span><span style='color: #2F6B4F;'>+R$ " . number_format($ptAporteMes, 2, ',', '.') . "</span></div>" : '')
                                             . "</div>";
 
                                     } else {
                                         $balTooltip = "<div class='text-start p-1'>"
-                                            . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #f8fafc; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
-                                            . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Saldo:</span><strong style='color: #38bdf8;'>R$ " . number_format((float) $pt['balance'], 2, ',', '.') . "</strong></div>"
-                                            . ($target !== null && $target > 0 ? "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.72rem; color: #94a3b8;'><span>Meta:</span><span style='color: #10b981;'>R$ " . number_format((float) $target, 2, ',', '.') . " (" . number_format(min(100.0, ((float) $pt['balance'] / $target) * 100), 1, ',', '.') . "%)</span></div>" : '')
-                                            . "<div class='d-flex justify-content-between gap-3' style='font-size: 0.72rem; color: #94a3b8; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 3px;'><span>Fluxo mês:</span><span style='color: " . ($pt['net'] >= 0 ? '#10b981' : '#f87171') . "; font-weight: 600;'>" . ($pt['net'] >= 0 ? '+' : '') . "R$ " . number_format((float) $pt['net'], 2, ',', '.') . "</span></div>"
+                                            . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #F7F7F5; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
+                                            . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Saldo:</span><strong style='color: #6F8EA5;'>R$ " . number_format((float) $pt['balance'], 2, ',', '.') . "</strong></div>"
+                                            . ($target !== null && $target > 0 ? "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.72rem; color: #8E9196;'><span>Meta:</span><span style='color: #2F6B4F;'>R$ " . number_format((float) $target, 2, ',', '.') . " (" . number_format(min(100.0, ((float) $pt['balance'] / $target) * 100), 1, ',', '.') . "%)</span></div>" : '')
+                                            . "<div class='d-flex justify-content-between gap-3' style='font-size: 0.72rem; color: #8E9196; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 3px;'><span>Fluxo mês:</span><span style='color: " . ($pt['net'] >= 0 ? '#10b981' : '#f87171') . "; font-weight: 600;'>" . ($pt['net'] >= 0 ? '+' : '') . "R$ " . number_format((float) $pt['net'], 2, ',', '.') . "</span></div>"
                                             . "</div>";
                                     }
                                 @endphp
@@ -477,8 +473,8 @@
                         <!-- CABEÇALHO ATIVO -->
                         <div class="cofrinhos-chart-head">
                             <div class="cofrinhos-chart-title-wrap">
-                                <div class="cofrinhos-chart-icon" style="background: rgba(245, 158, 11, 0.15); color: #d97706;">
-                                    {{ $cofrinho->isBitcoin() ? '₿' : '🪙' }}
+                                <div class="cofrinhos-chart-icon" style="background: rgba(138, 97, 22, 0.15); color: #7A5512;">
+                                    @if ($cofrinho->isBitcoin()) ₿ @else <x-dz-icon name="coin" /> @endif
                                 </div>
                                 <div>
                                     <h2 class="h6 mb-0 fw-bold" style="color: var(--dz-text-title);">Acumulação de {{ $cofrinho->assetUnitLabel() }}</h2>
@@ -498,7 +494,7 @@
                         <!-- Legenda do Gráfico de Acumulação -->
                         <div class="d-flex align-items-center gap-3 px-4 pt-2 pb-1 small text-secondary flex-wrap">
                             <div class="d-flex align-items-center gap-1">
-                                <span style="display:inline-block; width:10px; height:10px; background:rgba(245, 158, 11, 0.75); border-radius:2px;"></span>
+                                <span style="display:inline-block; width:10px; height:10px; background:rgba(138, 97, 22, 0.75); border-radius:2px;"></span>
                                 <span style="font-size:0.75rem;">Comprado no mês</span>
                             </div>
                             <div class="d-flex align-items-center gap-1">
@@ -512,8 +508,8 @@
                                 <svg class="cofrinhos-chart-svg" viewBox="0 0 {{ $svgW }} {{ $svgH }}" role="img" aria-label="Gráfico de acumulação do ativo">
                                     <defs>
                                         <linearGradient id="assetBarGrad" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9" />
-                                            <stop offset="100%" stop-color="#d97706" stop-opacity="0.5" />
+                                            <stop offset="0%" stop-color="#8A6116" stop-opacity="0.9" />
+                                            <stop offset="100%" stop-color="#7A5512" stop-opacity="0.5" />
                                         </linearGradient>
                                     </defs>
 
@@ -528,9 +524,9 @@
                                             @php
                                                 $qMesFormatted = rtrim(rtrim(number_format((float) ($pt['qty_monthly'] ?? 0), 8, ',', '.'), '0'), ',');
                                                 $barTooltip = "<div class='text-start p-1'>"
-                                                    . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #f8fafc; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
-                                                    . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Comprado no mês:</span><strong style='color: #f59e0b;'>+" . $qMesFormatted . " " . e($cofrinho->assetUnitLabel()) . "</strong></div>"
-                                                    . (!empty($pt['aportes']) ? "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.72rem; color: #94a3b8;'><span>Valor investido:</span><span>R$ " . number_format((float) $pt['aportes'], 2, ',', '.') . "</span></div>" : '')
+                                                    . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #F7F7F5; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
+                                                    . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Comprado no mês:</span><strong style='color: #8A6116;'>+" . $qMesFormatted . " " . e($cofrinho->assetUnitLabel()) . "</strong></div>"
+                                                    . (!empty($pt['aportes']) ? "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.72rem; color: #8E9196;'><span>Valor investido:</span><span>R$ " . number_format((float) $pt['aportes'], 2, ',', '.') . "</span></div>" : '')
                                                     . "</div>";
                                             @endphp
                                             <rect
@@ -563,10 +559,10 @@
                                         @php
                                             $qCumFormatted = rtrim(rtrim(number_format((float) ($pt['qty_cumulative'] ?? 0), 8, ',', '.'), '0'), ',');
                                             $cumTooltip = "<div class='text-start p-1'>"
-                                                . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #f8fafc; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
-                                                . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Total acumulado:</span><strong style='color: #f59e0b;'>" . $qCumFormatted . " " . e($cofrinho->assetUnitLabel()) . "</strong></div>"
-                                                . "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.72rem; color: #94a3b8;'><span>Patrimônio est.:</span><span style='color: #38bdf8;'>R$ " . number_format((float) $pt['balance'], 2, ',', '.') . "</span></div>"
-                                                . (!empty($pt['invested']) ? "<div class='d-flex justify-content-between gap-3' style='font-size: 0.72rem; color: #94a3b8; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 3px;'><span>Total aportado:</span><span>R$ " . number_format((float) $pt['invested'], 2, ',', '.') . "</span></div>" : '')
+                                                . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #F7F7F5; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
+                                                . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Total acumulado:</span><strong style='color: #8A6116;'>" . $qCumFormatted . " " . e($cofrinho->assetUnitLabel()) . "</strong></div>"
+                                                . "<div class='d-flex justify-content-between gap-3 mb-1' style='font-size: 0.72rem; color: #8E9196;'><span>Patrimônio est.:</span><span style='color: #6F8EA5;'>R$ " . number_format((float) $pt['balance'], 2, ',', '.') . "</span></div>"
+                                                . (!empty($pt['invested']) ? "<div class='d-flex justify-content-between gap-3' style='font-size: 0.72rem; color: #8E9196; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 3px;'><span>Total aportado:</span><span>R$ " . number_format((float) $pt['invested'], 2, ',', '.') . "</span></div>" : '')
                                                 . "</div>";
                                         @endphp
                                         <circle
@@ -604,7 +600,7 @@
                                 </div>
                             @else
                                 <div class="d-flex flex-column align-items-center justify-content-center text-center p-4 my-auto" style="min-height: 180px;">
-                                    <div class="fs-2 mb-2 opacity-50">🪙</div>
+                                    <div class="fs-2 mb-2 opacity-50"><x-dz-icon name="coin" /></div>
                                     <h3 class="h6 fw-bold mb-1" style="color: var(--dz-text-title);">Nenhum aporte registrado ainda</h3>
                                     <p class="small text-secondary mb-3" style="max-width: 320px;">Faça seu primeiro aporte para acompanhar a curva de acumulação deste ativo ao longo do tempo.</p>
                                     <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalAssetAporte">
@@ -617,8 +613,8 @@
                         <!-- CABEÇALHO FIAT (JUROS) -->
                         <div class="cofrinhos-chart-head">
                             <div class="cofrinhos-chart-title-wrap">
-                                <div class="cofrinhos-chart-icon" style="background: rgba(16, 185, 129, 0.15); color: #059669;">
-                                    💰
+                                <div class="cofrinhos-chart-icon" style="background: rgba(47, 107, 79, 0.15); color: #275C43;">
+                                    <x-dz-icon name="coin" />
                                 </div>
                                 <div>
                                     <h2 class="h6 mb-0 fw-bold" style="color: var(--dz-text-title);">Evolução dos Juros e Rendimentos</h2>
@@ -636,8 +632,8 @@
                                 <svg class="cofrinhos-chart-svg" viewBox="0 0 {{ $svgW }} {{ $svgH }}" role="img" aria-label="Gráfico de evolução dos juros">
                                     <defs>
                                         <linearGradient id="intBarGrad" x1="0" y1="0" x2="0" y2="1">
-                                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.9" />
-                                            <stop offset="100%" stop-color="#059669" stop-opacity="0.6" />
+                                            <stop offset="0%" stop-color="#2F6B4F" stop-opacity="0.9" />
+                                            <stop offset="100%" stop-color="#275C43" stop-opacity="0.6" />
                                         </linearGradient>
                                     </defs>
 
@@ -651,9 +647,9 @@
                                         @if($pt['bar_h'] > 0.5)
                                             @php
                                                 $intBarTooltip = "<div class='text-start p-1'>"
-                                                    . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #f8fafc; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
-                                                    . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Juros no mês:</span><strong style='color: #10b981;'>" . ($pt['monthly'] > 0 ? '+R$ ' . number_format((float) $pt['monthly'], 2, ',', '.') : 'R$ 0,00') . "</strong></div>"
-                                                    . "<div class='d-flex justify-content-between gap-3' style='font-size: 0.72rem; color: #94a3b8; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 3px;'><span>Total acumulado:</span><span style='color: #38bdf8; font-weight: 600;'>+R$ " . number_format((float) $pt['cumulative'], 2, ',', '.') . "</span></div>"
+                                                    . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #F7F7F5; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
+                                                    . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Juros no mês:</span><strong style='color: #2F6B4F;'>" . ($pt['monthly'] > 0 ? '+R$ ' . number_format((float) $pt['monthly'], 2, ',', '.') : 'R$ 0,00') . "</strong></div>"
+                                                    . "<div class='d-flex justify-content-between gap-3' style='font-size: 0.72rem; color: #8E9196; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 3px;'><span>Total acumulado:</span><span style='color: #6F8EA5; font-weight: 600;'>+R$ " . number_format((float) $pt['cumulative'], 2, ',', '.') . "</span></div>"
                                                     . "</div>";
                                             @endphp
                                             <rect
@@ -678,16 +674,16 @@
 
                                     <!-- Linha de Juros Acumulados -->
                                     @if(!empty($intPolyline))
-                                        <polyline class="cofrinhos-chart-line" points="{{ $intPolyline }}" stroke="#059669" stroke-width="2.5" />
+                                        <polyline class="cofrinhos-chart-line" points="{{ $intPolyline }}" stroke="#275C43" stroke-width="2.5" />
                                     @endif
 
                                     <!-- Pontos de Juros Acumulados com Tooltip e Hitbox expandida -->
                                     @foreach($intPoints as $pt)
                                         @php
                                             $intCumTooltip = "<div class='text-start p-1'>"
-                                                . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #f8fafc; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
-                                                . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Total acumulado:</span><strong style='color: #38bdf8;'>+R$ " . number_format((float) $pt['cumulative'], 2, ',', '.') . "</strong></div>"
-                                                . "<div class='d-flex justify-content-between gap-3' style='font-size: 0.72rem; color: #94a3b8; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 3px;'><span>Juros no mês:</span><span style='color: #10b981; font-weight: 600;'>" . ($pt['monthly'] > 0 ? '+R$ ' . number_format((float) $pt['monthly'], 2, ',', '.') : 'R$ 0,00') . "</span></div>"
+                                                . "<div class='fw-bold mb-1' style='font-size: 0.85rem; color: #F7F7F5; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 3px;'>" . e($pt['label']) . "</div>"
+                                                . "<div class='d-flex justify-content-between gap-3 mb-1'><span>Total acumulado:</span><strong style='color: #6F8EA5;'>+R$ " . number_format((float) $pt['cumulative'], 2, ',', '.') . "</strong></div>"
+                                                . "<div class='d-flex justify-content-between gap-3' style='font-size: 0.72rem; color: #8E9196; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 3px;'><span>Juros no mês:</span><span style='color: #2F6B4F; font-weight: 600;'>" . ($pt['monthly'] > 0 ? '+R$ ' . number_format((float) $pt['monthly'], 2, ',', '.') : 'R$ 0,00') . "</span></div>"
                                                 . "</div>";
                                         @endphp
                                         <circle
@@ -708,7 +704,7 @@
                                             cx="{{ $pt['x'] }}"
                                             cy="{{ $pt['y_cum'] }}"
                                             r="4"
-                                            fill="#059669"
+                                            fill="#275C43"
                                             stroke="#ffffff"
                                             stroke-width="2"
                                             class="cofrinhos-chart-dot"
@@ -725,7 +721,7 @@
                                 </div>
                             @else
                                 <div class="d-flex flex-column align-items-center justify-content-center text-center p-4 my-auto" style="min-height: 180px;">
-                                    <div class="fs-2 mb-2 opacity-50">✨</div>
+                                    <div class="fs-2 mb-2 opacity-50"><x-dz-icon name="star" /></div>
                                     <h3 class="h6 fw-bold mb-1" style="color: var(--dz-text-title);">Nenhum rendimento registrado ainda</h3>
                                     <p class="small text-secondary mb-3" style="max-width: 320px;">Lance os juros da poupança, CDI ou dividendos para acompanhar a curva de rentabilidade deste cofrinho.</p>
                                     <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalCofrinhoInterest">
@@ -959,7 +955,7 @@
                             <x-text-input
                                 id="interest_date"
                                 name="date"
-                                type="date"
+                                type="text" data-duozen-flatpickr="date" autocomplete="off"
                                 class="mt-1 rounded-3"
                                 required
                                 value="{{ now()->toDateString() }}"
@@ -1373,10 +1369,11 @@
                                             profitPctEl.className = `${isProfit ? 'text-success' : 'text-danger'} fw-semibold`;
 
                                             if (profitIconEl) {
-                                                profitIconEl.textContent = isProfit ? '🚀' : '📉';
+                                                profitIconEl.querySelector('.dz-profit-icon-up')?.classList.toggle('d-none', !isProfit);
+                                                profitIconEl.querySelector('.dz-profit-icon-down')?.classList.toggle('d-none', isProfit);
                                                 profitIconEl.className = `dz-kpi-card__icon-box ${isProfit ? 'dz-kpi-card__icon-box--success' : 'dz-kpi-card__icon-box--danger'}`;
-                                                profitIconEl.style.background = isProfit ? '' : 'rgba(239, 68, 68, 0.15)';
-                                                profitIconEl.style.color = isProfit ? '' : '#dc2626';
+                                                profitIconEl.style.background = isProfit ? '' : 'rgba(159, 45, 45, 0.15)';
+                                                profitIconEl.style.color = isProfit ? '' : 'var(--dz-danger)';
                                             }
                                         }
 

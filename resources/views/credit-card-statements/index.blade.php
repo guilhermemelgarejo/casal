@@ -21,7 +21,7 @@
     <x-slot name="actions">
         @if ($cardAccounts->isNotEmpty())
             <a href="{{ route('accounts.index') }}" class="dz-btn dz-btn-outline">
-                Ver Cartões ↗
+                Ver Cartões <x-dz-icon name="chevron" class="dz-link-chevron" />
             </a>
         @endif
     </x-slot>
@@ -42,7 +42,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Total em Aberto</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--warning">
-                        💳
+                        <x-dz-icon name="card" />
                     </div>
                 </div>
                 <div>
@@ -63,7 +63,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Cartão Selecionado</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary">
-                        💎
+                        <x-dz-icon name="star" />
                     </div>
                 </div>
                 <div>
@@ -72,7 +72,7 @@
                     </div>
                     <div class="dz-kpi-card__footer">
                         <span>{{ $cardAccounts->count() }} cartões no sistema</span>
-                        <a href="{{ route('accounts.index') }}" style="color: var(--dz-primary); font-weight: 700; text-decoration: none;">Gerenciar ↗</a>
+                        <a href="{{ route('accounts.index') }}" style="color: var(--dz-primary); font-weight: 700; text-decoration: none;">Gerenciar <x-dz-icon name="chevron" class="dz-link-chevron" /></a>
                     </div>
                 </div>
             </div>
@@ -82,7 +82,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Ciclos Listados</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--success">
-                        📋
+                        <x-dz-icon name="list" />
                     </div>
                 </div>
                 <div>
@@ -100,8 +100,8 @@
             <div class="dz-card dz-kpi-card">
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Meses Anteriores</span>
-                    <div class="dz-kpi-card__icon-box" style="background: rgba(244, 63, 94, 0.15); color: var(--dz-danger);">
-                        ⚠️
+                    <div class="dz-kpi-card__icon-box" style="background: rgba(159, 45, 45, 0.15); color: var(--dz-danger);">
+                        <x-dz-icon name="alert" />
                     </div>
                 </div>
                 <div>
@@ -118,7 +118,7 @@
         @if ($cardAccounts->isEmpty())
             <div class="text-center py-5 px-3 mb-4" style="background: var(--dz-bg-card-subtle); border-radius: var(--dz-radius-lg); border: 1px dashed var(--dz-border);">
                 <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary mx-auto mb-3" style="width: 52px; height: 52px; font-size: 1.5rem;">
-                    💳
+                    <x-dz-icon name="card" />
                 </div>
                 <h3 class="h5 mb-2 fw-bold" style="color: var(--dz-text-title);">Nenhum cartão cadastrado</h3>
                 <p class="small mb-4 mx-auto" style="max-width: 26rem; color: var(--dz-text-secondary);">
@@ -133,7 +133,7 @@
                 <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3 mb-3 pb-3 border-bottom" style="border-color: var(--dz-border-subtle) !important;">
                     <div class="d-flex align-items-center gap-3">
                         <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary flex-shrink-0" style="width: 38px; height: 38px; font-size: 1.1rem;">
-                            💳
+                            <x-dz-icon name="card" />
                         </div>
                         <div>
                             <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -166,7 +166,7 @@
                             </a>
                         @else
                             <a href="{{ route('accounts.index') }}" class="dz-btn dz-btn-outline" style="font-size: 0.78rem; padding: 0.4rem 0.85rem;" data-bs-toggle="tooltip" data-bs-placement="top" title="Ir para Contas e gerenciar cartões">
-                                Gerenciar cartões ↗
+                                Gerenciar cartões <x-dz-icon name="chevron" class="dz-link-chevron" />
                             </a>
                         @endif
                     </div>
@@ -250,7 +250,7 @@
                                             <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
                                                 <!-- Lado Esquerdo: Identificação, Status e Vencimento -->
                                                 <div class="d-flex flex-wrap align-items-center gap-2 gap-md-3 min-w-0">
-                                                    <span class="cc-statement-icon" aria-hidden="true" style="width: 32px; height: 32px; border-radius: var(--dz-radius-md); background: rgba(124, 58, 237, 0.1); color: var(--dz-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                                    <span class="cc-statement-icon" aria-hidden="true" style="width: 32px; height: 32px; border-radius: var(--dz-radius-md); background: rgba(31, 58, 95, 0.1); color: var(--dz-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                                                         <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
                                                     </span>
                                                     <div class="d-flex flex-wrap align-items-center gap-2">
@@ -260,7 +260,7 @@
                                                         @if ($meta?->is_avulsa)
                                                             <span class="cc-statement-status cc-statement-status--muted">Avulsa</span>
                                                         @endif
-                                                        <span class="badge rounded-pill" style="font-size: 0.72rem; font-weight: 700; background: var(--dz-bg-card-subtle, rgba(0,0,0,0.04)); color: var(--dz-text-secondary, #64748b); border: 1px solid var(--dz-border, rgba(0,0,0,0.08));" title="Quantidade de lançamentos nesta fatura">
+                                                        <span class="badge rounded-pill" style="font-size: 0.72rem; font-weight: 700; background: var(--dz-bg-card-subtle, rgba(0,0,0,0.04)); color: var(--dz-text-secondary, #63666B); border: 1px solid var(--dz-border, rgba(0,0,0,0.08));" title="Quantidade de lançamentos nesta fatura">
                                                             {{ $itemsCount }} {{ $itemsCount === 1 ? 'item' : 'itens' }}
                                                         </span>
                                                         <span class="text-secondary small ms-md-2">
@@ -301,7 +301,7 @@
                                                                 data-pay-hint="{{ $payHint }}"
                                                                 data-pay-amount-placeholder="{{ $payAmtPlaceholder }}"
                                                                 data-pay-date-default="{{ now()->format('Y-m-d') }}"
-                                                            >💳 Pagamento</button>
+                                                            ><x-dz-icon name="card" /> Pagamento</button>
                                                         @endif
 
                                                         @unless ($meta?->is_avulsa)
@@ -315,7 +315,7 @@
                                                                 data-statement-subtitle="{{ $cycleSubtitle }}"
                                                                 data-statement-cycle-key="{{ $cycle->cycle_key }}"
                                                                 data-statement-items-count="{{ $itemsCount }}"
-                                                            >📋 Itens da fatura ({{ $itemsCount }})</button>
+                                                            ><x-dz-icon name="list" /> Itens da fatura ({{ $itemsCount }})</button>
                                                         @endunless
 
                                                         <button
@@ -331,7 +331,7 @@
                                                             data-edit-is-avulsa="{{ $meta?->is_avulsa ? '1' : '0' }}"
                                                             data-edit-can-edit="{{ $meta?->canEditAvulsaFields() ? '1' : '0' }}"
                                                             data-edit-total="{{ $meta?->is_avulsa ? number_format((float) $meta->spent_total, 2, ',', '.') : '' }}"
-                                                        >✏️ Editar</button>
+                                                        ><x-dz-icon name="edit" /> Editar</button>
 
                                                         @if ($meta?->is_avulsa)
                                                             <form
@@ -346,7 +346,7 @@
                                                             >
                                                                 @csrf
                                                                 @method('DELETE')
-                                                                <button type="submit" class="dz-btn dz-btn-outline" style="font-size: 0.78rem; padding: 0.35rem 0.75rem; color: var(--dz-danger); border-color: rgba(244, 63, 94, 0.3);" title="Excluir esta fatura avulsa">🗑️ Excluir</button>
+                                                                <button type="submit" class="dz-btn dz-btn-outline" style="font-size: 0.78rem; padding: 0.35rem 0.75rem; color: var(--dz-danger); border-color: rgba(159, 45, 45, 0.3);" title="Excluir esta fatura avulsa"><x-dz-icon name="trash" /> Excluir</button>
                                                             </form>
                                                         @endif
                                                     </div>

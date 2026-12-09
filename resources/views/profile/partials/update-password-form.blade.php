@@ -6,7 +6,7 @@
             <p class="small text-secondary mb-0" style="font-size: 0.82rem;">Prefira uma senha longa e única. Será pedida de novo em ações sensíveis.</p>
         </div>
         <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--warning flex-shrink-0" style="width: 38px; height: 38px; border-radius: var(--dz-radius-md); font-size: 1.1rem;">
-            🔒
+            <x-dz-icon name="lock" />
         </div>
     </div>
 

@@ -203,11 +203,11 @@
             '<button type="button" class="btn btn-link btn-sm text-secondary text-decoration-none p-0 duozen-onboarding-skip" style="font-size: 0.8rem;">Pular tour</button>' +
             '<div class="d-flex flex-wrap gap-2 ms-auto">' +
             (step.prevUrl
-                ? '<button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 duozen-onboarding-prev" style="font-size: 0.8rem; font-weight: 600;">Anterior</button>'
+                ? '<button type="button" class="btn btn-outline-secondary btn-sm px-3 duozen-onboarding-prev" style="font-size: 0.8rem; font-weight: 600;">Anterior</button>'
                 : '') +
             (isLast
-                ? '<button type="button" class="btn btn-primary btn-sm rounded-pill px-3 duozen-onboarding-done" style="font-size: 0.8rem; font-weight: 600; background: var(--dz-primary, #6366F1); border-color: var(--dz-primary, #6366F1);">Concluir 🎉</button>'
-                : '<button type="button" class="btn btn-primary btn-sm rounded-pill px-3 duozen-onboarding-next" style="font-size: 0.8rem; font-weight: 600; background: var(--dz-primary, #6366F1); border-color: var(--dz-primary, #6366F1);">Próximo →</button>') +
+                ? '<button type="button" class="btn btn-primary btn-sm px-3 duozen-onboarding-done" style="font-size: 0.8rem; font-weight: 600; background: var(--dz-primary, #1F3A5F); border-color: var(--dz-primary, #1F3A5F);">Concluir</button>'
+                : '<button type="button" class="btn btn-primary btn-sm px-3 duozen-onboarding-next" style="font-size: 0.8rem; font-weight: 600; background: var(--dz-primary, #1F3A5F); border-color: var(--dz-primary, #1F3A5F);">Próximo →</button>') +
             '</div></div></div>';
 
         document.body.appendChild(backdrop);

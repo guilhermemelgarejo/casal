@@ -34,11 +34,11 @@
         @elseif ($coupleHasAccess && ! $isSubscriber)
             <a href="{{ route('couple.index') }}" class="dz-btn dz-btn-outline" title="Ver detalhes do espaço do casal">
                 <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                Espaço do Casal ↗
+                Espaço do Casal <x-dz-icon name="chevron" class="dz-link-chevron" />
             </a>
         @elseif ($billingEnforced)
             <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 fw-semibold">
-                🎁 {{ $trialDays }} dias de teste grátis
+                <x-dz-icon name="gift" /> {{ $trialDays }} dias de teste grátis
             </span>
         @endif
     </x-slot>
@@ -62,7 +62,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Status do Plano</span>
                     <div class="dz-kpi-card__icon-box {{ $coupleHasAccess ? 'dz-kpi-card__icon-box--success' : 'dz-kpi-card__icon-box--primary' }}">
-                        💎
+                        <x-dz-icon name="star" />
                     </div>
                 </div>
                 <div>
@@ -99,8 +99,8 @@
             <div class="dz-card dz-kpi-card">
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Vigência & Renovação</span>
-                    <div class="dz-kpi-card__icon-box" style="background: rgba(14, 165, 233, 0.15); color: #0284C7;">
-                        📅
+                    <div class="dz-kpi-card__icon-box" style="background: rgba(59, 95, 120, 0.15); color: #3B5F78;">
+                        <x-dz-icon name="calendar" />
                     </div>
                 </div>
                 <div>
@@ -132,7 +132,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Responsável Financeiro</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--warning">
-                        💳
+                        <x-dz-icon name="card" />
                     </div>
                 </div>
                 <div>
@@ -162,7 +162,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Espaço do Casal</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary">
-                        👫
+                        <x-dz-icon name="users" />
                     </div>
                 </div>
                 <div>
@@ -191,7 +191,7 @@
                                         <p class="small text-secondary mb-0">Neste ambiente a assinatura não é exigida.</p>
                                     </div>
                                     <span class="badge rounded-pill bg-secondary-subtle text-secondary border px-3 py-2 fw-semibold">
-                                        ⚙️ Modo Isento / Dev
+                                        <x-dz-icon name="settings" /> Modo Isento / Dev
                                     </span>
                                 </div>
                             </div>
@@ -219,14 +219,14 @@
                                         <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
                                             <div>
                                                 <div class="d-flex align-items-center gap-2 mb-1">
-                                                    <span class="fs-5">✨</span>
+                                                    <span class="fs-5"><x-dz-icon name="star" /></span>
                                                     <h2 class="h5 mb-0 fw-bold" style="color: var(--dz-text-title);">Plano DuoZen Casal (Premium)</h2>
                                                 </div>
                                                 <p class="small text-secondary mb-0">Assinatura ativa e sincronizada com o Stripe.</p>
                                             </div>
                                             @if ($isOnTrial)
                                                 <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 fw-semibold">
-                                                    🌟 Período de Teste
+                                                    <x-dz-icon name="star" /> Período de Teste
                                                 </span>
                                             @else
                                                 <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-3 py-2 fw-semibold">
@@ -240,7 +240,7 @@
                                             <div class="billing-trial-highlight mb-4">
                                                 <div class="d-flex align-items-start gap-3">
                                                     <div class="billing-feature-icon" style="background: var(--dz-primary-subtle); color: var(--dz-primary);">
-                                                        🎁
+                                                        <x-dz-icon name="gift" />
                                                     </div>
                                                     <div>
                                                         <h3 class="h6 fw-bold mb-1" style="color: var(--dz-text-title);">Você está no período de teste gratuito</h3>
@@ -256,7 +256,7 @@
                                         @elseif ($isCancelled)
                                             <div class="alert alert-warning border-warning-subtle mb-4 rounded-4" role="alert">
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <span>⚠️</span>
+                                                    <span><x-dz-icon name="alert" /></span>
                                                     <div>
                                                         <strong>Cancelamento programado:</strong> O acesso continuará garantido até <strong>{{ $endsAt?->timezone(config('app.timezone', 'America/Sao_Paulo'))->translatedFormat('d/m/Y') }}</strong>.
                                                     </div>
@@ -284,7 +284,7 @@
                                                 Gerenciar no Stripe Portal ↗
                                             </a>
                                             <a href="{{ route('couple.index') }}" class="dz-btn dz-btn-outline rounded-pill px-4 py-2 text-center" title="Ver membros e regras do casal">
-                                                Espaço do Casal ↗
+                                                Espaço do Casal <x-dz-icon name="chevron" class="dz-link-chevron" />
                                             </a>
                                         </div>
                                     </div>
@@ -305,7 +305,7 @@
                                         <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
                                             <div>
                                                 <div class="d-flex align-items-center gap-2 mb-1">
-                                                    <span class="fs-5">👫</span>
+                                                    <span class="fs-5"><x-dz-icon name="users" /></span>
                                                     <h2 class="h5 mb-0 fw-bold" style="color: var(--dz-text-title);">Acesso Ativo pelo Parceiro</h2>
                                                 </div>
                                                 <p class="small text-secondary mb-0">Sua conta já está coberta pela assinatura do casal.</p>
@@ -318,8 +318,8 @@
                                     <div class="billing-card-body">
                                         <div class="billing-trial-highlight mb-4">
                                             <div class="d-flex align-items-start gap-3">
-                                                <div class="billing-feature-icon" style="background: rgba(14, 165, 233, 0.15); color: #0284C7;">
-                                                    🔑
+                                                <div class="billing-feature-icon" style="background: rgba(59, 95, 120, 0.15); color: #3B5F78;">
+                                                    <x-dz-icon name="key" />
                                                 </div>
                                                 <div>
                                                     <h3 class="h6 fw-bold mb-1" style="color: var(--dz-text-title);">Sem necessidade de novo cartão</h3>
@@ -338,7 +338,7 @@
 
                                         <div class="d-flex flex-wrap gap-2">
                                             <a href="{{ route('couple.index') }}" class="dz-btn dz-btn-primary rounded-pill px-4 py-2" title="Gerenciar membros e configurações do casal">
-                                                Ver Espaço do Casal ↗
+                                                Ver Espaço do Casal <x-dz-icon name="chevron" class="dz-link-chevron" />
                                             </a>
                                         </div>
                                     </div>
@@ -353,7 +353,7 @@
                                     <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
                                         <div>
                                             <div class="d-flex align-items-center gap-2 mb-1">
-                                                <span class="fs-5">🚀</span>
+                                                <span class="fs-5"><x-dz-icon name="trend-up" /></span>
                                                 <h2 class="h5 mb-0 fw-bold" style="color: var(--dz-text-title);">Ative seu Período de Teste Grátis</h2>
                                             </div>
                                             <p class="small text-secondary mb-0">Cadastre o cartão com segurança no Stripe; a cobrança só ocorre após o teste.</p>
@@ -367,7 +367,7 @@
                                     <div class="billing-trial-highlight mb-4">
                                         <div class="d-flex align-items-start gap-3">
                                             <div class="billing-feature-icon" style="background: var(--dz-primary-subtle); color: var(--dz-primary);">
-                                                🎁
+                                                <x-dz-icon name="gift" />
                                             </div>
                                             <div>
                                                 <h3 class="h6 fw-bold mb-1" style="color: var(--dz-text-title);">Experimentem sem compromisso</h3>
@@ -383,14 +383,14 @@
                                         @csrf
                                         <button type="submit" class="dz-btn dz-btn-primary rounded-pill px-4 py-3 fw-bold w-100 justify-content-center" data-bs-toggle="tooltip" data-bs-placement="top" title="Ir ao Stripe Checkout seguro em nova aba para cadastrar o cartão e iniciar o teste">
                                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                                            Registrar cartão e ativar teste ({{ $trialDays }} dias grátis) ↗
+                                            Registrar cartão e ativar teste ({{ $trialDays }} dias grátis) <x-dz-icon name="chevron" class="dz-link-chevron" />
                                         </button>
                                     </form>
 
                                     <div class="d-flex align-items-center justify-content-center gap-3 flex-wrap mt-3">
-                                        <span class="billing-trust-badge">🔒 Checkout Seguro Stripe</span>
-                                        <span class="billing-trust-badge">⚡ Acesso Imediato</span>
-                                        <span class="billing-trust-badge">❌ Cancele Quando Quiser</span>
+                                        <span class="billing-trust-badge"><x-dz-icon name="lock" /> Checkout Seguro Stripe</span>
+                                        <span class="billing-trust-badge"><x-dz-icon name="bolt" /> Acesso Imediato</span>
+                                        <span class="billing-trust-badge">Cancele Quando Quiser</span>
                                     </div>
                                 </div>
                             </div>
@@ -404,13 +404,13 @@
                 <div class="dz-card p-4 h-100 d-flex flex-column justify-content-between">
                     <div>
                         <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(--dz-text-title);">
-                            <span>💎</span> O que está incluso no DuoZen Casal
+                            <span><x-dz-icon name="star" /></span> O que está incluso no DuoZen Casal
                         </h2>
                         
                         <div class="vstack gap-2">
                             <div class="billing-feature-item">
                                 <div class="billing-feature-icon" style="background: var(--dz-primary-subtle); color: var(--dz-primary);">
-                                    👫
+                                    <x-dz-icon name="users" />
                                 </div>
                                 <div>
                                     <h3 class="small fw-bold mb-0" style="color: var(--dz-text-title);">Acesso para 2 contas</h3>
@@ -420,7 +420,7 @@
 
                             <div class="billing-feature-item">
                                 <div class="billing-feature-icon" style="background: var(--dz-success-subtle); color: var(--dz-success);">
-                                    💳
+                                    <x-dz-icon name="card" />
                                 </div>
                                 <div>
                                     <h3 class="small fw-bold mb-0" style="color: var(--dz-text-title);">Contas, Cartões & Faturas</h3>
@@ -430,7 +430,7 @@
 
                             <div class="billing-feature-item">
                                 <div class="billing-feature-icon" style="background: var(--dz-warning-subtle); color: var(--dz-warning);">
-                                    🎯
+                                    <x-dz-icon name="target" />
                                 </div>
                                 <div>
                                     <h3 class="small fw-bold mb-0" style="color: var(--dz-text-title);">Cofrinhos & Metas a Dois</h3>
@@ -439,8 +439,8 @@
                             </div>
 
                             <div class="billing-feature-item">
-                                <div class="billing-feature-icon" style="background: rgba(14, 165, 233, 0.15); color: #0284C7;">
-                                    📊
+                                <div class="billing-feature-icon" style="background: rgba(59, 95, 120, 0.15); color: #3B5F78;">
+                                    <x-dz-icon name="chart" />
                                 </div>
                                 <div>
                                     <h3 class="small fw-bold mb-0" style="color: var(--dz-text-title);">Relatórios & Gráficos</h3>
@@ -450,7 +450,7 @@
 
                             <div class="billing-feature-item">
                                 <div class="billing-feature-icon" style="background: var(--dz-danger-subtle); color: var(--dz-danger);">
-                                    🔒
+                                    <x-dz-icon name="lock" />
                                 </div>
                                 <div>
                                     <h3 class="small fw-bold mb-0" style="color: var(--dz-text-title);">Modo Privacidade & Dark Mode</h3>
@@ -467,7 +467,7 @@
         <div class="mt-4">
             <div class="dz-card p-4">
                 <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(--dz-text-title);">
-                    <span>❓</span> Dúvidas Frequentes
+                    <span><x-dz-icon name="question" /></span> Dúvidas Frequentes
                 </h2>
 
                 <div class="row g-3 g-lg-4">

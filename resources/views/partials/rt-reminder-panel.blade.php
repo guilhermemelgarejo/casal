@@ -94,24 +94,24 @@
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-2 border-bottom" style="border-color: var(--dz-border-subtle) !important;">
                     <div class="d-flex align-items-center gap-2 flex-wrap">
                         <div class="d-flex align-items-center gap-1">
-                            <span style="font-size: 1.1rem; line-height: 1;">🔔</span>
+                            <span style="font-size: 1.1rem; line-height: 1;"><x-dz-icon name="bell" /></span>
                             <h3 class="rt-reminder-card__title mb-0" style="font-size: 0.92rem; font-weight: 800; color: var(--dz-text-title);">{{ $title }}</h3>
                         </div>
                         <div class="d-flex align-items-center gap-1 flex-wrap">
                             @if($reminderPanelHasOverdue)
-                                <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(244, 63, 94, 0.15); color: var(--dz-danger);">
-                                    🔴 Vencido(s)
+                                <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(159, 45, 45, 0.15); color: var(--dz-danger);">
+                                    <span class="dz-dot dz-dot--danger" aria-hidden="true"></span> Vencido(s)
                                 </span>
                             @endif
                             @if($hasMultipleKinds)
-                                <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(244, 63, 94, 0.12); color: #E11D48;" title="Total a pagar: R$ {{ number_format($expensesTotal, 2, ',', '.') }}">
-                                    🔴 {{ $expensesCount }} a pagar: R$ {{ number_format($expensesTotal, 2, ',', '.') }}
+                                <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(159, 45, 45, 0.12); color: #872626;" title="Total a pagar: R$ {{ number_format($expensesTotal, 2, ',', '.') }}">
+                                    <span class="dz-dot dz-dot--danger" aria-hidden="true"></span> {{ $expensesCount }} a pagar: R$ {{ number_format($expensesTotal, 2, ',', '.') }}
                                 </span>
-                                <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(16, 185, 129, 0.15); color: #059669;" title="Total a receber: R$ {{ number_format($incomesTotal, 2, ',', '.') }}">
-                                    🟢 {{ $incomesCount }} a receber: R$ {{ number_format($incomesTotal, 2, ',', '.') }}
+                                <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(47, 107, 79, 0.15); color: #275C43;" title="Total a receber: R$ {{ number_format($incomesTotal, 2, ',', '.') }}">
+                                    <span class="dz-dot dz-dot--success" aria-hidden="true"></span> {{ $incomesCount }} a receber: R$ {{ number_format($incomesTotal, 2, ',', '.') }}
                                 </span>
                             @else
-                                <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: {{ $reminderPanelHasOverdue ? 'rgba(244, 63, 94, 0.15)' : 'var(--dz-primary-subtle)' }}; color: {{ $reminderPanelHasOverdue ? 'var(--dz-danger)' : 'var(--dz-primary)' }};">
+                                <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: {{ $reminderPanelHasOverdue ? 'rgba(159, 45, 45, 0.15)' : 'var(--dz-primary-subtle)' }}; color: {{ $reminderPanelHasOverdue ? 'var(--dz-danger)' : 'var(--dz-primary)' }};">
                                     {{ $totalRemindersCount }} pendência(s)
                                 </span>
                             @endif
@@ -120,7 +120,7 @@
                     <div class="d-flex align-items-center gap-2">
                         @if($hasRecurring && $manageUrl)
                             <a href="{{ $manageUrl }}" class="rt-reminder-btn--header" style="font-size: 0.75rem; font-weight: 700; color: var(--dz-primary); text-decoration: none;">
-                                {{ $manageLabel }} ↗
+                                {{ $manageLabel }} <x-dz-icon name="chevron" class="dz-link-chevron" />
                             </a>
                         @endif
                         @if($hasRecurring && $hasDebts)
@@ -128,7 +128,7 @@
                         @endif
                         @if($hasDebts && $debtManageUrl)
                             <a href="{{ $debtManageUrl }}" class="rt-reminder-btn--header" style="font-size: 0.75rem; font-weight: 700; color: var(--dz-primary); text-decoration: none;">
-                                {{ $debtManageLabel }} ↗
+                                {{ $debtManageLabel }} <x-dz-icon name="chevron" class="dz-link-chevron" />
                             </a>
                         @endif
                         @if(($hasRecurring || $hasDebts) && $hasInvoices)
@@ -136,7 +136,7 @@
                         @endif
                         @if($hasInvoices && $invoiceManageUrl)
                             <a href="{{ $invoiceManageUrl }}" class="rt-reminder-btn--header" style="font-size: 0.75rem; font-weight: 700; color: var(--dz-primary); text-decoration: none;">
-                                {{ $invoiceManageLabel }} ↗
+                                {{ $invoiceManageLabel }} <x-dz-icon name="chevron" class="dz-link-chevron" />
                             </a>
                         @endif
                     </div>
@@ -155,10 +155,10 @@
                             </button>
                             @if($hasMultipleKinds)
                                 <button type="button" class="dz-reminder-filter-btn" data-filter="expense" title="Filtrar apenas despesas a pagar">
-                                    <span>🔴</span> Despesas <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ $expensesCount }}</span>
+                                    <span><span class="dz-dot dz-dot--danger" aria-hidden="true"></span></span> Despesas <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ $expensesCount }}</span>
                                 </button>
                                 <button type="button" class="dz-reminder-filter-btn" data-filter="income" title="Filtrar apenas receitas a receber">
-                                    <span>🟢</span> Receitas <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ $incomesCount }}</span>
+                                    <span><span class="dz-dot dz-dot--success" aria-hidden="true"></span></span> Receitas <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ $incomesCount }}</span>
                                 </button>
                                 @if($categoryCount > 1)
                                     <span class="text-secondary opacity-25 d-none d-sm-inline mx-1" style="font-size: 0.85rem;">|</span>
@@ -167,22 +167,22 @@
                             @if($categoryCount > 1)
                                 @if($hasMonthly)
                                     <button type="button" class="dz-reminder-filter-btn" data-filter="recurring">
-                                        <span>🔁</span> Recorrentes <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ count($monthlyReminders) }}</span>
+                                        <span><x-dz-icon name="repeat" /></span> Recorrentes <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ count($monthlyReminders) }}</span>
                                     </button>
                                 @endif
                                 @if($hasDebts)
                                     <button type="button" class="dz-reminder-filter-btn" data-filter="debt">
-                                        <span>📄</span> Boletos & Contas <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ count($debtReminders) }}</span>
+                                        <span><x-dz-icon name="document" /></span> Boletos & Contas <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ count($debtReminders) }}</span>
                                     </button>
                                 @endif
                                 @if($hasInvoices)
                                     <button type="button" class="dz-reminder-filter-btn" data-filter="invoice">
-                                        <span>💳</span> Faturas de cartão <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ count($invoiceReminders) }}</span>
+                                        <span><x-dz-icon name="card" /></span> Faturas de cartão <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ count($invoiceReminders) }}</span>
                                     </button>
                                 @endif
                                 @if($hasMultiple)
                                     <button type="button" class="dz-reminder-filter-btn" data-filter="shortcut">
-                                        <span>⚡</span> Atalhos <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ count($multipleReminders) }}</span>
+                                        <span><x-dz-icon name="bolt" /></span> Atalhos <span class="badge rounded-pill bg-light text-dark ms-1" style="font-size: 0.65rem;">{{ count($multipleReminders) }}</span>
                                     </button>
                                 @endif
                             @endif
@@ -203,13 +203,13 @@
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="d-flex align-items-center gap-1">
                                         @if($isIncome)
-                                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(16, 185, 129, 0.15); font-size: 0.75rem;">🟢</span>
-                                            <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(16, 185, 129, 0.15); color: #059669;">
+                                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(47, 107, 79, 0.15); font-size: 0.75rem;"><span class="dz-dot dz-dot--success" aria-hidden="true"></span></span>
+                                            <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(47, 107, 79, 0.15); color: #275C43;">
                                                 <span class="d-none">Recorrentes</span>Receita • Mensal
                                             </span>
                                         @else
-                                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(244, 63, 94, 0.15); font-size: 0.75rem;">🔴</span>
-                                            <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(244, 63, 94, 0.15); color: #E11D48;">
+                                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(159, 45, 45, 0.15); font-size: 0.75rem;"><span class="dz-dot dz-dot--danger" aria-hidden="true"></span></span>
+                                            <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(159, 45, 45, 0.15); color: #872626;">
                                                 <span class="d-none">Recorrentes</span>Despesa • Mensal
                                             </span>
                                         @endif
@@ -230,7 +230,7 @@
                                         + Lançar Receita
                                     </a>
                                 @else
-                                    <a href="{{ route('dashboard', ['prefill_recurring' => $rec->id, 'period' => sprintf('%04d-%02d', $year, $month)]) }}" class="btn btn-sm rounded-pill w-100 py-1 fw-bold" style="font-size: 0.72rem; text-align: center; background: rgba(244, 63, 94, 0.12); color: #E11D48; border: 1px solid rgba(244, 63, 94, 0.3);" title="Lançar esta despesa no painel">
+                                    <a href="{{ route('dashboard', ['prefill_recurring' => $rec->id, 'period' => sprintf('%04d-%02d', $year, $month)]) }}" class="btn btn-sm rounded-pill w-100 py-1 fw-bold" style="font-size: 0.72rem; text-align: center; background: rgba(159, 45, 45, 0.12); color: #872626; border: 1px solid rgba(159, 45, 45, 0.3);" title="Lançar esta despesa no painel">
                                         + Lançar Despesa
                                     </a>
                                 @endif
@@ -248,15 +248,15 @@
                             <div class="dz-reminder-chip dz-reminder-chip--debt dz-reminder-chip--expense {{ $isOverdue ? 'dz-reminder-chip--overdue' : '' }}" data-type="debt" data-kind="expense">
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="d-flex align-items-center gap-1">
-                                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(244, 63, 94, 0.15); font-size: 0.75rem;">🔴</span>
-                                        <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(244, 63, 94, 0.15); color: #E11D48;">
+                                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(159, 45, 45, 0.15); font-size: 0.75rem;"><span class="dz-dot dz-dot--danger" aria-hidden="true"></span></span>
+                                        <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(159, 45, 45, 0.15); color: #872626;">
                                             Despesa • Boleto / Conta
                                         </span>
                                     </div>
                                     @if($isOverdue)
-                                        <span class="badge rounded-pill" style="font-size: 0.65rem; font-weight: 700; background: rgba(244, 63, 94, 0.15); color: var(--dz-danger);">🔴 Vencido</span>
+                                        <span class="badge rounded-pill" style="font-size: 0.65rem; font-weight: 700; background: rgba(159, 45, 45, 0.15); color: var(--dz-danger);"><span class="dz-dot dz-dot--danger" aria-hidden="true"></span> Vencido</span>
                                     @elseif($due && $due->isToday())
-                                        <span class="badge rounded-pill" style="font-size: 0.65rem; font-weight: 700; background: rgba(245, 158, 11, 0.15); color: #D97706;">🟡 Hoje</span>
+                                        <span class="badge rounded-pill" style="font-size: 0.65rem; font-weight: 700; background: rgba(138, 97, 22, 0.15); color: #7A5512;"><span class="dz-dot dz-dot--warning" aria-hidden="true"></span> Hoje</span>
                                     @elseif($due)
                                         <span class="badge rounded-pill" style="font-size: 0.65rem; font-weight: 600; background: var(--dz-border-subtle); color: var(--dz-text-secondary);">
                                             Dia {{ $due->format('d') }}
@@ -269,8 +269,8 @@
                                         R$ {{ number_format((float) $dInst->amount, 2, ',', '.') }}
                                     </div>
                                 </div>
-                                <a href="{{ route('debts.index', ['tab' => 'agenda', 'month' => $due?->month ?? $month, 'year' => $due?->year ?? $year]) }}" class="btn btn-sm rounded-pill w-100 py-1 fw-bold" style="font-size: 0.72rem; text-align: center; background: rgba(245, 158, 11, 0.15); color: #D97706; border: 1px solid rgba(245, 158, 11, 0.35);" title="Pagar na agenda">
-                                    Pagar Conta ↗
+                                <a href="{{ route('debts.index', ['tab' => 'agenda', 'month' => $due?->month ?? $month, 'year' => $due?->year ?? $year]) }}" class="btn btn-sm rounded-pill w-100 py-1 fw-bold" style="font-size: 0.72rem; text-align: center; background: rgba(138, 97, 22, 0.15); color: #7A5512; border: 1px solid rgba(138, 97, 22, 0.35);" title="Pagar na agenda">
+                                    Pagar Conta <x-dz-icon name="chevron" class="dz-link-chevron" />
                                 </a>
                             </div>
                         @endforeach
@@ -285,13 +285,13 @@
                             <div class="dz-reminder-chip dz-reminder-chip--card dz-reminder-chip--expense {{ $isOverdue ? 'dz-reminder-chip--overdue' : '' }}" data-type="invoice" data-kind="expense">
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="d-flex align-items-center gap-1">
-                                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(124, 58, 237, 0.15); font-size: 0.75rem;">💳</span>
-                                        <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(244, 63, 94, 0.15); color: #E11D48;">
+                                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(31, 58, 95, 0.15); font-size: 0.75rem;"><x-dz-icon name="card" /></span>
+                                        <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(159, 45, 45, 0.15); color: #872626;">
                                             <span class="d-none">Faturas de cartão</span>Despesa • Fatura
                                         </span>
                                     </div>
                                     @if($isOverdue)
-                                        <span class="badge rounded-pill" style="font-size: 0.65rem; font-weight: 700; background: rgba(244, 63, 94, 0.15); color: var(--dz-danger);">🔴 Vencida</span>
+                                        <span class="badge rounded-pill" style="font-size: 0.65rem; font-weight: 700; background: rgba(159, 45, 45, 0.15); color: var(--dz-danger);"><span class="dz-dot dz-dot--danger" aria-hidden="true"></span> Vencida</span>
                                     @else
                                         <span class="badge rounded-pill" style="font-size: 0.65rem; font-weight: 600; background: var(--dz-border-subtle); color: var(--dz-text-secondary);">
                                             {{ $inv['due_label'] ? explode(':', $inv['due_label'])[0] : $inv['ref_label'] }}
@@ -305,7 +305,7 @@
                                     </div>
                                 </div>
                                 <a href="{{ $inv['statements_url'] }}" class="btn btn-sm btn-outline-primary rounded-pill w-100 py-1 fw-bold" style="font-size: 0.72rem; text-align: center;" title="Ver fatura do cartão">
-                                    Ver Fatura ↗
+                                    Ver Fatura <x-dz-icon name="chevron" class="dz-link-chevron" />
                                 </a>
                             </div>
                         @endforeach
@@ -321,18 +321,18 @@
                                 <div class="d-flex align-items-center justify-content-between">
                                     <div class="d-flex align-items-center gap-1">
                                         @if($isIncome)
-                                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(16, 185, 129, 0.15); font-size: 0.75rem;">🟢</span>
-                                            <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(16, 185, 129, 0.15); color: #059669;">
+                                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(47, 107, 79, 0.15); font-size: 0.75rem;"><span class="dz-dot dz-dot--success" aria-hidden="true"></span></span>
+                                            <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(47, 107, 79, 0.15); color: #275C43;">
                                                 <span class="d-none">Múltiplo</span>Receita • Atalho
                                             </span>
                                         @else
-                                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(244, 63, 94, 0.15); font-size: 0.75rem;">🔴</span>
-                                            <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(244, 63, 94, 0.15); color: #E11D48;">
+                                            <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; background: rgba(159, 45, 45, 0.15); font-size: 0.75rem;"><span class="dz-dot dz-dot--danger" aria-hidden="true"></span></span>
+                                            <span class="badge rounded-pill" style="font-size: 0.68rem; font-weight: 700; background: rgba(159, 45, 45, 0.15); color: #872626;">
                                                 <span class="d-none">Múltiplo</span>Despesa • Atalho
                                             </span>
                                         @endif
                                     </div>
-                                    <span class="badge rounded-pill" style="font-size: 0.65rem; font-weight: 600; background: rgba(245, 158, 11, 0.12); color: #D97706;">
+                                    <span class="badge rounded-pill" style="font-size: 0.65rem; font-weight: 600; background: rgba(138, 97, 22, 0.12); color: #7A5512;">
                                         Rápido
                                     </span>
                                 </div>
@@ -347,7 +347,7 @@
                                         + Lançar Receita
                                     </a>
                                 @else
-                                    <a href="{{ route('dashboard', ['prefill_recurring' => $rec->id, 'period' => sprintf('%04d-%02d', $year, $month)]) }}" class="btn btn-sm rounded-pill w-100 py-1 fw-bold" style="font-size: 0.72rem; text-align: center; background: rgba(244, 63, 94, 0.12); color: #E11D48; border: 1px solid rgba(244, 63, 94, 0.3);" title="Lançar este atalho no painel">
+                                    <a href="{{ route('dashboard', ['prefill_recurring' => $rec->id, 'period' => sprintf('%04d-%02d', $year, $month)]) }}" class="btn btn-sm rounded-pill w-100 py-1 fw-bold" style="font-size: 0.72rem; text-align: center; background: rgba(159, 45, 45, 0.12); color: #872626; border: 1px solid rgba(159, 45, 45, 0.3);" title="Lançar este atalho no painel">
                                         + Lançar Despesa
                                     </a>
                                 @endif

@@ -131,7 +131,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Patrimônio Total</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary">
-                        🐷
+                        <x-dz-icon name="coin" />
                     </div>
                 </div>
                 <div>
@@ -149,7 +149,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Cofrinhos Ativos</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--success">
-                        🎯
+                        <x-dz-icon name="target" />
                     </div>
                 </div>
                 <div>
@@ -169,8 +169,8 @@
             <div class="dz-card dz-kpi-card">
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Patrimônio das Metas</span>
-                    <div class="dz-kpi-card__icon-box" style="background: rgba(16, 185, 129, 0.15); color: #059669;">
-                        🏆
+                    <div class="dz-kpi-card__icon-box" style="background: rgba(47, 107, 79, 0.15); color: #275C43;">
+                        <x-dz-icon name="flag" />
                     </div>
                 </div>
                 <div>
@@ -245,12 +245,12 @@
                                         class="form-select mt-1 rounded-3 js-asset-type-select"
                                         data-target-section="fp-create-asset-fields"
                                     >
-                                        <option value="fiat" {{ old('asset_type', 'fiat') === 'fiat' ? 'selected' : '' }}>💵 Moeda tradicional / Reserva livre (R$)</option>
+                                        <option value="fiat" {{ old('asset_type', 'fiat') === 'fiat' ? 'selected' : '' }}>Moeda tradicional / Reserva livre (R$)</option>
                                         <option value="crypto" {{ old('asset_type') === 'crypto' ? 'selected' : '' }}>₿ Criptomoeda (Bitcoin, etc.)</option>
-                                        <option value="stock" {{ old('asset_type') === 'stock' ? 'selected' : '' }}>📈 Ação / ETF</option>
-                                        <option value="fii" {{ old('asset_type') === 'fii' ? 'selected' : '' }}>🏢 Fundo Imobiliário (FII)</option>
-                                        <option value="fixed_income" {{ old('asset_type') === 'fixed_income' ? 'selected' : '' }}>🏛️ Tesouro Direto / Renda Fixa</option>
-                                        <option value="other" {{ old('asset_type') === 'other' ? 'selected' : '' }}>🏷️ Outro Ativo</option>
+                                        <option value="stock" {{ old('asset_type') === 'stock' ? 'selected' : '' }}>Ação / ETF</option>
+                                        <option value="fii" {{ old('asset_type') === 'fii' ? 'selected' : '' }}>Fundo Imobiliário (FII)</option>
+                                        <option value="fixed_income" {{ old('asset_type') === 'fixed_income' ? 'selected' : '' }}>Tesouro Direto / Renda Fixa</option>
+                                        <option value="other" {{ old('asset_type') === 'other' ? 'selected' : '' }}>Outro Ativo</option>
                                     </select>
                                     <x-input-error :messages="$errors->get('asset_type')" class="mt-2" />
                                 </div>
@@ -264,12 +264,12 @@
                                         </div>
                                         <div class="col-sm-5">
                                             <x-input-label for="fp-create-initial-balance-date" value="Data do saldo inicial" />
-                                            <x-text-input id="fp-create-initial-balance-date" name="initial_balance_date" type="date" class="mt-1 rounded-3" :value="old('_cofrinho_form') === 'create' ? old('initial_balance_date', now()->toDateString()) : now()->toDateString()" />
+                                            <x-text-input id="fp-create-initial-balance-date" name="initial_balance_date" type="text" data-duozen-flatpickr="date" autocomplete="off" class="mt-1 rounded-3" :value="old('_cofrinho_form') === 'create' ? old('initial_balance_date', now()->toDateString()) : now()->toDateString()" />
                                             <x-input-error :messages="$errors->get('initial_balance_date')" class="mt-2" />
                                         </div>
                                     </div>
                                     <span class="small text-secondary mt-1 d-block">
-                                        💡 Este valor entra como saldo inicial no cofrinho e <strong>não debita</strong> de nenhuma conta bancária.
+                                        <x-dz-icon name="lightbulb" /> Este valor entra como saldo inicial no cofrinho e <strong>não debita</strong> de nenhuma conta bancária.
                                     </span>
                                 </div>
 
@@ -363,12 +363,12 @@
                                         class="form-select mt-1 rounded-3 js-asset-type-select"
                                         data-target-section="fp-edit-asset-fields"
                                     >
-                                        <option value="fiat">💵 Moeda tradicional / Reserva livre (R$)</option>
+                                        <option value="fiat">Moeda tradicional / Reserva livre (R$)</option>
                                         <option value="crypto">₿ Criptomoeda (Bitcoin, etc.)</option>
-                                        <option value="stock">📈 Ação / ETF</option>
-                                        <option value="fii">🏢 Fundo Imobiliário (FII)</option>
-                                        <option value="fixed_income">🏛️ Tesouro Direto / Renda Fixa</option>
-                                        <option value="other">🏷️ Outro Ativo</option>
+                                        <option value="stock">Ação / ETF</option>
+                                        <option value="fii">Fundo Imobiliário (FII)</option>
+                                        <option value="fixed_income">Tesouro Direto / Renda Fixa</option>
+                                        <option value="other">Outro Ativo</option>
                                     </select>
                                     <x-input-error :messages="$errors->get('asset_type')" class="mt-2" />
                                 </div>
@@ -444,7 +444,7 @@
                     @else
                         <div class="col-12">
                             <div class="card border-0 shadow-sm p-4 p-md-5 text-center bg-body-secondary rounded-4">
-                                <div class="mb-3 fs-1 opacity-50">🔒</div>
+                                <div class="mb-3 fs-1 opacity-50"><x-dz-icon name="lock" /></div>
                                 <h4 class="h5 fw-bold mb-2">Nenhum cofrinho ativo no momento</h4>
                                 <p class="text-secondary mb-3 small">Todos os seus cofrinhos estão desativados. Você pode reativá-los abaixo ou criar um novo cofrinho.</p>
                                 <div>

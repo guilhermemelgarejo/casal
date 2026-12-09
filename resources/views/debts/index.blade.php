@@ -23,7 +23,7 @@
 
     <div class="container-xxl py-4 px-3 px-lg-4">
         @if (session('success'))
-            <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4 d-flex align-items-center" role="alert" style="background: rgba(16, 185, 129, 0.15); color: #065f46;">
+            <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4 d-flex align-items-center" role="alert" style="background: rgba(47, 107, 79, 0.15); color: #234F3B;">
                 <div class="d-flex align-items-center gap-2">
                     <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                     <span>{{ session('success') }}</span>
@@ -33,7 +33,7 @@
         @endif
 
         @if (session('error') || $errors->any())
-            <div class="alert alert-danger alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4 d-flex align-items-center" role="alert" style="background: rgba(239, 68, 68, 0.15); color: #991b1b;">
+            <div class="alert alert-danger alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4 d-flex align-items-center" role="alert" style="background: rgba(159, 45, 45, 0.15); color: #6E1F1F;">
                 <div class="d-flex align-items-center gap-2">
                     <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                     <div>
@@ -56,9 +56,9 @@
                     <a
                         href="{{ route('debts.index', ['tab' => 'agenda', 'month' => $selectedMonth, 'year' => $selectedYear]) }}"
                         class="nav-link rounded-pill px-3 px-sm-4 py-2 fw-semibold {{ $activeTab === 'agenda' ? 'active' : '' }}"
-                        style="{{ $activeTab === 'agenda' ? 'background: var(--dz-primary); color: #fff;' : 'background: var(--dz-bg-card-subtle); color: var(--dz-text-secondary); border: 1px solid var(--dz-border);' }}"
+                        style="{{ $activeTab === 'agenda' ? 'background: var(--dz-solid, var(--dz-primary)); color: var(--dz-on-solid, #fff);' : 'background: var(--dz-bg-card-subtle); color: var(--dz-text-secondary); border: 1px solid var(--dz-border);' }}"
                     >
-                        📅 Agenda do Mês
+                        <x-dz-icon name="calendar" /> Agenda do Mês
                         @if($overdueCount > 0)
                             <span class="badge rounded-pill bg-danger ms-1" style="font-size: 0.7rem;">{{ $overdueCount }} atrasada{{ $overdueCount > 1 ? 's' : '' }}</span>
                         @endif
@@ -68,9 +68,9 @@
                     <a
                         href="{{ route('debts.index', ['tab' => 'dividas']) }}"
                         class="nav-link rounded-pill px-3 px-sm-4 py-2 fw-semibold {{ $activeTab === 'dividas' ? 'active' : '' }}"
-                        style="{{ $activeTab === 'dividas' ? 'background: var(--dz-primary); color: #fff;' : 'background: var(--dz-bg-card-subtle); color: var(--dz-text-secondary); border: 1px solid var(--dz-border);' }}"
+                        style="{{ $activeTab === 'dividas' ? 'background: var(--dz-solid, var(--dz-primary)); color: var(--dz-on-solid, #fff);' : 'background: var(--dz-bg-card-subtle); color: var(--dz-text-secondary); border: 1px solid var(--dz-border);' }}"
                     >
-                        📊 Dívidas & Financiamentos
+                        <x-dz-icon name="chart" /> Dívidas & Financiamentos
                         <span class="badge rounded-pill bg-secondary ms-1" style="font-size: 0.7rem;">{{ $activeDebts->count() }}</span>
                     </a>
                 </li>
@@ -155,14 +155,14 @@
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="card border-0 shadow-sm rounded-4 p-3 h-100" style="background: {{ $overdueCount > 0 ? 'rgba(239, 68, 68, 0.08)' : 'var(--dz-bg-card)' }}; border: {{ $overdueCount > 0 ? '1px solid rgba(239, 68, 68, 0.3)' : 'none' }} !important;">
+                    <div class="card border-0 shadow-sm rounded-4 p-3 h-100" style="background: {{ $overdueCount > 0 ? 'rgba(159, 45, 45, 0.08)' : 'var(--dz-bg-card)' }}; border: {{ $overdueCount > 0 ? '1px solid rgba(159, 45, 45, 0.3)' : 'none' }} !important;">
                         <span class="{{ $overdueCount > 0 ? 'text-danger fw-bold' : 'text-secondary' }} small">Atrasadas / Pendentes</span>
                         <div class="h4 mb-0 fw-bold mt-1 {{ $overdueCount > 0 ? 'text-danger' : 'text-secondary' }}">
                             @if($overdueCount > 0)
                                 R$ {{ number_format($totalOverdueAmount, 2, ',', '.') }}
                                 <span style="font-size: 0.75rem;">({{ $overdueCount }})</span>
                             @else
-                                Nenhuma atrasada 🎉
+                                Nenhuma atrasada 
                             @endif
                         </div>
                     </div>
@@ -171,25 +171,25 @@
 
             {{-- ALERTA QUANDO VISUALIZANDO TODAS AS PARCELAS DO CONTRATO --}}
             @if($viewAllInstallments && $selectedDebt)
-                <div class="alert alert-info py-2 px-3 rounded-4 mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2 border-0 shadow-sm" style="background: rgba(59, 130, 246, 0.12); color: #1d4ed8; font-size: 0.85rem;">
+                <div class="alert alert-info py-2 px-3 rounded-4 mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2 border-0 shadow-sm" style="background: rgba(59, 95, 120, 0.12); color: #1F3A5F; font-size: 0.85rem;">
                     <div class="d-flex align-items-center gap-2">
-                        <span>📋</span>
+                        <span><x-dz-icon name="list" /></span>
                         <span>Exibindo <strong>todas as {{ $displayedAgendaItems->count() }} parcelas</strong> do contrato <strong>{{ $selectedDebt->name }}</strong> juntas (cronograma completo).</span>
                     </div>
                     <a href="{{ route('debts.index', array_filter(['tab' => 'agenda', 'month' => $selectedMonth, 'year' => $selectedYear, 'status' => $statusFilter, 'debt_id' => $selectedDebtId])) }}" class="btn btn-sm btn-outline-primary rounded-pill py-1 px-3 fw-semibold" style="font-size: 0.75rem;">
-                        📅 Voltar para visão do mês
+                        <x-dz-icon name="calendar" /> Voltar para visão do mês
                     </a>
                 </div>
             @endif
 
             {{-- ALERTA DE ATRASADAS EM OUTROS PERÍODOS --}}
             @if(! $viewAllInstallments && ($globalOverdueCount ?? 0) > 0 && $overdueCount === 0)
-                <div class="alert alert-warning py-2 px-3 rounded-4 mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2 border-0 shadow-sm" style="background: rgba(245, 158, 11, 0.12); color: #92400e; font-size: 0.85rem;">
+                <div class="alert alert-warning py-2 px-3 rounded-4 mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2 border-0 shadow-sm" style="background: rgba(138, 97, 22, 0.12); color: #5F420E; font-size: 0.85rem;">
                     <div class="d-flex align-items-center gap-2">
-                        <span>⚠️</span>
+                        <span><x-dz-icon name="alert" /></span>
                         <span>Você possui <strong>{{ $globalOverdueCount }} parcela{{ $globalOverdueCount > 1 ? 's' : '' }} atrasada{{ $globalOverdueCount > 1 ? 's' : '' }}</strong> em outro(s) período(s) somando R$ {{ number_format($globalOverdueAmount, 2, ',', '.') }}.</span>
                     </div>
-                    <a href="{{ route('debts.index', ['tab' => 'agenda', 'month' => $now->month, 'year' => $now->year]) }}" class="btn btn-sm btn-outline-warning rounded-pill py-1 px-3 fw-semibold" style="color: #92400e; border-color: #d97706; font-size: 0.75rem;">
+                    <a href="{{ route('debts.index', ['tab' => 'agenda', 'month' => $now->month, 'year' => $now->year]) }}" class="btn btn-sm btn-outline-warning rounded-pill py-1 px-3 fw-semibold" style="color: #5F420E; border-color: #7A5512; font-size: 0.75rem;">
                         Ver mês atual (Hoje)
                     </a>
                 </div>
@@ -211,7 +211,7 @@
                         <a
                             href="{{ route('debts.index', array_filter(['tab' => 'agenda', 'month' => $selectedMonth, 'year' => $selectedYear, 'status' => $fKey, 'debt_id' => $selectedDebtId, 'all_installments' => $viewAllInstallments ? 1 : null])) }}"
                             class="badge rounded-pill text-decoration-none px-3 py-2 fw-semibold"
-                            style="{{ $statusFilter === $fKey ? 'background: var(--dz-primary); color: #fff;' : 'background: var(--dz-bg-card-subtle); color: var(--dz-text-secondary); border: 1px solid var(--dz-border);' }}"
+                            style="{{ $statusFilter === $fKey ? 'background: var(--dz-solid, var(--dz-primary)); color: var(--dz-on-solid, #fff);' : 'background: var(--dz-bg-card-subtle); color: var(--dz-text-secondary); border: 1px solid var(--dz-border);' }}"
                         >
                             {{ $fLabel }}
                         </a>
@@ -235,11 +235,11 @@
                     @if($selectedDebtId)
                         @if($viewAllInstallments)
                             <a href="{{ route('debts.index', array_filter(['tab' => 'agenda', 'month' => $selectedMonth, 'year' => $selectedYear, 'status' => $statusFilter, 'debt_id' => $selectedDebtId])) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1" style="font-size: 0.8rem;">
-                                📅 Ver por Mês
+                                <x-dz-icon name="calendar" /> Ver por Mês
                             </a>
                         @else
                             <a href="{{ route('debts.index', ['tab' => 'agenda', 'month' => $selectedMonth, 'year' => $selectedYear, 'status' => $statusFilter, 'debt_id' => $selectedDebtId, 'all_installments' => 1]) }}" class="btn btn-sm btn-primary rounded-pill px-3 py-1 fw-semibold" style="font-size: 0.8rem;">
-                                📋 Ver Todas Juntas
+                                <x-dz-icon name="list" /> Ver Todas Juntas
                             </a>
                         @endif
                     @endif
@@ -250,7 +250,7 @@
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden" style="background: var(--dz-bg-card);">
                 @if($displayedAgendaItems->isEmpty())
                     <div class="p-5 text-center">
-                        <div class="fs-1 mb-2">📋</div>
+                        <div class="fs-1 mb-2"><x-dz-icon name="list" /></div>
                         <h3 class="h5 fw-bold mb-1" style="color: var(--dz-text-title);">Nenhum vencimento encontrado</h3>
                         <p class="text-secondary small mb-3">Não há contas ou parcelas com vencimento para o filtro e período selecionados.</p>
                         <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#modalDebtCreate">
@@ -279,7 +279,7 @@
                                         $dueDateObj = $item->due_date ? \Carbon\Carbon::parse($item->due_date) : null;
                                         $totalParcels = $debt->total_installments ?: $debt->installments()->count();
                                     @endphp
-                                    <tr style="{{ $isOverdue ? 'background: rgba(239, 68, 68, 0.03);' : '' }}">
+                                    <tr style="{{ $isOverdue ? 'background: rgba(159, 45, 45, 0.03);' : '' }}">
                                         {{-- VENCIMENTO --}}
                                         <td class="ps-3 ps-md-4 py-3">
                                             @if($dueDateObj)
@@ -305,14 +305,14 @@
                                         <td class="py-3">
                                             <div>
                                                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                                                    <span class="rounded-circle d-inline-block flex-shrink-0" style="width: 10px; height: 10px; background: {{ $debt->color ?: '#f59e0b' }};"></span>
+                                                    <span class="rounded-circle d-inline-block flex-shrink-0" style="width: 10px; height: 10px; background: {{ $debt->color ?: '#8A6116' }};"></span>
                                                     <button type="button" class="btn btn-link p-0 text-decoration-none fw-bold js-btn-open-schedule text-start" data-debt-id="{{ $debt->id }}" style="color: var(--dz-text-title); font-size: 0.95rem;" data-bs-toggle="tooltip" data-bs-placement="top" title="Ver todas as parcelas deste contrato">
-                                                        {{ $debt->name }} <span class="small opacity-50" style="font-size: 0.72rem;">📋</span>
+                                                        {{ $debt->name }} <span class="small opacity-50" style="font-size: 0.72rem;"><x-dz-icon name="list" /></span>
                                                     </button>
                                                     @if($debt->isInstallments())
                                                         @if($item->isExtraordinaryAmortization())
                                                             <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle" style="font-size: 0.7rem;">
-                                                                ⚡ Aporte
+                                                                <x-dz-icon name="bolt" /> Aporte
                                                             </span>
                                                         @else
                                                             <span class="badge rounded-pill bg-body-secondary text-secondary" style="font-size: 0.7rem; border: 1px solid var(--dz-border);">
@@ -501,7 +501,7 @@
                                                         data-due-date="{{ $item->due_date ? $item->due_date->format('Y-m-d') : date('Y-m-d') }}"
                                                         data-default-account="{{ $debt->default_account_id }}"
                                                         data-default-category="{{ $debt->default_category_id }}"
-                                                        style="background: #10b981; border: none;"
+                                                        style="background: #2F6B4F; border: none;"
                                                     >
                                                         Pagar
                                                     </button>
@@ -581,7 +581,7 @@
                         $paidCount = $debt->paidCount();
                     @endphp
                     <div class="col-md-6 col-xl-4">
-                        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden d-flex flex-column position-relative" style="background: var(--dz-bg-card); border-top: 5px solid {{ $debt->color ?: '#f59e0b' }} !important;">
+                        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden d-flex flex-column position-relative" style="background: var(--dz-bg-card); border-top: 5px solid {{ $debt->color ?: '#8A6116' }} !important;">
                             <div class="p-4 flex-grow-1">
                                 <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
                                     <div>
@@ -598,7 +598,7 @@
                                                 {{ $totalParcels }}x parcelas
                                             </span>
                                         @else
-                                            <span class="badge rounded-pill" style="background: rgba(59, 130, 246, 0.15); color: #2563eb; font-size: 0.7rem;">
+                                            <span class="badge rounded-pill" style="background: rgba(59, 95, 120, 0.15); color: #2B4A70; font-size: 0.7rem;">
                                                 Livre / Amortização
                                             </span>
                                         @endif
@@ -677,7 +677,7 @@
                                             data-default-category="{{ $debt->default_category_id }}"
                                             style="font-size: 0.8rem;"
                                         >
-                                            💵 Amortizar
+                                            <x-dz-icon name="cash" /> Amortizar
                                         </button>
                                         @if($debt->installments()->count() > 0)
                                             <button
@@ -686,7 +686,7 @@
                                                 data-debt-id="{{ $debt->id }}"
                                                 style="font-size: 0.8rem;"
                                             >
-                                                📋 Ver Histórico
+                                                <x-dz-icon name="list" /> Ver Histórico
                                             </button>
                                         @endif
                                     @else
@@ -713,7 +713,7 @@
                                             data-installments='@json($pendingList)'
                                             style="font-size: 0.8rem;"
                                         >
-                                            💵 Amortizar
+                                            <x-dz-icon name="cash" /> Amortizar
                                         </button>
                                         <button
                                             type="button"
@@ -721,7 +721,7 @@
                                             data-debt-id="{{ $debt->id }}"
                                             style="font-size: 0.8rem;"
                                         >
-                                            📋 Ver Parcelas
+                                            <x-dz-icon name="list" /> Ver Parcelas
                                         </button>
                                     @endif
                                 </div>
@@ -802,7 +802,7 @@
                 @empty
                     <div class="col-12">
                         <div class="card border-0 shadow-sm rounded-4 p-5 text-center" style="background: var(--dz-bg-card);">
-                            <div class="fs-1 mb-2">🎉</div>
+                            <div class="fs-1 mb-2 text-secondary"><x-dz-icon name="check" /></div>
                             <h3 class="h5 fw-bold mb-1" style="color: var(--dz-text-title);">Nenhuma dívida ou financiamento ativo!</h3>
                             <p class="text-secondary small mb-3">Parabéns! Vocês não possuem nenhuma dívida ativa cadastrada no momento.</p>
                             <div>
@@ -879,8 +879,8 @@
                                     >
                                         <input type="radio" name="type" id="type_installments" value="installments" checked class="d-none">
                                         <div class="d-flex align-items-center justify-content-between mb-1">
-                                            <span class="fw-bold" style="color: var(--dz-text-title); font-size: 0.92rem;">📅 Parcelada</span>
-                                            <span id="radio_dot_installments" class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 20px; height: 20px; background: var(--dz-primary); color: #fff; font-size: 11px; font-weight: bold;">✓</span>
+                                            <span class="fw-bold" style="color: var(--dz-text-title); font-size: 0.92rem;"><x-dz-icon name="calendar" /> Parcelada</span>
+                                            <span id="radio_dot_installments" class="rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 20px; height: 20px; background: var(--dz-solid, var(--dz-primary)); color: var(--dz-on-solid, #fff); font-size: 11px; font-weight: bold;">✓</span>
                                         </div>
                                         <div class="small text-secondary" style="font-size: 0.75rem; line-height: 1.3;">
                                             Carnê, financiamento, boleto parcelado
@@ -896,7 +896,7 @@
                                     >
                                         <input type="radio" name="type" id="type_free" value="free" class="d-none">
                                         <div class="d-flex align-items-center justify-content-between mb-1">
-                                            <span class="fw-bold" style="color: var(--dz-text-title); font-size: 0.92rem;">💵 Livre</span>
+                                            <span class="fw-bold" style="color: var(--dz-text-title); font-size: 0.92rem;"><x-dz-icon name="cash" /> Livre</span>
                                             <span id="radio_dot_free" class="rounded-circle border d-inline-flex align-items-center justify-content-center" style="width: 20px; height: 20px; border-color: var(--dz-border) !important; color: transparent; font-size: 11px; font-weight: bold;"></span>
                                         </div>
                                         <div class="small text-secondary" style="font-size: 0.75rem; line-height: 1.3;">
@@ -953,14 +953,14 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label for="create_debt_start_date" class="form-label fw-semibold small text-secondary mb-1">1º Vencimento *</label>
-                                    <input type="date" class="form-control rounded-3 @error('start_date') is-invalid @enderror" id="create_debt_start_date" name="start_date" value="{{ old('start_date', date('Y-m-d')) }}">
+                                    <input type="text" data-duozen-flatpickr="date" autocomplete="off" class="form-control rounded-3 @error('start_date') is-invalid @enderror" id="create_debt_start_date" name="start_date" value="{{ old('start_date', date('Y-m-d')) }}">
                                     @error('start_date')
                                         <div class="invalid-feedback d-block mt-1 small">{{ $message }}</div>
                                     @enderror
                                 </div>
                             </div>
                             <div class="small text-secondary">
-                                💡 As parcelas serão geradas automaticamente mês a mês e exibidas na <strong>Agenda de Vencimentos</strong>.
+                                <x-dz-icon name="lightbulb" /> As parcelas serão geradas automaticamente mês a mês e exibidas na <strong>Agenda de Vencimentos</strong>.
                             </div>
                         </div>
 
@@ -1045,7 +1045,7 @@
 
                         <div>
                             <label for="pay_date" class="form-label fw-semibold small text-secondary mb-1">Data do Pagamento *</label>
-                            <input type="date" class="form-control rounded-3" id="pay_date" name="paid_at" value="{{ date('Y-m-d') }}" required>
+                            <input type="text" data-duozen-flatpickr="date" autocomplete="off" class="form-control rounded-3" id="pay_date" name="paid_at" value="{{ date('Y-m-d') }}" required>
                         </div>
 
                         <div>
@@ -1075,7 +1075,7 @@
                     </div>
                     <div class="modal-footer border-0 pt-0">
                         <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-success rounded-pill px-4 fw-semibold" style="background: #10b981; border: none;">Confirmar Pagamento</button>
+                        <button type="submit" class="btn btn-success rounded-pill px-4 fw-semibold" style="background: #2F6B4F; border: none;">Confirmar Pagamento</button>
                     </div>
                 </form>
             </div>
@@ -1114,13 +1114,13 @@
                                 </div>
                                 <div class="col-12 col-md-4">
                                     <button type="button" class="btn btn-outline-primary w-100 p-2 text-start rounded-3 h-100 js-amortize-tab-btn" data-strategy="reduce_amount">
-                                        <div class="fw-bold small">📉 Reduzir Parcela</div>
+                                        <div class="fw-bold small"><x-dz-icon name="trend-down" /> Reduzir Parcela</div>
                                         <div class="small opacity-75" style="font-size: 0.75rem;">Diminuir o valor das parcelas futuras</div>
                                     </button>
                                 </div>
                                 <div class="col-12 col-md-4">
                                     <button type="button" class="btn btn-outline-primary w-100 p-2 text-start rounded-3 h-100 js-amortize-tab-btn" data-strategy="select_installments">
-                                        <div class="fw-bold small">☑️ Escolher Parcelas</div>
+                                        <div class="fw-bold small"><x-dz-icon name="check" /> Escolher Parcelas</div>
                                         <div class="small opacity-75" style="font-size: 0.75rem;">Adiantar parcelas específicas</div>
                                     </button>
                                 </div>
@@ -1215,7 +1215,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="amortize_date" class="form-label fw-semibold small text-secondary mb-1">Data do Pagamento *</label>
-                                <input type="date" class="form-control rounded-3" id="amortize_date" name="paid_at" value="{{ date('Y-m-d') }}" required>
+                                <input type="text" data-duozen-flatpickr="date" autocomplete="off" class="form-control rounded-3" id="amortize_date" name="paid_at" value="{{ date('Y-m-d') }}" required>
                             </div>
                         </div>
 
@@ -1297,7 +1297,7 @@
                                 <div class="text-secondary small" style="font-size: 0.72rem;">Altere valores, vencimentos ou diminua a quantidade restante.</div>
                             </div>
                             <button type="button" class="btn btn-sm btn-primary rounded-pill px-3 py-1 text-nowrap fw-semibold" id="btn_edit_debt_trigger_adjust" style="font-size: 0.78rem;">
-                                Ajustar Parcelas ↗
+                                Ajustar Parcelas <x-dz-icon name="chevron" class="dz-link-chevron" />
                             </button>
                         </div>
 
@@ -1362,7 +1362,7 @@
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden" style="background: var(--dz-bg-card);">
                 <div class="modal-header border-0 pb-0">
                     <div class="d-flex align-items-center gap-2">
-                        <span id="schedule_debt_dot" class="rounded-circle d-inline-block flex-shrink-0" style="width: 14px; height: 14px; background: #f59e0b;"></span>
+                        <span id="schedule_debt_dot" class="rounded-circle d-inline-block flex-shrink-0" style="width: 14px; height: 14px; background: #8A6116;"></span>
                         <div>
                             <h2 class="modal-title h5 fw-bold mb-0" id="modalDebtScheduleLabel" style="color: var(--dz-text-title);">Todas as Parcelas</h2>
                             <div id="schedule_debt_subtitle" class="small text-secondary mt-1"></div>
@@ -1442,7 +1442,7 @@
                                 </button>
                             </div>
                             <a id="schedule_btn_view_page" href="#" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1" style="font-size: 0.78rem;">
-                                Abrir na Agenda ↗
+                                Abrir na Agenda <x-dz-icon name="chevron" class="dz-link-chevron" />
                             </a>
                         </div>
                     </div>
@@ -1468,13 +1468,13 @@
                 <div class="modal-footer border-0 pt-0 d-flex justify-content-between flex-wrap gap-2">
                     <div class="d-flex align-items-center gap-2 flex-wrap">
                         <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold" id="schedule_btn_amortize">
-                            💵 Amortizar esta Dívida
+                            <x-dz-icon name="cash" /> Amortizar esta Dívida
                         </button>
                         <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold" id="schedule_btn_bulk_edit_footer">
-                            ✏️ Ajustar Parcelas Restantes
+                            <x-dz-icon name="edit" /> Ajustar Parcelas Restantes
                         </button>
                         <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold" id="schedule_btn_add_inst_footer">
-                            ➕ Nova Parcela
+                            <x-dz-icon name="plus" /> Nova Parcela
                         </button>
                     </div>
                     <button type="button" class="btn btn-sm btn-secondary rounded-pill px-4" data-bs-dismiss="modal">
@@ -1566,7 +1566,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label for="adjust_first_due_date" class="form-label fw-semibold small text-secondary mb-1">Data da 1ª Parcela Restante</label>
-                                <input type="date" class="form-control rounded-3" id="adjust_first_due_date" name="first_due_date">
+                                <input type="text" data-duozen-flatpickr="date" autocomplete="off" class="form-control rounded-3" id="adjust_first_due_date" name="first_due_date">
                                 <div class="form-text" style="font-size: 0.72rem;">Recalcula a sequência mês a mês a partir desta data.</div>
                             </div>
                         </div>
@@ -1628,7 +1628,7 @@
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label for="add_inst_due_date" class="form-label small fw-semibold" style="color: var(--dz-text-title);">Data de Vencimento <span class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="add_inst_due_date" name="due_date" required style="background: var(--dz-bg-card); border-color: var(--dz-border); color: var(--dz-text-title);">
+                                <input type="text" data-duozen-flatpickr="date" autocomplete="off" class="form-control" id="add_inst_due_date" name="due_date" required style="background: var(--dz-bg-card); border-color: var(--dz-border); color: var(--dz-text-title);">
                             </div>
                             <div class="col-12">
                                 <label for="add_inst_notes" class="form-label small fw-semibold" style="color: var(--dz-text-title);">Observações / Descrição</label>
@@ -1649,7 +1649,7 @@
                     </div>
                     <div class="modal-footer border-0 pt-0 d-flex justify-content-between">
                         <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal" onclick="if(activeScheduleDebtId) openDebtSchedule(activeScheduleDebtId);">Cancelar</button>
-                        <button type="submit" class="btn btn-success rounded-pill px-4 d-inline-flex align-items-center gap-1" id="btn_submit_add_inst" style="background: #10b981; border: none;">
+                        <button type="submit" class="btn btn-success rounded-pill px-4 d-inline-flex align-items-center gap-1" id="btn_submit_add_inst" style="background: #2F6B4F; border: none;">
                             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
                             <span>Adicionar Parcela</span>
                         </button>
@@ -1688,7 +1688,7 @@
                             </div>
                             <div class="col-12 col-sm-6">
                                 <label for="edit_inst_due_date" class="form-label small fw-semibold" style="color: var(--dz-text-title);">Data de Vencimento <span class="text-danger">*</span></label>
-                                <input type="date" class="form-control" id="edit_inst_due_date" name="due_date" required style="background: var(--dz-bg-card); border-color: var(--dz-border); color: var(--dz-text-title);">
+                                <input type="text" data-duozen-flatpickr="date" autocomplete="off" class="form-control" id="edit_inst_due_date" name="due_date" required style="background: var(--dz-bg-card); border-color: var(--dz-border); color: var(--dz-text-title);">
                             </div>
                             <div class="col-12">
                                 <label for="edit_inst_notes" class="form-label small fw-semibold" style="color: var(--dz-text-title);">Observações / Descrição</label>
@@ -2173,7 +2173,7 @@
                     }
                     document.getElementById('pay_installment_subtitle').textContent = subText;
                     document.getElementById('pay_amount').value = amount;
-                    document.getElementById('pay_date').value = dueDate || '{{ date('Y-m-d') }}';
+                    window.duozenFlatpickrSetDate(document.getElementById('pay_date'), dueDate || '{{ date('Y-m-d') }}');
 
                     if (defaultAccount) {
                         document.getElementById('pay_account_id').value = defaultAccount;
@@ -2483,7 +2483,7 @@
 
                 const firstDateInput = document.getElementById('adjust_first_due_date');
                 if (firstDateInput) {
-                    firstDateInput.value = nextPending && nextPending.due_date_raw ? nextPending.due_date_raw : '';
+                    window.duozenFlatpickrSetDate(firstDateInput, nextPending && nextPending.due_date_raw ? nextPending.due_date_raw : '');
                 }
 
                 const updateCheck = document.getElementById('adjust_update_total_amount');
@@ -2568,7 +2568,7 @@
                 if (amountEl) amountEl.value = defaultAmount;
 
                 const dateEl = document.getElementById('add_inst_due_date');
-                if (dateEl) dateEl.value = defaultDate;
+                if (dateEl) window.duozenFlatpickrSetDate(dateEl, defaultDate);
 
                 const notesEl = document.getElementById('add_inst_notes');
                 if (notesEl) notesEl.value = '';
@@ -2615,7 +2615,7 @@
                 if (amountEl) amountEl.value = amount || '';
 
                 const dateEl = document.getElementById('edit_inst_due_date');
-                if (dateEl) dateEl.value = dueDate || '';
+                if (dateEl) window.duozenFlatpickrSetDate(dateEl, dueDate || '');
 
                 const notesEl = document.getElementById('edit_inst_notes');
                 if (notesEl) notesEl.value = notes || '';
@@ -2691,7 +2691,7 @@
                     const newTotalDebt = debt.paid + totalNewPending;
                     const reduceNote = (targetCount < pendingCount) ? ` (${pendingCount - targetCount} excedentes removidas)` : '';
                     feedbackPanel.innerHTML = `
-                        <div class="alert alert-info border-0 rounded-3 mb-0 p-3 d-flex align-items-center gap-2" style="background: rgba(59, 130, 246, 0.12); color: #1e40af;">
+                        <div class="alert alert-info border-0 rounded-3 mb-0 p-3 d-flex align-items-center gap-2" style="background: rgba(59, 95, 120, 0.12); color: #1F3A5F;">
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <div>
                                 <div><strong>${targetCount}</strong> parcelas de <strong>R$ ${formatMoneyNumber(unitAmount)}</strong> somarão <strong>R$ ${formatMoneyNumber(totalNewPending)}</strong>${reduceNote}.</div>
@@ -2728,7 +2728,7 @@
                             : ` Quantidade mantida em <strong>${targetCount}</strong> parcelas.`;
 
                         feedbackPanel.innerHTML = `
-                            <div class="alert alert-success border-0 rounded-3 mb-0 p-3" style="background: rgba(16, 185, 129, 0.12); color: #065f46;">
+                            <div class="alert alert-success border-0 rounded-3 mb-0 p-3" style="background: rgba(47, 107, 79, 0.12); color: #234F3B;">
                                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-1">
                                     <span class="fw-bold d-inline-flex align-items-center"><svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="me-1"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Distribuição cravada no saldo restante!</span>
                                     <button type="button" class="btn btn-xs btn-outline-secondary rounded-pill px-2 py-0" id="btn_cancel_distribution" style="font-size: 0.72rem;">Trocar distribuição</button>
@@ -2830,11 +2830,11 @@
                     if (uniqueOptions.length > 0) {
                         optionsHtml = `
                             <div class="mt-2 pt-2 border-top border-warning-subtle">
-                                <div class="fw-semibold mb-2">💡 Escolha como deseja ajustar para quitar exatamente os R$ ${formatMoneyNumber(remainingBalance)}:</div>
+                                <div class="fw-semibold mb-2">Escolha como deseja ajustar para quitar exatamente os R$ ${formatMoneyNumber(remainingBalance)}:</div>
                                 <div class="d-flex flex-column gap-2">
                                     ${uniqueOptions.map(opt => `
-                                        <button type="button" class="btn btn-sm ${opt.btnClass} text-start rounded-3 px-3 py-2 js-btn-apply-opt" data-count="${opt.count}" style="background: rgba(255,255,255,0.85); border: 1px solid rgba(245, 158, 11, 0.4);">
-                                            <div>⚡ <strong>${opt.label}</strong></div>
+                                        <button type="button" class="btn btn-sm ${opt.btnClass} text-start rounded-3 px-3 py-2 js-btn-apply-opt" data-count="${opt.count}" style="background: rgba(255,255,255,0.85); border: 1px solid rgba(138, 97, 22, 0.4);">
+                                            <div><strong>${opt.label}</strong></div>
                                             <div class="small fw-normal mt-1" style="opacity: 0.85;">${opt.detail}</div>
                                         </button>
                                     `).join('')}
@@ -2850,7 +2850,7 @@
                     }
 
                     feedbackPanel.innerHTML = `
-                        <div class="alert alert-warning border-0 rounded-3 mb-0 p-3" style="background: rgba(245, 158, 11, 0.15); color: #92400e;">
+                        <div class="alert alert-warning border-0 rounded-3 mb-0 p-3" style="background: rgba(138, 97, 22, 0.15); color: #5F420E;">
                             <div class="d-flex align-items-start gap-2">
                                 <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="flex-shrink-0 text-warning"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                                 <div class="w-100">
@@ -2886,7 +2886,7 @@
                         : '';
 
                     feedbackPanel.innerHTML = `
-                        <div class="alert alert-success border-0 rounded-3 mb-0 p-3 d-flex align-items-center gap-2" style="background: rgba(16, 185, 129, 0.12); color: #065f46;">
+                        <div class="alert alert-success border-0 rounded-3 mb-0 p-3 d-flex align-items-center gap-2" style="background: rgba(47, 107, 79, 0.12); color: #234F3B;">
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <div class="w-100">
                                 <div><strong>${targetCount}</strong> parcelas de <strong>R$ ${formatMoneyNumber(unitAmount)}</strong> = <strong>R$ ${formatMoneyNumber(totalNewPending)}</strong>${removedText}.</div>
@@ -3035,7 +3035,7 @@
                                 ${resetBtn}
                                 ${editBtn}
                                 ${deleteBtn}
-                                <button type="button" class="btn btn-sm btn-success rounded-pill px-3 py-1 fw-semibold js-schedule-pay-btn" data-inst-id="${inst.id}" style="background: #10b981; border: none; font-size: 0.8rem;">
+                                <button type="button" class="btn btn-sm btn-success rounded-pill px-3 py-1 fw-semibold js-schedule-pay-btn" data-inst-id="${inst.id}" style="background: #2F6B4F; border: none; font-size: 0.8rem;">
                                     Pagar
                                 </button>
                             </div>
@@ -3213,7 +3213,7 @@
                         if (amountInput) amountInput.value = inst.amount_formatted;
 
                         const dateInput = document.getElementById('pay_date');
-                        if (dateInput) dateInput.value = inst.due_date_raw || '{{ date('Y-m-d') }}';
+                        if (dateInput) window.duozenFlatpickrSetDate(dateInput, inst.due_date_raw || '{{ date('Y-m-d') }}');
 
                         if (inst.default_account) {
                             const accInput = document.getElementById('pay_account_id');
@@ -3335,7 +3335,7 @@
                         if (badge) {
                             if (paid > 0 && origSum > paid) {
                                 badge.style.display = 'block';
-                                badge.textContent = `🎉 Desconto obtido: R$ ${formatMoneyNumber(origSum - paid)}`;
+                                badge.textContent = `Desconto obtido: R$ ${formatMoneyNumber(origSum - paid)}`;
                             } else {
                                 badge.style.display = 'none';
                             }

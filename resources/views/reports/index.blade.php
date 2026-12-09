@@ -131,7 +131,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Total de Receitas</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--success">
-                        🟢
+                        <span class="dz-dot dz-dot--success" aria-hidden="true"></span>
                     </div>
                 </div>
                 <div>
@@ -149,7 +149,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Total de Despesas</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--danger">
-                        🔴
+                        <span class="dz-dot dz-dot--danger" aria-hidden="true"></span>
                     </div>
                 </div>
                 <div>
@@ -167,7 +167,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Resultado Líquido</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary">
-                        ⚖️
+                        <x-dz-icon name="scale" />
                     </div>
                 </div>
                 <div>
@@ -184,8 +184,8 @@
             <div class="dz-card dz-kpi-card">
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Pressão de Gasto</span>
-                    <div class="dz-kpi-card__icon-box" style="background: {{ $pressurePct >= 80 ? 'rgba(244, 63, 94, 0.15)' : 'rgba(245, 158, 11, 0.15)' }}; color: {{ $pressurePct >= 80 ? 'var(--dz-danger)' : '#D97706' }};">
-                        ⚡
+                    <div class="dz-kpi-card__icon-box" style="background: {{ $pressurePct >= 80 ? 'rgba(159, 45, 45, 0.15)' : 'rgba(138, 97, 22, 0.15)' }}; color: {{ $pressurePct >= 80 ? 'var(--dz-danger)' : '#7A5512' }};">
+                        <x-dz-icon name="bolt" />
                     </div>
                 </div>
                 <div>

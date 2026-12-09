@@ -42,7 +42,7 @@
                 <h1 class="dz-page-title dashboard-title mb-0">Painel Financeiro</h1>
                 @if ($showAlert)
                     <button type="button" id="dashboard-spending-alert-badge" class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle d-inline-flex align-items-center gap-1.5 text-decoration-none shadow-none" style="font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.6rem; cursor: pointer; display: none;" title="Atenção aos gastos: {{ number_format($thresholdPercentage, 0) }}% da renda atingida. Clique para ver detalhes.">
-                        <span style="font-size: 0.78rem;">⚠️</span>
+                        <span style="font-size: 0.78rem;"><x-dz-icon name="alert" /></span>
                         <span>Alerta de gastos</span>
                         <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="opacity: 0.7;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
                     </button>
@@ -89,7 +89,7 @@
     @endif
     @if ($filteredRegularAccountBalance !== null)
         <div class="dz-card p-3 mb-4 d-flex align-items-center gap-3" style="background: var(--dz-bg-card); border-radius: var(--dz-radius-lg); border: 1px solid var(--dz-border);">
-            <div style="font-size: 1.5rem;">🏦</div>
+            <div style="font-size: 1.5rem;"><x-dz-icon name="bank" /></div>
             <div class="min-w-0">
                 <span class="small text-secondary d-block">Saldo da conta</span>
                 <strong class="h5 mb-0 fw-bold dz-privacy-blur {{ $filteredRegularAccountBalance >= 0 ? 'text-success' : 'text-danger' }}">
@@ -173,14 +173,14 @@
             <div class="dz-kpi-card__head">
                 <span class="dz-kpi-card__label">Saldo em Contas</span>
                 <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary">
-                    🏦
+                    <x-dz-icon name="bank" />
                 </div>
             </div>
             <div>
                 <div class="dz-kpi-card__value dz-privacy-blur">{{ $money($totalAccountsBalance) }}</div>
                 <div class="dz-kpi-card__footer">
                     <span>Total em Contas Correntes</span>
-                    <a href="{{ route('accounts.index') }}" style="color: var(--dz-primary); font-weight: 700; text-decoration: none;">Ver contas ↗</a>
+                    <a href="{{ route('accounts.index') }}" title="Ver contas" style="color: var(--dz-primary); font-weight: 700; text-decoration: none;">Ver contas <x-dz-icon name="chevron" class="dz-link-chevron" /></a>
                 </div>
             </div>
         </div>
@@ -190,7 +190,7 @@
             <div class="dz-kpi-card__head">
                 <span class="dz-kpi-card__label">Entradas</span>
                 <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--success">
-                    🟢
+                    <span class="dz-dot dz-dot--success" aria-hidden="true"></span>
                 </div>
             </div>
             <div>
@@ -213,7 +213,7 @@
             <div class="dz-kpi-card__head">
                 <span class="dz-kpi-card__label">Saídas & Gastos</span>
                 <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--danger">
-                    🔴
+                    <span class="dz-dot dz-dot--danger" aria-hidden="true"></span>
                 </div>
             </div>
             <div>
@@ -235,7 +235,7 @@
             <div class="dz-kpi-card__head">
                 <span class="dz-kpi-card__label">Resultado do Mês</span>
                 <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--warning">
-                    ✨
+                    <x-dz-icon name="star" />
                 </div>
             </div>
             <div>
@@ -270,14 +270,9 @@
             @endphp
             <div class="dz-card dz-kpi-card dz-forecast-card">
                 <div class="dz-kpi-card__head">
-                    <div class="d-flex align-items-center gap-1">
-                        <span class="dz-kpi-card__label">Orçamento Diário</span>
-                        <span class="badge rounded-pill bg-light text-secondary border" style="font-size: 0.65rem; padding: 0.15rem 0.4rem;" title="{{ $dailyBudgetForecast['days_remaining_current_month'] }} dias restantes em {{ ucfirst($dailyBudgetForecast['current_month_label']) }} (contando hoje)">
-                            {{ $dailyBudgetForecast['days_remaining_current_month'] }}d rest.
-                        </span>
-                    </div>
-                    <div class="dz-kpi-card__icon-box" style="background: rgba(124, 58, 237, 0.12); color: var(--dz-primary);">
-                        🎯
+                    <span class="dz-kpi-card__label">Orçamento Diário</span>
+                    <div class="dz-kpi-card__icon-box" style="background: rgba(31, 58, 95, 0.12); color: var(--dz-primary);">
+                        <x-dz-icon name="target" />
                     </div>
                 </div>
                 <div>
@@ -298,8 +293,11 @@
                                 <strong class="dz-privacy-blur">{{ $money($dailyBudgetForecast['free_amount']) }}</strong> livre
                             @endif
                         </span>
-                        <button type="button" class="btn btn-link p-0 text-decoration-none" style="color: var(--dz-primary); font-weight: 700; font-size: 0.78rem;" data-bs-toggle="modal" data-bs-target="#modalDailyBudgetForecast">
-                            Ver composição ↗
+                        <span class="badge rounded-pill bg-light text-secondary border dz-kpi-days" style="font-size: 0.65rem; padding: 0.15rem 0.4rem;" title="{{ $dailyBudgetForecast['days_remaining_current_month'] }} dias restantes em {{ ucfirst($dailyBudgetForecast['current_month_label']) }} (contando hoje)">
+                            {{ $dailyBudgetForecast['days_remaining_current_month'] }}d rest.
+                        </span>
+                        <button type="button" class="btn btn-link p-0 text-decoration-none" title="Ver composição do orçamento diário" style="color: var(--dz-primary); font-weight: 700; font-size: 0.78rem;" data-bs-toggle="modal" data-bs-target="#modalDailyBudgetForecast">
+                            Ver composição <x-dz-icon name="chevron" class="dz-link-chevron" />
                         </button>
                     </div>
                 </div>
@@ -307,305 +305,219 @@
         @endif
     </section>
 
-    <!-- 2. LEMBRETES & PRÓXIMOS VENCIMENTOS -->
-    <div class="mb-4">
-        @include('partials.rt-reminder-panel', [
-            'reminders' => $recurringReminders ?? collect(),
-            'invoiceReminders' => $creditCardInvoiceReminders ?? collect(),
-            'debtReminders' => $debtReminders ?? collect(),
-            'month' => $month,
-            'year' => $year,
-            'embedded' => true,
-        ])
-    </div>
-
-    <!-- 3. CONTAS BANCÁRIAS E SALDOS -->
-    @php
-        $regAccountsList = ($regularAccounts ?? collect(($dashboardAccounts ?? $couple->accounts()->get()))->filter(fn($a) => !$a->isCreditCard()))->sortByDesc(fn($a) => (float) $a->balance)->values();
-        $ccAccountsList = $creditCardAccounts ?? collect(($dashboardAccounts ?? $couple->accounts()->get()))->filter(fn($a) => $a->isCreditCard());
-    @endphp
-
-    @if($regAccountsList->isNotEmpty())
-        <div class="dz-section-head">
-            <h3 class="dz-section-title">
-                <span>🏦 Contas Bancárias & Saldos</span>
-            </h3>
-            <div class="d-flex align-items-center gap-3">
-                @if(($canCreateAccountTransfer ?? false) === true)
-                    <button type="button" class="btn btn-link p-0 text-decoration-none" style="font-size: 0.82rem; font-weight: 700; color: var(--dz-primary);" data-bs-toggle="modal" data-bs-target="#modalAccountTransfer">
-                        Transferir ⇄
-                    </button>
-                @endif
-                <a href="{{ route('accounts.index') }}" style="font-size: 0.82rem; font-weight: 700; color: var(--dz-primary); text-decoration: none;">
-                    Gerenciar contas ↗
-                </a>
+    <!-- 2/3. ÁREA PRINCIPAL (lembretes e lançamentos) + COLUNA LATERAL (contas, cartões e cofrinhos) -->
+    <div class="dz-dash-layout">
+        <div class="dz-dash-main">
+            <!-- 2a. LEMBRETES & PRÓXIMOS VENCIMENTOS -->
+            <div class="mb-4">
+                @include('partials.rt-reminder-panel', [
+                    'reminders' => $recurringReminders ?? collect(),
+                    'invoiceReminders' => $creditCardInvoiceReminders ?? collect(),
+                    'debtReminders' => $debtReminders ?? collect(),
+                    'month' => $month,
+                    'year' => $year,
+                    'embedded' => true,
+                ])
             </div>
-        </div>
 
-        <div class="dz-cards-grid mb-4">
-            @foreach ($regAccountsList as $acc)
-                <!-- Card de Conta Corrente Real -->
-                <div class="dz-card dz-account-card">
-                    <div class="dz-account-card__head">
-                        <div class="dz-account-card__bank">
-                            <div class="dz-bank-icon" style="background: {{ $acc->color ?: '#7C3AED' }};">
-                                {{ strtoupper(substr($acc->name, 0, 2)) }}
-                            </div>
-                            <div class="min-w-0">
-                                <h4 class="dz-account-card__name text-truncate">{{ $acc->name }}</h4>
-                                <span class="dz-account-card__tag">
-                                    Conta Corrente {{ $acc->yieldsInterest() ? '• 📈 Rende juros' : '' }}
-                                </span>
-                            </div>
-                        </div>
-                        <div class="dz-account-card__balance-block text-end flex-shrink-0">
-                            <div class="dz-account-card__balance-label">Saldo em Conta</div>
-                            <div class="dz-account-card__balance dz-privacy-blur {{ (float)$acc->balance >= 0 ? '' : 'text-danger' }}">
-                                {{ $money($acc->balance) }}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="dz-account-card__footer">
-                        @if ((int) ($filterAccountId ?? 0) === (int) $acc->id)
-                            <a href="{{ route('dashboard', array_diff_key(request()->query(), ['account_id' => ''])) }}#lancamentos" class="dz-btn dz-btn-primary" style="font-size: 0.75rem; padding: 0.35rem 0.75rem; width: 100%;">
-                                ✓ Filtrado (Limpar) ✕
-                            </a>
-                        @else
-                            <a href="{{ route('dashboard', array_merge(request()->query(), ['account_id' => $acc->id])) }}#lancamentos" class="dz-btn dz-btn-outline" style="font-size: 0.75rem; padding: 0.35rem 0.75rem; width: 100%;">
-                                Filtrar Lançamentos ↘
-                            </a>
-                        @endif
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    @endif
-
-    <!-- 4. CARTÕES DE CRÉDITO -->
-    @if($ccAccountsList->isNotEmpty())
-        <div class="dz-section-head">
-            <h3 class="dz-section-title">
-                <span>💳 Cartões de Crédito</span>
-            </h3>
-            <a href="{{ route('credit-card-statements.index') }}" style="font-size: 0.82rem; font-weight: 700; color: var(--dz-primary); text-decoration: none;">
-                Ver faturas ↗
-            </a>
-        </div>
-
-        <div class="dz-cards-grid mb-4">
-            @foreach ($ccAccountsList as $acc)
-                @php
-                    $hasLimit = $acc->tracksCreditCardLimit();
-                    $limitTot = $hasLimit ? (float) $acc->credit_card_limit_total : 0;
-                    $limitAvail = $hasLimit ? (float) ($acc->credit_card_limit_available ?? 0) : 0;
-                    $limitUsed = max(0, $limitTot - $limitAvail);
-                    $percentUsed = $limitTot > 0 ? min(100, round(($limitUsed / $limitTot) * 100)) : 0;
-                    
-                    $invoiceSummary = $acc->currentOpenInvoiceSummary();
-                    $currentInvoice = $invoiceSummary ? (float) ($invoiceSummary['amount'] ?? 0) : (float) $acc->currentInvoiceAmount();
-                    if ($currentInvoice <= 0.001) {
-                        $currentInvoice = (float) $transactionsForPeriod->where('account_id', $acc->id)->where('type', 'expense')->sum('amount');
-                    }
-                    $cardAccent = $acc->color ?: '#7C3AED';
-                @endphp
-                <div class="dz-cc-card" style="border-top: 3.5px solid {{ $cardAccent }}; --card-accent-soft: {{ $cardAccent }}18;">
-                    <div class="dz-cc-card__top">
-                        <div>
-                            <div class="dz-cc-card__chip" style="background: linear-gradient(135deg, {{ $cardAccent }}, {{ $cardAccent }}dd); box-shadow: 0 2px 6px {{ $cardAccent }}40; display: inline-flex; align-items: center; justify-content: center; color: #ffffff;">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
-                            </div>
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="dz-cc-card__brand">{{ $acc->name }}</span>
-                            </div>
-                            <div style="font-size: 0.7rem; color: var(--dz-text-secondary); margin-top: 2px;">Cartão de Crédito</div>
-                        </div>
-                        @if($acc->credit_card_invoice_due_day)
-                            <span class="dz-due-pill">Vence dia {{ $acc->credit_card_invoice_due_day }}</span>
-                        @else
-                            <span class="dz-due-pill">Cartão</span>
-                        @endif
-                    </div>
-
-                    <div class="dz-cc-card__middle">
-                        <span class="dz-cc-card__invoice-label">Fatura Atual</span>
-                        <div class="dz-cc-card__invoice-value dz-privacy-blur">
-                            {{ $money($currentInvoice) }}
-                        </div>
-
-                        @if($hasLimit)
-                            <div style="font-size: 0.75rem; color: var(--dz-text-secondary); display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35rem;">
-                                <span>Disponível: <strong class="dz-privacy-blur" style="color: var(--dz-text-title);">{{ $money($limitAvail) }}</strong></span>
-                                <span style="font-size: 0.72rem; opacity: 0.85;">Limite: {{ $money($limitTot) }}</span>
-                            </div>
-                            <div class="dz-progress-bar" style="background: var(--dz-border); height: 4px; border-radius: 9999px;">
-                                <div class="dz-progress-bar__fill" style="background: {{ $cardAccent }}; width: {{ $percentUsed }}%;"></div>
-                            </div>
-                        @else
-                            <div style="font-size: 0.73rem; color: var(--dz-text-secondary);">
-                                Sem limite fixo configurado
-                            </div>
-                        @endif
-                    </div>
-
-                    <div class="dz-cc-card__bottom" style="gap: 0.5rem; flex-wrap: wrap;">
-                        @if ((int) ($filterAccountId ?? 0) === (int) $acc->id)
-                            <a href="{{ route('dashboard', array_diff_key(request()->query(), ['account_id' => ''])) }}#lancamentos" style="color: var(--dz-primary); font-weight: 700; text-decoration: none; font-size: 0.75rem;">
-                                ✓ Filtrado (Limpar) ✕
-                            </a>
-                        @else
-                            <a href="{{ route('dashboard', array_merge(request()->query(), ['account_id' => $acc->id])) }}#lancamentos" style="color: var(--dz-text-secondary); font-weight: 700; text-decoration: none; font-size: 0.75rem;">
-                                Filtrar Compras ↘
-                            </a>
-                        @endif
-                        <a href="{{ route('credit-card-statements.index') }}" style="color: var(--dz-primary); font-weight: 700; text-decoration: none; margin-left: auto;">
-                            Ver Fatura ↗
-                        </a>
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    @endif
-
-    @if($ccAccountsList->isEmpty() && $regAccountsList->isEmpty())
-        <div class="dz-section-head">
-            <h3 class="dz-section-title">
-                <span>💳 Contas e Cartões</span>
-            </h3>
-        </div>
-        <div class="dz-card mb-4" style="text-align: center; padding: 2rem;">
-            <p class="text-secondary mb-2">Nenhuma conta ou cartão cadastrado ainda.</p>
-            <a href="{{ route('accounts.index') }}" class="dz-btn dz-btn-primary">+ Cadastrar Primeira Conta</a>
-        </div>
-    @endif
-
-    <!-- 5. COFRINHOS & METAS FINANCEIRAS -->
-    @if(count($cofrinhoRows ?? []) > 0)
-        <div class="dz-section-head">
-            <h3 class="dz-section-title">
-                <span>🐷 Cofrinhos & Metas</span>
-            </h3>
-            <a href="{{ route('cofrinhos.index') }}" style="font-size: 0.82rem; font-weight: 700; color: var(--dz-primary); text-decoration: none;">
-                Ver todos ↗
-            </a>
-        </div>
-
-        <div class="dz-cofrinhos-grid">
-            @foreach ($cofrinhoRows as $row)
-                @php
-                    $p = $row['project'];
-                    $isAsset = $row['is_asset'];
-                    $saved = (float) $row['saved'];
-                    $invested = (float) $row['invested'];
-                    $target = $row['target'] !== null ? (float) $row['target'] : null;
-                    $pct = $row['pct'];
-                    $quote = $row['quote'];
-                @endphp
-                <div class="dz-card dz-cofrinho-card">
-                    <div class="dz-cofrinho-card__head">
-                        <div class="d-flex align-items-center gap-2">
-                            <span style="font-size: 1.15rem;">
-                                @if($p->isBitcoin()) ₿ @elseif($p->asset_type === 'crypto') ⟠ @elseif($p->asset_type === 'stock') 📈 @elseif($p->asset_type === 'fii') 🏢 @else 🐷 @endif
-                            </span>
-                            <h4 class="dz-cofrinho-card__title">{{ $p->name }}</h4>
-                        </div>
-                        <span class="dz-cofrinho-card__yield">
-                            @if($p->isBitcoin())
-                                ₿ BTC
-                            @elseif($isAsset)
-                                {{ $p->asset_code ?: $p->assetTypeLabel() }}
-                            @elseif($target !== null)
-                                Com meta
-                            @else
-                                Livre
-                            @endif
-                        </span>
-                    </div>
-
+            <!-- 2b. ÚLTIMOS LANÇAMENTOS (ATÉ 20 REGISTROS) -->
+            @php
+                $dashList = !empty($focusTransactionId) ? $transactions : ($recentTransactions ?? $transactions->take(20));
+            @endphp
+            <div id="lancamentos" class="dz-card dz-anchor-target" style="padding: 1.5rem;">
+                <div class="dz-section-head" style="margin-bottom: 1.25rem;">
                     <div>
-                        @if($isAsset)
-                            <div style="font-size: 0.75rem; color: var(--dz-text-secondary);">Quantidade Acumulada</div>
-                            <div class="dz-cofrinho-card__current dz-privacy-blur" style="font-size: 1.25rem;">
-                                {{ rtrim(rtrim(number_format((float) $p->asset_quantity, 8, ',', '.'), '0'), ',') ?: '0' }} <span style="font-size: 0.85rem; font-weight: 600; color: var(--dz-text-secondary);">{{ $p->assetUnitLabel() }}</span>
-                            </div>
-                            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-top: 0.35rem;">
-                                <span>Patrimônio: <strong class="dz-privacy-blur text-body">{{ $money($saved) }}</strong></span>
-                                <span>Investido: <strong class="dz-privacy-blur text-body">{{ $money($invested) }}</strong></span>
-                            </div>
-                        @else
-                            <div class="dz-cofrinho-card__values">
-                                <span class="dz-cofrinho-card__current dz-privacy-blur">{{ $money($saved) }}</span>
-                                @if ($target !== null)
-                                    <span class="dz-cofrinho-card__target">Meta: <span class="dz-privacy-blur">{{ $money($target) }}</span></span>
-                                @else
-                                    <span class="dz-cofrinho-card__target">Sem meta fixa</span>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <h3 class="dz-section-title">
+                                <span><x-dz-icon name="list" /> {{ !empty($focusTransactionId) ? 'Lançamento Selecionado' : 'Últimos Lançamentos' }}</span>
+                            </h3>
+                            @if($filterAccountId)
+                                @php
+                                    $activeFilteredAcc = $couple->accounts()->find($filterAccountId);
+                                @endphp
+                                @if($activeFilteredAcc)
+                                    <span class="badge d-inline-flex align-items-center gap-1" style="background: var(--dz-primary-subtle); color: var(--dz-primary); font-size: 0.75rem; padding: 0.35rem 0.65rem; border-radius: 9999px; border: 1px solid var(--dz-primary-border);">
+                                        <span>Conta: <strong>{{ $activeFilteredAcc->name }}</strong></span>
+                                        <a href="{{ route('dashboard', array_diff_key(request()->query(), ['account_id' => ''])) }}#lancamentos" style="color: var(--dz-primary); text-decoration: none; font-weight: 800; margin-left: 4px;" title="Remover filtro de conta">✕</a>
+                                    </span>
                                 @endif
-                            </div>
-
-                            <div class="dz-progress-bar">
-                                <div class="dz-progress-bar__fill dz-progress-bar__fill--primary" style="width: {{ $pct !== null ? $pct : 100 }}%;"></div>
-                            </div>
-                        @endif
-                    </div>
-
-                    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; color: var(--dz-text-secondary); margin-top: 1rem; border-top: 1px solid var(--dz-border-subtle); padding-top: 0.65rem;">
-                        <span>
-                            @if($target !== null && $pct !== null)
-                                {{ number_format($pct, 1, ',', '.') }}% atingido
-                            @elseif($isAsset)
-                                PM: R$ {{ number_format((float) $p->asset_avg_price, 2, ',', '.') }}
-                            @else
-                                Cofrinho livre
                             @endif
+                        </div>
+                        <span style="font-size: 0.8rem; color: var(--dz-text-secondary); display: block; margin-top: 0.2rem;">
+                            {{ count($dashList) }} {{ !empty($focusTransactionId) ? 'lançamento selecionado' : 'último(s) lançamento(s)' }} • {{ ucfirst($periodLabel) }}
                         </span>
-                        <a href="{{ route('cofrinhos.index') }}" style="color: var(--dz-primary); font-weight: 700; text-decoration: none;">Aportar / Ver ↗</a>
                     </div>
+                    <a href="{{ route('transactions.index', request()->query()) }}" class="dz-btn dz-btn-primary" style="font-size: 0.82rem; padding: 0.45rem 1rem; text-decoration: none; white-space: nowrap;">
+                        Ver todos os lançamentos <x-dz-icon name="chevron" class="dz-link-chevron" />
+                    </a>
                 </div>
-            @endforeach
-        </div>
-    @endif
 
-    <!-- 6. ÚLTIMOS LANÇAMENTOS (ATÉ 20 REGISTROS) -->
-    @php
-        $dashList = !empty($focusTransactionId) ? $transactions : ($recentTransactions ?? $transactions->take(20));
-    @endphp
-    <div id="lancamentos" class="dz-card dz-anchor-target" style="padding: 1.5rem; margin-bottom: 2.5rem;">
-        <div class="dz-section-head" style="margin-bottom: 1.25rem;">
-            <div>
-                <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <h3 class="dz-section-title">
-                        <span>📋 {{ !empty($focusTransactionId) ? 'Lançamento Selecionado' : 'Últimos Lançamentos' }}</span>
-                    </h3>
-                    @if($filterAccountId)
-                        @php
-                            $activeFilteredAcc = $couple->accounts()->find($filterAccountId);
-                        @endphp
-                        @if($activeFilteredAcc)
-                            <span class="badge d-inline-flex align-items-center gap-1" style="background: var(--dz-primary-subtle); color: var(--dz-primary); font-size: 0.75rem; padding: 0.35rem 0.65rem; border-radius: 9999px; border: 1px solid var(--dz-primary-border);">
-                                <span>Conta: <strong>{{ $activeFilteredAcc->name }}</strong></span>
-                                <a href="{{ route('dashboard', array_diff_key(request()->query(), ['account_id' => ''])) }}#lancamentos" style="color: var(--dz-primary); text-decoration: none; font-weight: 800; margin-left: 4px;" title="Remover filtro de conta">✕</a>
-                            </span>
-                        @endif
-                    @endif
+                <!-- Lista de Lançamentos -->
+                <div class="list-group list-group-flush" role="list">
+                    @include('transactions.partials.transaction-list-rows', [
+                        'transactions' => $dashList,
+                        'emptyTitle' => 'Nenhum lançamento neste período',
+                        'emptyHint' => 'Registre um novo lançamento pelo botão <strong class="fw-medium text-body">Novo</strong>, ou visualize o mês completo.',
+                    ])
                 </div>
-                <span style="font-size: 0.8rem; color: var(--dz-text-secondary); display: block; margin-top: 0.2rem;">
-                    {{ count($dashList) }} {{ !empty($focusTransactionId) ? 'lançamento selecionado' : 'último(s) lançamento(s)' }} • {{ ucfirst($periodLabel) }}
-                </span>
             </div>
-            <a href="{{ route('transactions.index', request()->query()) }}" class="dz-btn dz-btn-primary" style="font-size: 0.82rem; padding: 0.45rem 1rem; text-decoration: none; white-space: nowrap;">
-                Ver todos os lançamentos ↗
-            </a>
         </div>
 
-        <!-- Lista de Lançamentos -->
-        <div class="list-group list-group-flush" role="list">
-            @include('transactions.partials.transaction-list-rows', [
-                'transactions' => $dashList,
-                'emptyTitle' => 'Nenhum lançamento neste período',
-                'emptyHint' => 'Registre um novo lançamento com <strong class="fw-medium text-body">+ Receita</strong> ou <strong class="fw-medium text-body">+ Despesa</strong>, ou visualize o mês completo.',
-            ])
-        </div>
+        <aside class="dz-dash-rail" aria-label="Contas, cartões e cofrinhos">
+            <!-- 3a. CONTAS BANCÁRIAS E SALDOS -->
+            @php
+                $regAccountsList = ($regularAccounts ?? collect(($dashboardAccounts ?? $couple->accounts()->get()))->filter(fn($a) => !$a->isCreditCard()))->sortByDesc(fn($a) => (float) $a->balance)->values();
+                $ccAccountsList = $creditCardAccounts ?? collect(($dashboardAccounts ?? $couple->accounts()->get()))->filter(fn($a) => $a->isCreditCard());
+            @endphp
+
+            @php
+                $dzFilterId = (int) ($filterAccountId ?? 0);
+                $dzClearFilterUrl = route('dashboard', array_diff_key(request()->query(), ['account_id' => ''])) . '#lancamentos';
+            @endphp
+
+            @if($regAccountsList->isNotEmpty())
+                <section class="dz-rail-card">
+                    <header class="dz-rail-card__head">
+                        <h3 class="dz-rail-card__title">Contas</h3>
+                        <span class="dz-rail-card__total dz-privacy-blur">{{ $money($regAccountsList->sum(fn ($a) => (float) $a->balance)) }}</span>
+                    </header>
+                    <ul class="dz-rail-list">
+                        @foreach ($regAccountsList as $acc)
+                            @php $isFiltered = $dzFilterId === (int) $acc->id; @endphp
+                            <li class="dz-rail-row {{ $isFiltered ? 'is-active' : '' }}">
+                                <a class="dz-rail-row__link" href="{{ $isFiltered ? $dzClearFilterUrl : route('dashboard', array_merge(request()->query(), ['account_id' => $acc->id])) . '#lancamentos' }}" title="{{ $isFiltered ? 'Remover filtro desta conta' : 'Filtrar lançamentos desta conta' }}">
+                                    <span class="dz-rail-row__mark" style="--mark: {{ $acc->color ?: '#8E8E96' }};" aria-hidden="true"></span>
+                                    <span class="dz-rail-row__main">
+                                        <span class="dz-rail-row__name">{{ $acc->name }}</span>
+                                        <span class="dz-rail-row__meta">
+                                            @if ($isFiltered)
+                                                Filtrando lançamentos · limpar
+                                            @else
+                                                Conta corrente{{ $acc->yieldsInterest() ? ' · rende juros' : '' }}
+                                            @endif
+                                        </span>
+                                    </span>
+                                    <span class="dz-rail-row__value dz-privacy-blur {{ (float) $acc->balance >= 0 ? '' : 'text-danger' }}">{{ $money($acc->balance) }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                    <footer class="dz-rail-card__foot">
+                        @if(($canCreateAccountTransfer ?? false) === true)
+                            <button type="button" class="dz-rail-card__action" data-bs-toggle="modal" data-bs-target="#modalAccountTransfer">Transferir</button>
+                        @endif
+                        <a class="dz-rail-card__action ms-auto" href="{{ route('accounts.index') }}">Gerenciar contas</a>
+                    </footer>
+                </section>
+            @endif
+
+            @if($ccAccountsList->isNotEmpty())
+                <section class="dz-rail-card">
+                    <header class="dz-rail-card__head">
+                        <h3 class="dz-rail-card__title">Cartões de crédito</h3>
+                    </header>
+                    <ul class="dz-rail-list">
+                        @foreach ($ccAccountsList as $acc)
+                            @php
+                                $hasLimit = $acc->tracksCreditCardLimit();
+                                $limitTot = $hasLimit ? (float) $acc->credit_card_limit_total : 0;
+                                $limitAvail = $hasLimit ? (float) ($acc->credit_card_limit_available ?? 0) : 0;
+                                $limitUsed = max(0, $limitTot - $limitAvail);
+                                $percentUsed = $limitTot > 0 ? min(100, round(($limitUsed / $limitTot) * 100)) : 0;
+
+                                $invoiceSummary = $acc->currentOpenInvoiceSummary();
+                                $currentInvoice = $invoiceSummary ? (float) ($invoiceSummary['amount'] ?? 0) : (float) $acc->currentInvoiceAmount();
+                                if ($currentInvoice <= 0.001) {
+                                    $currentInvoice = (float) $transactionsForPeriod->where('account_id', $acc->id)->where('type', 'expense')->sum('amount');
+                                }
+                                $isFiltered = $dzFilterId === (int) $acc->id;
+                            @endphp
+                            <li class="dz-rail-row {{ $isFiltered ? 'is-active' : '' }}">
+                                <a class="dz-rail-row__link" href="{{ $isFiltered ? $dzClearFilterUrl : route('dashboard', array_merge(request()->query(), ['account_id' => $acc->id])) . '#lancamentos' }}" title="{{ $isFiltered ? 'Remover filtro deste cartão' : 'Filtrar compras deste cartão' }}">
+                                    <span class="dz-rail-row__mark" style="--mark: {{ $acc->color ?: '#8E8E96' }};" aria-hidden="true"></span>
+                                    <span class="dz-rail-row__main">
+                                        <span class="dz-rail-row__name">{{ $acc->name }}</span>
+                                        <span class="dz-rail-row__meta">
+                                            @if ($isFiltered)
+                                                Filtrando compras · limpar
+                                            @else
+                                                Fatura atual{{ $acc->credit_card_invoice_due_day ? ' · vence dia ' . $acc->credit_card_invoice_due_day : '' }}
+                                            @endif
+                                        </span>
+                                    </span>
+                                    <span class="dz-rail-row__value dz-privacy-blur">{{ $money($currentInvoice) }}</span>
+                                </a>
+                                @if ($hasLimit)
+                                    <div class="dz-rail-row__extra">
+                                        <div class="dz-rail-bar" role="img" aria-label="{{ $percentUsed }}% do limite usado"><span style="width: {{ $percentUsed }}%;"></span></div>
+                                        <span class="dz-rail-row__extra-text">Disponível <strong class="dz-privacy-blur">{{ $money($limitAvail) }}</strong> de <span class="dz-privacy-blur">{{ $money($limitTot) }}</span></span>
+                                    </div>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                    <footer class="dz-rail-card__foot">
+                        <a class="dz-rail-card__action ms-auto" href="{{ route('credit-card-statements.index') }}">Ver faturas</a>
+                    </footer>
+                </section>
+            @endif
+
+            @if($ccAccountsList->isEmpty() && $regAccountsList->isEmpty())
+                <section class="dz-rail-card dz-rail-card--empty">
+                    <p class="text-secondary mb-2">Nenhuma conta ou cartão cadastrado ainda.</p>
+                    <a href="{{ route('accounts.index') }}" class="dz-btn dz-btn-primary">+ Cadastrar Primeira Conta</a>
+                </section>
+            @endif
+
+            @if(count($cofrinhoRows ?? []) > 0)
+                <section class="dz-rail-card">
+                    <header class="dz-rail-card__head">
+                        <h3 class="dz-rail-card__title">Cofrinhos e metas</h3>
+                    </header>
+                    <ul class="dz-rail-list">
+                        @foreach ($cofrinhoRows as $row)
+                            @php
+                                $p = $row['project'];
+                                $isAsset = $row['is_asset'];
+                                $saved = (float) $row['saved'];
+                                $invested = (float) $row['invested'];
+                                $target = $row['target'] !== null ? (float) $row['target'] : null;
+                                $pct = $row['pct'];
+                            @endphp
+                            <li class="dz-rail-row">
+                                <a class="dz-rail-row__link" href="{{ route('cofrinhos.index') }}" title="Aportar ou ver detalhes">
+                                    <span class="dz-rail-row__glyph" aria-hidden="true">
+                                        @if($p->isBitcoin()) ₿ @elseif($p->asset_type === 'crypto') ⟠ @elseif($p->asset_type === 'stock') <x-dz-icon name="trend-up" /> @elseif($p->asset_type === 'fii') <x-dz-icon name="building" /> @else <x-dz-icon name="coin" /> @endif
+                                    </span>
+                                    <span class="dz-rail-row__main">
+                                        <span class="dz-rail-row__name">{{ $p->name }}</span>
+                                        <span class="dz-rail-row__meta">
+                                            @if ($isAsset)
+                                                {{ rtrim(rtrim(number_format((float) $p->asset_quantity, 8, ',', '.'), '0'), ',') ?: '0' }} {{ $p->assetUnitLabel() }} · investido <span class="dz-privacy-blur">{{ $money($invested) }}</span>
+                                            @elseif ($target !== null && $pct !== null)
+                                                {{ number_format($pct, 1, ',', '.') }}% de <span class="dz-privacy-blur">{{ $money($target) }}</span>
+                                            @else
+                                                Sem meta fixa
+                                            @endif
+                                        </span>
+                                    </span>
+                                    <span class="dz-rail-row__value dz-privacy-blur">{{ $money($saved) }}</span>
+                                </a>
+                                @if (! $isAsset && $target !== null && $pct !== null)
+                                    <div class="dz-rail-row__extra">
+                                        <div class="dz-rail-bar" role="img" aria-label="{{ number_format($pct, 0) }}% da meta"><span style="width: {{ $pct }}%;"></span></div>
+                                    </div>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                    <footer class="dz-rail-card__foot">
+                        <a class="dz-rail-card__action ms-auto" href="{{ route('cofrinhos.index') }}">Ver todos</a>
+                    </footer>
+                </section>
+            @endif
+        </aside>
     </div>
-
 
     @if (! empty($focusTransactionId))
         @push('scripts')

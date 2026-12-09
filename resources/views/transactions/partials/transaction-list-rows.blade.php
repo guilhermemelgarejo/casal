@@ -64,7 +64,7 @@
                     @if($sp->category)
                         <span
                             class="tx-category-chip"
-                            style="--tx-category-color: {{ $sp->category->color ?? '#94a3b8' }}"
+                            style="--tx-category-color: {{ $sp->category->color ?? '#8E9196' }}"
                             data-bs-toggle="tooltip"
                             data-bs-placement="top"
                             title="Valor: R$ {{ number_format((float) $sp->amount, 2, ',', '.') }}"
@@ -99,7 +99,7 @@
                             target="_blank"
                             rel="noopener noreferrer"
                             class="text-decoration-none d-inline-flex align-items-center gap-1"
-                            style="color: var(--dz-primary, #6366f1); font-weight: 500;"
+                            style="color: var(--dz-primary, #3B5F78); font-weight: 500;"
                             title="{{ $isInstallment ? 'Abrir 1ª fatura ('.$refLabel.') em nova aba' : 'Abrir fatura '.$refLabel.' em nova aba' }}"
                         >
                             <span>Fatura {{ $refLabel }}</span>
@@ -260,7 +260,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h10" /></svg>
             </div>
             <p class="fw-semibold text-body mb-1">{{ $emptyTitle ?? 'Nenhum lançamento neste período' }}</p>
-            <p class="tx-empty-state__hint small text-secondary mb-0 mx-auto">{!! $emptyHint ?? 'Ajuste mês, ano ou conta — ou registre com <strong class="fw-medium text-body">+ Receita</strong> ou <strong class="fw-medium text-body">+ Despesa</strong>.' !!}</p>
+            <p class="tx-empty-state__hint small text-secondary mb-0 mx-auto">{!! $emptyHint ?? 'Ajuste mês, ano ou conta — ou registre com o botão <strong class="fw-medium text-body">Novo</strong>.' !!}</p>
         </div>
     </div>
 @endforelse

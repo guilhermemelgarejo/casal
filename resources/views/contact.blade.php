@@ -6,13 +6,15 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="description" content="Entre em contato com o DuoZen.">
         <title>Contato - {{ config('app.name', 'DuoZen') }}</title>
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
         @include('layouts.partials.assets')
+        @include('layouts.partials.theme')
     </head>
-    <body class="bg-body-secondary contact-page">
+    <body class="dz-concept-body guest-sobrio contact-page">
         <div class="min-vh-100 d-flex flex-column">
-            <nav class="navbar navbar-expand-lg bg-body border-bottom shadow-sm contact-navbar">
+            <nav class="navbar navbar-expand-lg bg-body border-bottom contact-navbar">
                 <div class="container py-0">
                     <a class="navbar-brand mb-0 d-inline-flex align-items-center" href="{{ url('/') }}">
                         <img

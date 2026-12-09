@@ -53,7 +53,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Despesas Previstas</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--danger">
-                        🔴
+                        <span class="dz-dot dz-dot--danger" aria-hidden="true"></span>
                     </div>
                 </div>
                 <div>
@@ -71,7 +71,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Receitas Previstas</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--success">
-                        🟢
+                        <span class="dz-dot dz-dot--success" aria-hidden="true"></span>
                     </div>
                 </div>
                 <div>
@@ -89,7 +89,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Modelos Recorrentes</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--primary">
-                        🔁
+                        <x-dz-icon name="repeat" />
                     </div>
                 </div>
                 <div>
@@ -107,7 +107,7 @@
                 <div class="dz-kpi-card__head">
                     <span class="dz-kpi-card__label">Lembretes Pendentes</span>
                     <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--warning">
-                        🔔
+                        <x-dz-icon name="bell" />
                     </div>
                 </div>
                 <div>

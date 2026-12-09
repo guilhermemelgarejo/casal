@@ -38,7 +38,7 @@
                 <div class="modal-header align-items-start pb-2" style="border-bottom: 1px solid var(--dz-border-subtle); border-top: 4px solid {{ $accentColor }};">
                     <div>
                         <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
-                            <span style="font-size: 1.25rem;">🎯</span>
+                            <span style="font-size: 1.25rem;"><x-dz-icon name="target" /></span>
                             <h2 class="modal-title h5 fw-bold mb-0" id="modalDailyBudgetForecastLabel" style="color: var(--dz-text-title);">
                                 Composição do Orçamento Diário
                             </h2>
@@ -65,7 +65,7 @@
                                  style="background: var(--dz-bg-subtle, rgba(0,0,0,0.02)); border: 1px solid var(--dz-border-subtle); cursor: pointer; transition: var(--dz-transition);">
                                 <div class="d-flex align-items-center justify-content-between mb-1">
                                     <div class="d-flex align-items-center gap-1 text-success small fw-bold">
-                                        <span>🟢</span>
+                                        <span><span class="dz-dot dz-dot--success" aria-hidden="true"></span></span>
                                         <span>Receita Prevista</span>
                                     </div>
                                     <span style="font-size: 0.7rem; opacity: 0.6;">▾</span>
@@ -91,7 +91,7 @@
                                  style="background: var(--dz-bg-subtle, rgba(0,0,0,0.02)); border: 1px solid var(--dz-border-subtle); cursor: pointer; transition: var(--dz-transition);">
                                 <div class="d-flex align-items-center justify-content-between mb-1">
                                     <div class="d-flex align-items-center gap-1 text-danger small fw-bold">
-                                        <span>💳</span>
+                                        <span><x-dz-icon name="card" /></span>
                                         <span>Faturas Cartão</span>
                                     </div>
                                     <span style="font-size: 0.7rem; opacity: 0.6;">▾</span>
@@ -113,7 +113,7 @@
                                  style="background: var(--dz-bg-subtle, rgba(0,0,0,0.02)); border: 1px solid var(--dz-border-subtle); cursor: pointer; transition: var(--dz-transition);">
                                 <div class="d-flex align-items-center justify-content-between mb-1">
                                     <div class="d-flex align-items-center gap-1 text-warning-emphasis small fw-bold">
-                                        <span>🔄</span>
+                                        <span><x-dz-icon name="repeat" /></span>
                                         <span>Recorrentes</span>
                                     </div>
                                     <span style="font-size: 0.7rem; opacity: 0.6;">▾</span>
@@ -135,7 +135,7 @@
                                  style="background: var(--dz-bg-subtle, rgba(0,0,0,0.02)); border: 1px solid var(--dz-border-subtle); cursor: pointer; transition: var(--dz-transition);">
                                 <div class="d-flex align-items-center justify-content-between mb-1">
                                     <div class="d-flex align-items-center gap-1 text-danger-emphasis small fw-bold">
-                                        <span>📑</span>
+                                        <span><x-dz-icon name="document" /></span>
                                         <span>Dívidas</span>
                                     </div>
                                     <span style="font-size: 0.7rem; opacity: 0.6;">▾</span>
@@ -170,11 +170,11 @@
 
                         @if ($status === 'deficit')
                             <div class="alert alert-danger p-2 px-3 mt-2 mb-0 rounded-2 small fw-semibold">
-                                ⚠️ Atenção: Gastos já contratados superam a receita prevista para {{ ucfirst($forecast['target_month_label']) }} em <strong class="dz-privacy-blur">{{ $money(abs($forecast['free_amount'])) }}</strong>.
+                                <x-dz-icon name="alert" /> Atenção: Gastos já contratados superam a receita prevista para {{ ucfirst($forecast['target_month_label']) }} em <strong class="dz-privacy-blur">{{ $money(abs($forecast['free_amount'])) }}</strong>.
                             </div>
                         @elseif (! $forecast['has_planned_income_configured'])
                             <div class="alert alert-warning p-2 px-3 mt-2 mb-0 rounded-2 small fw-semibold">
-                                ℹ️ Renda planejada não informada. <a href="{{ route('categories.index') }}#orcamento" class="text-decoration-underline" style="color: inherit;">Configurar renda mensal ↗</a>
+                                <x-dz-icon name="info" /> Renda planejada não informada. <a href="{{ route('categories.index') }}#orcamento" class="text-decoration-underline" style="color: inherit;">Configurar renda mensal <x-dz-icon name="chevron" class="dz-link-chevron" /></a>
                             </div>
                         @endif
 
@@ -208,7 +208,7 @@
                                         aria-controls="collapseInvoices"
                                         style="background: var(--dz-bg-subtle, rgba(0,0,0,0.02)); color: var(--dz-text-title); font-size: 0.88rem; box-shadow: none;">
                                     <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
-                                        <span>💳</span>
+                                        <span><x-dz-icon name="card" /></span>
                                         <span class="text-truncate">Faturas de Cartão de Crédito</span>
                                         <span class="badge rounded-pill bg-light text-secondary border ms-1 flex-shrink-0" style="font-size: 0.68rem; font-weight: 600;">
                                             {{ $forecast['card_invoices_count'] }} fatura(s)
@@ -223,7 +223,7 @@
                                 <div class="accordion-body p-3 pt-2">
                                     <div class="d-flex justify-content-between align-items-center pb-2 mb-1 border-bottom border-light-subtle">
                                         <span class="small text-secondary" style="font-size: 0.72rem;">Compras e parcelas que fecham no próximo mês</span>
-                                        <a href="{{ route('credit-card-statements.index') }}" style="font-size: 0.72rem; color: var(--dz-primary); text-decoration: none; font-weight: 700;">Ver faturas ↗</a>
+                                        <a href="{{ route('credit-card-statements.index') }}" style="font-size: 0.72rem; color: var(--dz-primary); text-decoration: none; font-weight: 700;">Ver faturas <x-dz-icon name="chevron" class="dz-link-chevron" /></a>
                                     </div>
                                     @if (empty($forecast['card_invoices_items']))
                                         <div class="py-2 text-secondary small">Nenhuma fatura com compras para o próximo mês.</div>
@@ -235,7 +235,7 @@
                                                         <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: {{ $cardItem['account_color'] }};"></span>
                                                         <strong class="text-body">{{ $cardItem['account_name'] }}</strong>
                                                         <a href="{{ route('credit-card-statements.index', ['account_id' => $cardItem['account_id']]) }}" class="small text-decoration-none ms-2" style="color: var(--dz-primary); font-size: 0.72rem;">
-                                                            Ver fatura ↗
+                                                            Ver fatura <x-dz-icon name="chevron" class="dz-link-chevron" />
                                                         </a>
                                                     </div>
                                                     <strong class="dz-privacy-blur text-danger">- {{ $money($cardItem['amount']) }}</strong>
@@ -258,7 +258,7 @@
                                         aria-controls="collapseRecurring"
                                         style="background: var(--dz-bg-subtle, rgba(0,0,0,0.02)); color: var(--dz-text-title); font-size: 0.88rem; box-shadow: none;">
                                     <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
-                                        <span>🔄</span>
+                                        <span><x-dz-icon name="repeat" /></span>
                                         <span class="text-truncate">Despesas Recorrentes Contratadas</span>
                                         <span class="badge rounded-pill bg-light text-secondary border ms-1 flex-shrink-0" style="font-size: 0.68rem; font-weight: 600;">
                                             {{ $forecast['recurring_expenses_count'] }} modelo(s)
@@ -273,7 +273,7 @@
                                 <div class="accordion-body p-3 pt-2">
                                     <div class="d-flex justify-content-between align-items-center pb-2 mb-1 border-bottom border-light-subtle">
                                         <span class="small text-secondary" style="font-size: 0.72rem;">Compromissos fixos mensais previstos</span>
-                                        <a href="{{ route('recurring-transactions.index') }}" style="font-size: 0.72rem; color: var(--dz-primary); text-decoration: none; font-weight: 700;">Gerenciar recorrentes ↗</a>
+                                        <a href="{{ route('recurring-transactions.index') }}" style="font-size: 0.72rem; color: var(--dz-primary); text-decoration: none; font-weight: 700;">Gerenciar recorrentes <x-dz-icon name="chevron" class="dz-link-chevron" /></a>
                                     </div>
                                     @if (empty($forecast['recurring_expenses_items']))
                                         <div class="py-2 text-secondary small">Nenhuma despesa recorrente cadastrada.</div>
@@ -310,7 +310,7 @@
                                         aria-controls="collapseDebts"
                                         style="background: var(--dz-bg-subtle, rgba(0,0,0,0.02)); color: var(--dz-text-title); font-size: 0.88rem; box-shadow: none;">
                                     <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
-                                        <span>📑</span>
+                                        <span><x-dz-icon name="document" /></span>
                                         <span class="text-truncate">Parcelas de Dívidas & Empréstimos</span>
                                         <span class="badge rounded-pill bg-light text-secondary border ms-1 flex-shrink-0" style="font-size: 0.68rem; font-weight: 600;">
                                             {{ $forecast['debt_installments_count'] }} parcela(s)
@@ -325,7 +325,7 @@
                                 <div class="accordion-body p-3 pt-2">
                                     <div class="d-flex justify-content-between align-items-center pb-2 mb-1 border-bottom border-light-subtle">
                                         <span class="small text-secondary" style="font-size: 0.72rem;">Boletos e parcelas com vencimento no próximo mês</span>
-                                        <a href="{{ route('debts.index', ['tab' => 'agenda']) }}" style="font-size: 0.72rem; color: var(--dz-primary); text-decoration: none; font-weight: 700;">Ver agenda ↗</a>
+                                        <a href="{{ route('debts.index', ['tab' => 'agenda']) }}" style="font-size: 0.72rem; color: var(--dz-primary); text-decoration: none; font-weight: 700;">Ver agenda <x-dz-icon name="chevron" class="dz-link-chevron" /></a>
                                     </div>
                                     @if (empty($forecast['debt_installments_items']))
                                         <div class="py-2 text-secondary small">Nenhuma parcela de dívida prevista para o próximo mês.</div>
@@ -360,7 +360,7 @@
                                         aria-controls="collapseIncome"
                                         style="background: var(--dz-bg-subtle, rgba(0,0,0,0.02)); color: var(--dz-text-title); font-size: 0.88rem; box-shadow: none;">
                                     <div class="d-flex align-items-center gap-2 flex-grow-1 min-w-0">
-                                        <span>🟢</span>
+                                        <span><span class="dz-dot dz-dot--success" aria-hidden="true"></span></span>
                                         <span class="text-truncate">Receitas Previstas (Entradas)</span>
                                         <span class="badge rounded-pill bg-light text-secondary border ms-1 flex-shrink-0" style="font-size: 0.68rem; font-weight: 600;">
                                             {{ $totalIncomeItemsCount }} entrada(s)
@@ -375,13 +375,13 @@
                                 <div class="accordion-body p-3 pt-2">
                                     <div class="d-flex justify-content-between align-items-center pb-2 mb-1 border-bottom border-light-subtle">
                                         <span class="small text-secondary" style="font-size: 0.72rem;">Renda planejada mensal e receitas recorrentes ativas</span>
-                                        <a href="{{ route('recurring-transactions.index') }}" style="font-size: 0.72rem; color: var(--dz-primary); text-decoration: none; font-weight: 700;">Gerenciar receitas ↗</a>
+                                        <a href="{{ route('recurring-transactions.index') }}" style="font-size: 0.72rem; color: var(--dz-primary); text-decoration: none; font-weight: 700;">Gerenciar receitas <x-dz-icon name="chevron" class="dz-link-chevron" /></a>
                                     </div>
                                     @php
                                         $allIncomeEntries = [];
                                         if ((float) ($forecast['base_planned_income'] ?? 0) > 0) {
                                             $allIncomeEntries[] = [
-                                                'icon' => '💼',
+                                                'icon' => 'briefcase',
                                                 'title' => 'Renda Mensal Planejada',
                                                 'subtitle' => '(salário base do casal)',
                                                 'badge' => null,
@@ -390,7 +390,7 @@
                                         }
                                         foreach ($forecast['recurring_incomes_items'] as $recInc) {
                                             $allIncomeEntries[] = [
-                                                'icon' => '🟢',
+                                                'icon' => 'dot',
                                                 'title' => $recInc['description'],
                                                 'subtitle' => null,
                                                 'badge' => $recInc['day_of_month'] ? 'dia ' . $recInc['day_of_month'] : null,
@@ -403,7 +403,11 @@
                                         @foreach ($allIncomeEntries as $incItem)
                                             <li class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center border-bottom border-light-subtle" style="background: transparent;">
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <span style="font-size: 0.95rem;">{{ $incItem['icon'] }}</span>
+                                                    @if ($incItem['icon'] === 'dot')
+                                                        <span class="dz-dot dz-dot--success" aria-hidden="true"></span>
+                                                    @else
+                                                        <x-dz-icon :name="$incItem['icon']" class="text-secondary" />
+                                                    @endif
                                                     <span class="fw-semibold text-body">{{ $incItem['title'] }}</span>
                                                     @if ($incItem['badge'])
                                                         <span class="badge rounded-pill bg-light text-secondary border ms-1" style="font-size: 0.65rem;">{{ $incItem['badge'] }}</span>

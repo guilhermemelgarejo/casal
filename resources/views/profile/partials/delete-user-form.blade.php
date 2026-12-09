@@ -1,4 +1,4 @@
-<div class="dz-card p-3 p-sm-4 h-100 d-flex flex-column" style="border-color: rgba(239, 68, 68, 0.25);">
+<div class="dz-card p-3 p-sm-4 h-100 d-flex flex-column" style="border-color: rgba(159, 45, 45, 0.25);">
     <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
         <div>
             <span class="dz-kpi-card__label d-block mb-1 text-danger" style="font-size: 0.72rem; letter-spacing: 0.05em;">Zona de Risco</span>
@@ -6,11 +6,11 @@
             <p class="small text-secondary mb-0" style="font-size: 0.82rem;">Excluir a conta remove seu perfil de forma permanente. Os lançamentos e saldos compartilhados do casal são preservados.</p>
         </div>
         <div class="dz-kpi-card__icon-box dz-kpi-card__icon-box--danger flex-shrink-0" style="width: 38px; height: 38px; border-radius: var(--dz-radius-md); font-size: 1.1rem;">
-            ⚠️
+            <x-dz-icon name="alert" />
         </div>
     </div>
 
-    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3 p-3 rounded-3" style="background: var(--dz-danger-subtle, rgba(239, 68, 68, 0.08)); border: 1px dashed rgba(239, 68, 68, 0.25);">
+    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3 p-3 rounded-3" style="background: var(--dz-danger-subtle, rgba(159, 45, 45, 0.08)); border: 1px dashed rgba(159, 45, 45, 0.25);">
         <p class="small text-secondary mb-0" style="font-size: 0.82rem; line-height: 1.4;">
             Antes de excluir, confirme se não há pendências no casal ou assinatura.
         </p>
