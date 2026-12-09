@@ -39,19 +39,6 @@
                 </div>
 
                 <div class="accounts-modern-card__actions d-flex align-items-center gap-1 flex-shrink-0">
-                    @if($yields)
-                        <button
-                            type="button"
-                            class="btn btn-sm btn-success rounded-pill px-2.5 py-1 fw-semibold shadow-sm d-inline-flex align-items-center gap-1 text-white me-1"
-                            style="font-size: 0.75rem;"
-                            title="Lançar rendimento/juros nesta conta"
-                            data-bs-toggle="modal"
-                            data-bs-target="#modalAccountYield{{ $account->id }}"
-                        >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                            Rendimento
-                        </button>
-                    @endif
                     <button
                         type="button"
                         class="btn btn-sm rounded-circle accounts-action-btn"
@@ -121,6 +108,17 @@
                         R$ {{ number_format($accBal, 2, ',', '.') }}
                     </div>
                 </div>
+                @if($yields)
+                    <button
+                        type="button"
+                        class="dz-btn dz-btn-outline accounts-yield-btn mb-3"
+                        title="Lançar rendimento/juros nesta conta"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalAccountYield{{ $account->id }}"
+                    >
+                        <x-dz-icon name="plus" /> Lançar rendimento
+                    </button>
+                @endif
             @endif
         </div>
 

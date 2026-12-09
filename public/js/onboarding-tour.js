@@ -100,12 +100,21 @@
             });
     }
 
+    /** Primeiro elemento visível que casa com o seletor (ex.: botão "Novo" no desktop ou "+" no celular). */
+    function findTarget(selector) {
+        if (!selector) {
+            return null;
+        }
+        const all = Array.from(document.querySelectorAll(selector));
+        return all.find((node) => node.getClientRects().length > 0) || all[0] || null;
+    }
+
     function layout() {
         if (!panel) {
             return;
         }
 
-        const el = step.selector ? document.querySelector(step.selector) : null;
+        const el = findTarget(step.selector);
         const pad = 8;
         const gap = 14;
 
@@ -244,7 +253,7 @@
         window.addEventListener('keydown', keyHandler);
 
         // Scroll e Layout inicial
-        const target = step.selector ? document.querySelector(step.selector) : null;
+        const target = findTarget(step.selector);
         if (target) {
             try {
                 target.scrollIntoView({ block: 'center', behavior: 'smooth' });

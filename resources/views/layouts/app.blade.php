@@ -221,7 +221,7 @@
                 <span>Lançamentos</span>
             </a>
             @if(Auth::check() && Auth::user()->couple_id)
-                <div class="dropup dz-bottom-nav__add-wrap">
+                <div class="dropup dz-bottom-nav__add-wrap" id="onboarding-tx-actions-mobile">
                     <button type="button" class="dz-bottom-nav__add" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Novo lançamento">
                         <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7H5"/></svg>
                     </button>
@@ -298,7 +298,7 @@
                         'total' => 4,
                         'route' => 'dashboard',
                         'whenQuery' => ['onboarding' => 'tx'],
-                        'selector' => '#onboarding-tx-actions',
+                        'selector' => '#onboarding-tx-actions, #onboarding-tx-actions-mobile',
                         'title' => 'Primeiro lançamento',
                         'body' => 'Use o botão Novo para registrar uma receita ou despesa. Escolham conta, categorias e valores — o painel e o orçamento atualizam a partir daqui.',
                         'prevUrl' => route('categories.index'),

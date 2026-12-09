@@ -3154,3 +3154,103 @@ body.modal-open {
 }
 
 .dz-user-link { padding: 0.3rem 0.4rem !important; }
+
+/* ==========================================================================
+   27. Correções no celular
+   ========================================================================== */
+
+/* Barra superior não pode cortar o menu do botão "Novo" */
+.dz-demo-bar,
+.dz-demo-bar__inner {
+    overflow: visible !important;
+}
+
+/* "+" da barra inferior: encaixado na barra, sem flutuar */
+.dz-bottom-nav__add {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    transform: none;
+    box-shadow: 0 1px 2px rgba(10, 10, 11, 0.2);
+}
+
+.dz-bottom-nav__add:active { transform: scale(0.96); }
+
+/* Indicadores: rótulo pode quebrar em vez de ser cortado quando não cabe */
+.dz-main .dz-kpi-grid .dz-kpi-card__label {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.3;
+}
+
+.dz-main .dz-kpi-grid .dz-kpi-card__head { align-items: flex-start !important; }
+
+/* Chevron do link no cabeçalho (ex.: "Ver Casal") com o tamanho certo */
+.dz-topbar__right .dz-btn .dz-link-chevron {
+    width: 0.8em !important;
+    height: 0.8em !important;
+}
+
+@media (max-width: 767.98px) {
+    /* Cabeçalhos de card com título + botão: o botão desce quando não cabe */
+    .dz-concept-body .dz-card > .d-flex.justify-content-between,
+    .dz-concept-body .dz-section-head,
+    .dz-concept-body section.dz-card > .d-flex.justify-content-between {
+        flex-wrap: wrap !important;
+        row-gap: 0.6rem !important;
+        column-gap: 0.75rem !important;
+        align-items: center !important;
+    }
+
+    .dz-concept-body .dz-card > .d-flex.justify-content-between > :first-child,
+    .dz-concept-body .dz-section-head > :first-child {
+        flex: 1 1 auto;
+        min-width: min(100%, 12rem);
+    }
+
+    .dz-concept-body .dz-card > .d-flex.justify-content-between > :last-child:not(:first-child) .btn,
+    .dz-concept-body .dz-card > .d-flex.justify-content-between > .btn:last-child,
+    .dz-concept-body .dz-card > .d-flex.justify-content-between > .dz-btn:last-child,
+    .dz-concept-body .dz-section-head > .dz-btn:last-child {
+        white-space: nowrap;
+    }
+
+    /* "Últimos lançamentos": botão em linha própria, largura total */
+    .dz-dash-main #lancamentos > .dz-section-head > .dz-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Menu "Novo": texto sempre alinhado à esquerda (a barra superior centraliza no celular) */
+.dz-new-menu,
+.dz-new-menu .dropdown-item { text-align: left !important; }
+.dz-new-menu .dropdown-item > span:last-child { min-width: 0; }
+
+/* Cards de cofrinho: título encolhe para os ícones de ação caberem */
+.cofrinhos-project-card__top > :first-child {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.cofrinhos-project-card__top > .flex-shrink-0 { gap: 0.15rem !important; }
+
+/* No celular o "+" da barra inferior substitui o botão "Novo" do topo */
+@media (max-width: 991.98px) {
+    .dz-demo-bar #onboarding-tx-actions,
+    .dz-demo-bar #onboarding-tx-actions + .dz-bar-sep {
+        display: none !important;
+    }
+}
+
+/* Contas: "Lançar rendimento" abaixo do saldo; largura total no celular */
+.accounts-yield-btn { height: 32px; font-size: 0.8rem !important; }
+
+@media (max-width: 575.98px) {
+    .accounts-yield-btn { width: 100%; justify-content: center; }
+}
+
+/* Cabeçalho do card de conta: nome encolhe, ícones de ação sempre visíveis */
+.accounts-modern-card__actions { flex-shrink: 0; }
+.accounts-modern-card .min-w-0 { min-width: 0; }
