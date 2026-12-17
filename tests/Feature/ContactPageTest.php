@@ -6,6 +6,7 @@ use App\Mail\ContactMessageMail;
 use App\Models\Couple;
 use App\Models\User;
 use Tests\Support\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
@@ -71,5 +72,79 @@ class ContactPageTest extends TestCase
                 && $mail->user?->is($user)
                 && $mail->couple?->is($couple);
         });
+    }
+
+    private function configurarTurnstile(): void
+    {
+        config(['services.turnstile.site_key' => 'site-key-teste', 'services.turnstile.secret_key' => 'secret-teste']);
+    }
+
+    private function dadosContato(array $extra = []): array
+    {
+        return [
+            'name' => 'Visitante Teste',
+            'email' => 'visitante@example.com',
+            'subject' => 'Dúvida',
+            'message' => 'Gostaria de saber mais sobre o funcionamento do DuoZen.',
+        ] + $extra;
+    }
+
+    public function test_pagina_sem_chaves_nao_carrega_turnstile(): void
+    {
+        config(['services.turnstile.site_key' => null, 'services.turnstile.secret_key' => null]);
+
+        $this->get(route('contact.show'))
+            ->assertOk()
+            ->assertDontSee('challenges.cloudflare.com', false);
+    }
+
+    public function test_pagina_com_chaves_exibe_turnstile(): void
+    {
+        $this->configurarTurnstile();
+
+        $this->get(route('contact.show'))
+            ->assertOk()
+            ->assertSee('challenges.cloudflare.com/turnstile/v0/api.js', false)
+            ->assertSee('data-sitekey="site-key-teste"', false);
+    }
+
+    public function test_envio_sem_token_do_turnstile_e_recusado(): void
+    {
+        Mail::fake();
+        Http::fake();
+        $this->configurarTurnstile();
+
+        $this->from(route('contact.show'))->post(route('contact.send'), $this->dadosContato())
+            ->assertRedirect(route('contact.show'))
+            ->assertSessionHasErrors('cf-turnstile-response');
+
+        Http::assertNothingSent();
+        Mail::assertNothingSent();
+    }
+
+    public function test_envio_com_token_invalido_e_recusado(): void
+    {
+        Mail::fake();
+        Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => false, 'error-codes' => ['invalid-input-response']])]);
+        $this->configurarTurnstile();
+
+        $this->from(route('contact.show'))->post(route('contact.send'), $this->dadosContato(['cf-turnstile-response' => 'token-ruim']))
+            ->assertSessionHasErrors('cf-turnstile-response');
+
+        Mail::assertNothingSent();
+    }
+
+    public function test_envio_com_token_valido_envia_mensagem(): void
+    {
+        Mail::fake();
+        Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+        $this->configurarTurnstile();
+
+        $this->post(route('contact.send'), $this->dadosContato(['cf-turnstile-response' => 'token-bom']))
+            ->assertRedirect(route('contact.show'))
+            ->assertSessionHas('success');
+
+        Http::assertSent(fn ($request) => $request['secret'] === 'secret-teste' && $request['response'] === 'token-bom');
+        Mail::assertSent(ContactMessageMail::class);
     }
 }
