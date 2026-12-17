@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\InvitationMail;
+use App\Models\Couple;
 use App\Models\CouplePlannedIncome;
 use App\Services\CoupleMembershipService;
 use App\Support\Billing;
@@ -103,6 +104,24 @@ class CoupleController extends Controller
             'name' => 'required|string|max:255',
             'monthly_income' => 'nullable|numeric|min:0',
             'spending_alert_threshold' => 'required|numeric|min:0|max:100',
+            'budget_alert_emails' => [
+                'nullable', 'string', 'max:1000',
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    $emails = Couple::parseEmailList((string) $value);
+                    if (count($emails) > 10) {
+                        $fail('Use no máximo 10 e-mails para os avisos.');
+
+                        return;
+                    }
+                    foreach ($emails as $email) {
+                        if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                            $fail("E-mail inválido para os avisos: {$email}");
+
+                            return;
+                        }
+                    }
+                },
+            ],
         ]);
 
         $user = Auth::user();
@@ -113,11 +132,16 @@ class CoupleController extends Controller
         }
 
         $oldIncome = $couple->monthly_income;
-        $couple->update([
+        $data = [
             'name' => $request->name,
             'monthly_income' => $request->monthly_income,
             'spending_alert_threshold' => $request->spending_alert_threshold,
-        ]);
+        ];
+        if (Couple::supportsBudgetAlertEmails() && $request->has('budget_alert_emails')) {
+            $emails = Couple::parseEmailList($request->input('budget_alert_emails'));
+            $data['budget_alert_emails'] = $emails === [] ? null : implode(', ', $emails);
+        }
+        $couple->update($data);
 
         $newIncome = $couple->fresh()->monthly_income;
         $oldF = $oldIncome === null ? null : (float) $oldIncome;

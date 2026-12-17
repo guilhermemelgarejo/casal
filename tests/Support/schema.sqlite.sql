@@ -3,6 +3,7 @@ CREATE TABLE couples (
  id INTEGER PRIMARY KEY AUTOINCREMENT, name VARCHAR NOT NULL, invite_code VARCHAR NOT NULL UNIQUE,
  billing_owner_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
  monthly_income DECIMAL(15,2) NOT NULL DEFAULT 0, spending_alert_threshold DECIMAL(5,2) NOT NULL DEFAULT 80,
+ budget_alert_emails TEXT,
  created_at DATETIME, updated_at DATETIME
 );
 CREATE TABLE users (

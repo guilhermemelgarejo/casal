@@ -25,3 +25,9 @@ Schedule::call(function () {
         ]);
     }
 })->dailyAt('03:00')->name('db:backup-drive');
+
+Schedule::command('budgets:send-alerts')
+    ->hourlyAt(5)
+    ->between('8:00', '21:00')
+    ->withoutOverlapping()
+    ->name('budgets:send-alerts');

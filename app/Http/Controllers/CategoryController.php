@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Budget;
 use App\Models\Category;
 use App\Models\TransactionCategorySplit;
 use Illuminate\Http\Request;
@@ -20,9 +21,7 @@ class CategoryController extends Controller
         $categoriesIncome = $categoriesActive->where('type', 'income')->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)->values();
         $categoriesExpense = $categoriesActive->where('type', 'expense')->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)->values();
 
-        $budgets = $couple->budgets()
-            ->where('month', date('m'))
-            ->where('year', date('Y'))
+        $budgets = Budget::effectiveQuery((int) $couple->id, (int) date('Y'), (int) date('m'))
             ->whereHas('category', fn ($q) => $q->where('is_active', true)->excludingCreditCardInvoicePayment()->excludingInternalTransferCategories())
             ->get();
         $spentByCategory = TransactionCategorySplit::query()

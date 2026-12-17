@@ -735,6 +735,15 @@
                                 <p class="form-text mb-0">Aviso no painel quando os gastos atingirem essa porcentagem da renda mensal.</p>
                                 <x-input-error :messages="$errors->get('spending_alert_threshold')" class="mt-2" />
                             </div>
+
+                            @if (\App\Models\Couple::supportsBudgetAlertEmails())
+                                <div class="couple-settings-modal__field">
+                                    <x-input-label for="budget_alert_emails" value="E-mails para avisos de orçamento" />
+                                    <x-text-input id="budget_alert_emails" name="budget_alert_emails" type="text" inputmode="email" autocomplete="off" class="mt-1 rounded-3" value="{{ old('budget_alert_emails', $couple->budget_alert_emails) }}" placeholder="voce@exemplo.com, outra@exemplo.com" />
+                                    <p class="form-text mb-0">Separe por vírgula. Recebem um e-mail quando uma categoria chega a {{ implode('% ou ', \App\Support\BudgetAlerts::thresholds()) }}% do orçamento. Em branco, vão para os membros com e-mail confirmado.</p>
+                                    <x-input-error :messages="$errors->get('budget_alert_emails')" class="mt-2" />
+                                </div>
+                            @endif
                         </div>
                     </div>
 

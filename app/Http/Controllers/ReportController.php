@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Account;
+use App\Models\Budget;
 use App\Models\CreditCardStatement;
 use App\Models\FinancialProjectEntry;
 use App\Models\RecurringTransaction;
@@ -44,10 +45,8 @@ class ReportController extends Controller
             ? round(($totalExpense / $plannedIncomeResolved) * 100, 2)
             : 0.0;
 
-        $budgets = $couple->budgets()
+        $budgets = Budget::effectiveQuery((int) $couple->id, (int) $year, (int) $month)
             ->with('category')
-            ->where('month', $month)
-            ->where('year', $year)
             ->whereHas('category', fn ($q) => $q->excludingCreditCardInvoicePayment()->excludingInternalTransferCategories())
             ->get();
 
@@ -303,9 +302,7 @@ class ReportController extends Controller
             $year = (int) $monthAnchor->year;
             $plannedIncome = (float) $couple->resolvePlannedMonthlyIncomeForMonth($year, $month);
 
-            $budgetTotal = (float) $couple->budgets()
-                ->where('month', $month)
-                ->where('year', $year)
+            $budgetTotal = (float) Budget::effectiveQuery((int) $couple->id, $year, $month)
                 ->whereHas('category', fn ($q) => $q->excludingCreditCardInvoicePayment()->excludingInternalTransferCategories())
                 ->sum('amount');
 

@@ -8,6 +8,7 @@ use App\Models\CouplePlannedIncome;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class BudgetController extends Controller
 {
@@ -39,6 +40,12 @@ class BudgetController extends Controller
                 ])
                 ->withInput();
         }
+
+        $coupleId = (int) Auth::user()->couple_id;
+        $year = (int) date('Y');
+        $month = (int) date('m');
+
+        DB::transaction(fn () => Budget::materializeForMonth($coupleId, $year, $month));
 
         if ((float) $request->amount <= 0) {
             Budget::where([

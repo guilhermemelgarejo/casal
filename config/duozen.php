@@ -118,4 +118,22 @@ return [
             'Facebook' => env('DUOZEN_SOCIAL_FACEBOOK_URL'),
         ], fn ($url) => is_string($url) && str_starts_with($url, 'https://')),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Alertas de orçamento por e-mail
+    |--------------------------------------------------------------------------
+    |
+    | O comando budgets:send-alerts roda de hora em hora (08h-21h) e manda um
+    | único e-mail por pessoa com as categorias que cruzaram estas faixas.
+    | Cada faixa é avisada uma vez por categoria e mês. Só recebe quem tem o
+    | e-mail confirmado.
+    |
+    */
+    'budget_alerts' => [
+        'enabled' => (bool) env('DUOZEN_BUDGET_ALERTS', true),
+        'thresholds' => array_values(array_filter(array_map(
+            'intval', explode(',', (string) env('DUOZEN_BUDGET_ALERT_THRESHOLDS', '80,100'))
+        ))),
+    ],
 ];
