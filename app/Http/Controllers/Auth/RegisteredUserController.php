@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Rules\Turnstile;
 use App\Services\CoupleMembershipService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -32,12 +33,14 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request, CoupleMembershipService $memberships): RedirectResponse
     {
+        [$captchaRules, $captchaMessages] = Turnstile::rules($request->ip());
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'not_regex:/@users\\.duozen\\.invalid$/i', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'invite_code' => ['nullable', 'string', 'exists:couples,invite_code'],
-        ]);
+        ] + $captchaRules, $captchaMessages);
 
         $user = DB::transaction(function () use ($request, $memberships) {
             $user = User::create([

@@ -156,14 +156,7 @@
                                                 @enderror
                                             </div>
 
-                                            @if($turnstileSiteKey)
-                                                <div>
-                                                    <div class="cf-turnstile" data-sitekey="{{ $turnstileSiteKey }}" data-language="pt-br" data-theme="auto"></div>
-                                                    @error('cf-turnstile-response')
-                                                        <div class="invalid-feedback d-block">{{ $message }}</div>
-                                                    @enderror
-                                                </div>
-                                            @endif
+                                            @include('partials.turnstile')
 
                                             <div class="d-flex flex-column flex-sm-row gap-2 align-items-sm-center justify-content-between pt-2">
                                                 <p class="small text-secondary mb-0">Normalmente respondo pelo e-mail informado no formulário.</p>
@@ -186,8 +179,5 @@
             </footer>
         </div>
         @include('layouts.partials.scripts')
-        @if($turnstileSiteKey)
-            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-        @endif
     </body>
 </html>

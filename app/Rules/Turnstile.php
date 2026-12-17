@@ -20,6 +20,23 @@ class Turnstile implements ValidationRule
         return filled(config('services.turnstile.site_key')) && filled(config('services.turnstile.secret_key'));
     }
 
+    /**
+     * Regras e mensagens do campo do widget; vazias quando o captcha está desligado.
+     *
+     * @return array{0: array<string, mixed>, 1: array<string, string>}
+     */
+    public static function rules(?string $ip): array
+    {
+        if (! self::enabled()) {
+            return [[], []];
+        }
+
+        return [
+            ['cf-turnstile-response' => ['required', new self($ip)]],
+            ['cf-turnstile-response.required' => 'Confirme que você não é um robô.'],
+        ];
+    }
+
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (! is_string($value) || $value === '') {

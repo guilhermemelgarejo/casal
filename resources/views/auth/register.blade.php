@@ -38,6 +38,8 @@
             @include('partials.subscription-public-info', ['compact' => true])
         </div>
 
+        @include('partials.turnstile', ['class' => 'mt-3'])
+
         <p class="small text-secondary mt-3 mb-0">
             Ao clicar em Cadastrar, você declara ter 18 anos ou mais e concorda com os
             <a href="{{ route('legal.terms') }}" target="_blank" rel="noopener">Termos e Condições de Uso</a>

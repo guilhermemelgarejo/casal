@@ -18,22 +18,19 @@ class ContactController extends Controller
         return view('contact', [
             'user' => $user,
             'couple' => $user?->couple,
-            'turnstileSiteKey' => Turnstile::enabled() ? config('services.turnstile.site_key') : null,
         ]);
     }
 
     public function send(Request $request)
     {
+        [$captchaRules, $captchaMessages] = Turnstile::rules($request->ip());
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:255'],
             'subject' => ['nullable', 'string', 'max:120'],
             'message' => ['required', 'string', 'min:10', 'max:5000'],
-        ] + (Turnstile::enabled() ? [
-            'cf-turnstile-response' => ['required', new Turnstile($request->ip())],
-        ] : []), [
-            'cf-turnstile-response.required' => 'Confirme que você não é um robô.',
-        ]);
+        ] + $captchaRules, $captchaMessages);
 
         $user = $request->user();
 
