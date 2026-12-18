@@ -17,17 +17,30 @@ Schedule::call(function () {
         if ($exitCode === 0) {
             Log::info('[Backup Schedule] Rotina db:backup-drive concluída com sucesso.', ['output' => $output]);
         } else {
-            Log::error('[Backup Schedule] Rotina db:backup-drive falhou com código: ' . $exitCode, ['output' => $output]);
+            Log::error('[Backup Schedule] Rotina db:backup-drive falhou com código: '.$exitCode, ['output' => $output]);
         }
-    } catch (\Throwable $e) {
-        Log::error('[Backup Schedule] Exceção ao executar db:backup-drive: ' . $e->getMessage(), [
+    } catch (Throwable $e) {
+        Log::error('[Backup Schedule] Exceção ao executar db:backup-drive: '.$e->getMessage(), [
             'exception' => $e->getMessage(),
         ]);
     }
 })->dailyAt('03:00')->name('db:backup-drive');
 
-Schedule::command('budgets:send-alerts')
+// Schedule::call roda no mesmo processo: a Hostinger bloqueia proc_open, que o
+// Schedule::command usa para abrir um subprocesso.
+Schedule::call(function () {
+    try {
+        $exitCode = Artisan::call('budgets:send-alerts');
+        if ($exitCode !== 0) {
+            Log::error('[Alertas de orçamento] budgets:send-alerts falhou com código: '.$exitCode, [
+                'output' => Artisan::output(),
+            ]);
+        }
+    } catch (Throwable $e) {
+        Log::error('[Alertas de orçamento] Exceção ao executar budgets:send-alerts: '.$e->getMessage());
+    }
+})
     ->hourlyAt(5)
     ->between('8:00', '21:00')
-    ->withoutOverlapping()
-    ->name('budgets:send-alerts');
+    ->name('budgets:send-alerts')
+    ->withoutOverlapping();

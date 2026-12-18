@@ -12,6 +12,8 @@ use App\Models\TransactionCategorySplit;
 use App\Models\User;
 use App\Support\BudgetAlerts;
 use Carbon\Carbon;
+use Illuminate\Console\Scheduling\CallbackEvent;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
 use Tests\Support\RefreshDatabase;
@@ -234,5 +236,25 @@ class BudgetAlertsTest extends TestCase
             ->put(route('couple.update'), $base + ['budget_alert_emails' => ''])
             ->assertSessionHasNoErrors();
         $this->assertNull($couple->fresh()->budget_alert_emails);
+    }
+
+    public function test_agendamento_roda_no_mesmo_processo_sem_proc_open(): void
+    {
+        // A Hostinger bloqueia proc_open: o agendamento não pode abrir subprocesso.
+        Cache::forget(SendBudgetAlerts::INITIALIZED_KEY);
+        Mail::fake();
+        $this->scenario();
+
+        $event = collect($this->app->make(Schedule::class)->events())
+            ->first(fn ($e) => $e->description === 'budgets:send-alerts');
+
+        $this->assertInstanceOf(CallbackEvent::class, $event);
+        $this->assertNull($event->command);
+        $this->assertTrue($event->withoutOverlapping);
+
+        $event->run($this->app);
+
+        $this->assertTrue(Cache::has(SendBudgetAlerts::INITIALIZED_KEY));
+        Mail::assertNothingSent();
     }
 }
