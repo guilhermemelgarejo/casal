@@ -401,7 +401,8 @@ class Transaction extends Model
     /**
      * Mês de referência para o resumo do painel: toda receita;
      * despesas **efetivas em caixa** (conta que não é cartão de crédito **ou** lançamento de pagamento de fatura na conta corrente).
-     * **Exclui** compras lançadas diretamente no cartão de crédito (ainda não “pagas” pela conta).
+     * **Exclui** compras lançadas diretamente no cartão de crédito (ainda não “pagas” pela conta)
+     * e aportes/retiradas de cofrinho.
      */
     public function scopeWhereMatchesDashboardPeriod(Builder $query, int $month, int $year): Builder
     {
@@ -409,6 +410,8 @@ class Transaction extends Model
             ->where('reference_month', $month)
             ->where('reference_year', $year)
             ->whereNull('internal_transfer_group_id')
+            // Aporte e retirada de cofrinho só movem dinheiro guardado: não são gasto nem renda.
+            ->whereNull('financial_project_id')
             ->where(function (Builder $q) {
                 $q->where('type', 'income')
                     ->orWhere(function (Builder $q2) {
