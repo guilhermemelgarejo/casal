@@ -613,7 +613,7 @@
                         <div class="dz-card p-3 p-sm-4">
                             <span class="couple-section-kicker">Integrações</span>
                             <h3 class="h6 fw-bold mb-2" style="color: var(--dz-text-title);">Conexões de IA</h3>
-                            <p class="small text-secondary mb-3">Conecte um assistente de IA para analisar as finanças do casal. Ele só consulta, sem alterar nada.</p>
+                            <p class="small text-secondary mb-3">Conecte um assistente de IA para analisar as finanças do casal. Vocês escolhem se ele só consulta ou também registra lançamentos.</p>
                             <a href="{{ route('mcp-tokens.index') }}" class="dz-btn dz-btn-outline">
                                 <x-dz-icon name="key" /> Gerenciar conexões
                             </a>

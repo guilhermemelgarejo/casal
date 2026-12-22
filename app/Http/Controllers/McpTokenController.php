@@ -19,6 +19,7 @@ class McpTokenController extends Controller
                 ->where('couple_id', $request->user()->couple_id)
                 ->latest('id')->get(),
             'newToken' => $request->session()->get('mcp_token'),
+            'canGrantWrite' => McpToken::writeSupported(),
             'endpoint' => url('/mcp'),
         ])->header('Cache-Control', 'no-store, private');
     }
@@ -28,7 +29,7 @@ class McpTokenController extends Controller
         abort_unless(McpToken::supported(), 404);
 
         $validated = $request->validate(
-            ['name' => ['required', 'string', 'max:60']],
+            ['name' => ['required', 'string', 'max:60'], 'access' => ['nullable', 'in:read,write']],
             ['name.required' => 'Dê um nome para reconhecer esta conexão.', 'name.max' => 'Use no máximo 60 caracteres no nome.']
         );
 
@@ -39,7 +40,7 @@ class McpTokenController extends Controller
             ]);
         }
 
-        [, $plain] = McpToken::issue($user, $validated['name']);
+        [, $plain] = McpToken::issue($user, $validated['name'], ($validated['access'] ?? 'read') === 'write');
 
         return redirect()->route('mcp-tokens.index')->with('mcp_token', $plain);
     }

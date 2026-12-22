@@ -27,6 +27,7 @@ class AuthenticateMcpToken
 
         $token->touchLastUsed();
         Auth::setUser($token->user);
+        $request->attributes->set(McpToken::class, $token);
 
         return $next($request);
     }

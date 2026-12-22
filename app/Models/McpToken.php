@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 /**
- * Token que um membro do casal gera para conectar um assistente de IA (MCP), só para leitura.
+ * Token que um membro do casal gera para conectar um assistente de IA (MCP). Só consulta, a menos que
+ * tenha sido criado com permissão para lançar.
  * O texto do token aparece uma única vez; no banco fica apenas o hash.
  */
 class McpToken extends Model
@@ -17,13 +18,13 @@ class McpToken extends Model
 
     public const MAX_PER_COUPLE = 10;
 
-    protected $fillable = ['couple_id', 'user_id', 'name', 'token_hash', 'token_hint', 'last_used_at'];
+    protected $fillable = ['couple_id', 'user_id', 'name', 'token_hash', 'token_hint', 'can_write', 'last_used_at'];
 
     protected $hidden = ['token_hash'];
 
     protected function casts(): array
     {
-        return ['last_used_at' => 'datetime'];
+        return ['can_write' => 'boolean', 'last_used_at' => 'datetime'];
     }
 
     public function couple(): BelongsTo
@@ -44,8 +45,27 @@ class McpToken extends Model
         return $supported ??= Schema::hasTable('mcp_tokens');
     }
 
+    /** A coluna só existe depois de aplicar docs/sql/2026-12-22-conexoes-mcp-lancar.sql. */
+    public static function writeSupported(): bool
+    {
+        static $supported = null;
+
+        return $supported ??= self::supported() && Schema::hasColumn('mcp_tokens', 'can_write');
+    }
+
+    public function canWrite(): bool
+    {
+        return $this->can_write === true;
+    }
+
+    /** Token usado na chamada atual ao servidor MCP. */
+    public static function current(): ?self
+    {
+        return request()->attributes->get(self::class);
+    }
+
     /** @return array{0: self, 1: string} o registro e o token em texto, que não pode ser recuperado depois */
-    public static function issue(User $user, string $name): array
+    public static function issue(User $user, string $name, bool $canWrite = false): array
     {
         $plain = self::PREFIX.Str::random(48);
 
@@ -55,7 +75,7 @@ class McpToken extends Model
             'name' => $name,
             'token_hash' => hash('sha256', $plain),
             'token_hint' => substr($plain, -4),
-        ]);
+        ] + (self::writeSupported() ? ['can_write' => $canWrite] : []));
 
         return [$token, $plain];
     }

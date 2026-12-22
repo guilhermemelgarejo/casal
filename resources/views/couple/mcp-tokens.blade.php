@@ -3,7 +3,7 @@
         <div>
             <h1 class="dz-page-title">Conexões de IA</h1>
             <div style="font-size: 0.85rem; color: var(--dz-text-secondary); margin-top: 0.15rem;">
-                Deixe um assistente de IA consultar as finanças do casal, sem poder alterar nada
+                Deixe um assistente de IA consultar as finanças do casal e, se vocês permitirem, registrar lançamentos
             </div>
         </div>
     </x-slot>
@@ -27,7 +27,7 @@
             @endphp
             <section class="dz-card p-3 p-sm-4 mb-3 mb-sm-4" aria-labelledby="mcp-new-title" style="border-color: var(--dz-success);">
                 <h2 class="h6 fw-bold mb-1" id="mcp-new-title" style="color: var(--dz-text-title);">Conexão criada. Copie o token agora</h2>
-                <p class="small text-secondary mb-3">Ele aparece só desta vez. Quem tiver o token consegue ler as finanças do casal, então não o compartilhe.</p>
+                <p class="small text-secondary mb-3">Ele aparece só desta vez. Quem tiver o token consegue usar esta conexão, então não o compartilhe.</p>
 
                 @foreach ([
                     ['mcp-endpoint', 'Endereço do servidor', $endpoint],
@@ -61,6 +61,21 @@
                             <button type="submit" class="dz-btn dz-btn-primary flex-shrink-0 justify-content-center">Gerar token</button>
                         </div>
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
+                        @if ($canGrantWrite)
+                            <fieldset class="mt-3">
+                                <legend class="small fw-bold mb-1" style="color: var(--dz-text-title);">O que o assistente pode fazer</legend>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="access" id="mcp-access-read" value="read" @checked(old('access', 'read') !== 'write')>
+                                    <label class="form-check-label" for="mcp-access-read">Só consultar</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="access" id="mcp-access-write" value="write" @checked(old('access') === 'write') aria-describedby="mcp-access-help">
+                                    <label class="form-check-label" for="mcp-access-write">Consultar e lançar</label>
+                                </div>
+                                <p class="form-text mb-2" id="mcp-access-help">Para lançar, ele prepara um resumo e deve pedir a sua confirmação. Os lançamentos saem no seu nome. Ele não edita nem exclui.</p>
+                                <x-input-error :messages="$errors->get('access')" class="mt-2" />
+                            </fieldset>
+                        @endif
                         <p class="form-text mb-0">Crie uma conexão por aparelho ou assistente. Assim dá para desconectar um sem afetar os outros.</p>
                     </form>
                 </section>
@@ -71,6 +86,9 @@
                         <div class="d-flex align-items-center justify-content-between gap-3 py-3 {{ $loop->first ? 'pt-0' : 'border-top' }} {{ $loop->last ? 'pb-0' : '' }}">
                             <div class="min-w-0">
                                 <div class="fw-bold text-break" style="color: var(--dz-text-title);">{{ $token->name }}</div>
+                                @if ($canGrantWrite)
+                                    <div class="small text-secondary">{{ $token->canWrite() ? 'Consulta e lança' : 'Só consulta' }}</div>
+                                @endif
                                 <div class="small text-secondary">
                                     Termina em <span class="font-monospace">{{ $token->token_hint }}</span>,
                                     criada por {{ $token->user?->firstGivenName() ?? 'ex-membro' }} em {{ $token->created_at->format('d/m/Y') }}
@@ -95,7 +113,7 @@
                 <section class="dz-card p-3 p-sm-4" aria-labelledby="mcp-access-title">
                     <h2 class="h6 fw-bold mb-2" id="mcp-access-title" style="color: var(--dz-text-title);">O que o assistente vê</h2>
                     <p class="small text-secondary">Lançamentos, saldos das contas, faturas, orçamentos, cofrinhos, dívidas e contas recorrentes do casal, com o primeiro nome de quem lançou.</p>
-                    <p class="small text-secondary mb-0">Ele não vê e-mails, senhas nem dados de pagamento da assinatura, e não cria, altera ou apaga nada. O que ele ler segue as regras de privacidade do fornecedor do assistente.</p>
+                    <p class="small text-secondary mb-0">Ele não vê e-mails, senhas nem dados de pagamento da assinatura, e nunca altera nem apaga lançamentos. Só registra novos se a conexão permitir. O que ele ler segue as regras de privacidade do fornecedor do assistente.</p>
                 </section>
 
                 <section class="dz-card p-3 p-sm-4" aria-labelledby="mcp-other-title">

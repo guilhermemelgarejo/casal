@@ -75,7 +75,7 @@
         <li><strong>Provedor de e-mail</strong>, para enviar convites, recuperação de senha e avisos.</li>
         <li><strong>Google</strong> (Google Drive), onde ficam cópias de segurança criptografadas do banco de dados.</li>
         <li><strong>Bunny Fonts</strong>, que entrega a fonte do site e recebe o endereço IP do navegador ao carregá-la.</li>
-        <li><strong>Assistentes de IA que o casal conectar</strong>, somente se um membro criar uma conexão. O assistente escolhido consulta os dados financeiros do espaço (lançamentos, contas, orçamentos, cofrinhos e dívidas) e os trata conforme as regras do próprio fornecedor. Qualquer membro pode desconectá-lo a qualquer momento.</li>
+        <li><strong>Assistentes de IA que o casal conectar</strong>, somente se um membro criar uma conexão. O assistente escolhido consulta os dados financeiros do espaço (lançamentos, contas, orçamentos, cofrinhos e dívidas), pode registrar lançamentos se o casal permitir na conexão, e trata os dados conforme as regras do próprio fornecedor. Qualquer membro pode desconectá-lo a qualquer momento.</li>
         <li><strong>Autoridades</strong>, quando houver ordem judicial ou obrigação legal.</li>
     </ul>
     <p>Os serviços de cotação de ativos consultados pelo aplicativo não recebem dados pessoais.</p>
