@@ -1,0 +1,10 @@
+<?php
+
+use App\Http\Middleware\AuthenticateMcpToken;
+use App\Mcp\Servers\DuoZenServer;
+use Laravel\Mcp\Facades\Mcp;
+
+// Servidor MCP só de leitura. Sem sessão nem cookies: cada chamada leva o token do casal.
+Mcp::web('/mcp', DuoZenServer::class)
+    ->middleware(['throttle:120,1', AuthenticateMcpToken::class])
+    ->name('mcp.duozen');

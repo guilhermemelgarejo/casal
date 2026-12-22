@@ -15,6 +15,7 @@ use App\Http\Controllers\DataExportController;
 use App\Http\Controllers\DebtController;
 use App\Http\Controllers\DeployController;
 use App\Http\Controllers\FinancialProjectController;
+use App\Http\Controllers\McpTokenController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
@@ -47,6 +48,12 @@ Route::middleware(['auth', 'has-couple', 'couple-billing'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/relatorios', [ReportController::class, 'index'])->name('reports.index');
+
+    Route::get('/couple/conexoes-ia', [McpTokenController::class, 'index'])->name('mcp-tokens.index');
+    Route::post('/couple/conexoes-ia', [McpTokenController::class, 'store'])
+        ->middleware('throttle:10,60')
+        ->name('mcp-tokens.store');
+    Route::delete('/couple/conexoes-ia/{mcpToken}', [McpTokenController::class, 'destroy'])->name('mcp-tokens.destroy');
 
     Route::get('/cofrinhos/quote', [FinancialProjectController::class, 'getQuote'])
         ->name('cofrinhos.quote');

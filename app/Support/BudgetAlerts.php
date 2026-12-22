@@ -123,7 +123,7 @@ class BudgetAlerts
     }
 
     /** @return array<int, float> */
-    private static function spentByCategory(int $coupleId, int $year, int $month): array
+    public static function spentByCategory(int $coupleId, int $year, int $month): array
     {
         return TransactionCategorySplit::query()
             ->whereHas('transaction', function ($q) use ($coupleId, $month, $year) {

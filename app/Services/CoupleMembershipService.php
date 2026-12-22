@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Category;
 use App\Models\Couple;
+use App\Models\McpToken;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -80,6 +81,7 @@ class CoupleMembershipService
             }
 
             $member->update(['couple_id' => null]);
+            McpToken::revokeForMember((int) $couple->id, (int) $member->id);
             if ((int) $couple->billing_owner_user_id === (int) $member->id) {
                 $couple->forceFill(['billing_owner_user_id' => null])->save();
             }

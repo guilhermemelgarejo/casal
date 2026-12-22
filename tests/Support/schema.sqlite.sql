@@ -19,6 +19,12 @@ CREATE TABLE social_accounts (
  created_at DATETIME, updated_at DATETIME,
  UNIQUE (provider, provider_user_id), UNIQUE (user_id, provider)
 );
+CREATE TABLE mcp_tokens (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, couple_id INTEGER NOT NULL REFERENCES couples(id) ON DELETE CASCADE,
+ user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, name VARCHAR NOT NULL,
+ token_hash VARCHAR NOT NULL UNIQUE, token_hint VARCHAR NOT NULL, last_used_at DATETIME,
+ created_at DATETIME, updated_at DATETIME
+);
 CREATE TABLE password_reset_tokens (email VARCHAR PRIMARY KEY, token VARCHAR NOT NULL, created_at DATETIME);
 CREATE TABLE sessions (
  id VARCHAR PRIMARY KEY, user_id INTEGER, ip_address VARCHAR, user_agent TEXT,
